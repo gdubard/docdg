@@ -1,4 +1,4 @@
-# Guide de démarrage de DocDG 4.1
+# Guide de démarrage de DocDG 4.2
 
 Ce guide accompagne l'application distribuée. La documentation détaillée se trouve dans
 le [manuel](README.md) et dans les manuels [École](Ecole.md), [Collège](College.md),
@@ -12,9 +12,9 @@ licence de l'application figure dans le [contrat de licence](CLUF.md).
 2. Dans le ruban **Fichier**, choisir **Ouvrir** puis un fichier `.txt` du dossier `exemples/`.
 3. Modifier le texte dans le volet **Source** : l'**Aperçu** se recompose à chaque frappe et suit la ligne en cours.
 4. Dans le ruban **Fichier**, choisir **Exporter** : le PDF est identique, page pour page, à l'aperçu.
-   Le même ruban liste, sous **Tables**, les tables du document : un clic sur l'une d'elles l'écrit en `.parquet` ou en `.arrow`, pour Polars, pandas ou un autre document.
+   Le même ruban liste, sous **Tables**, les tables du document : un clic sur l'une d'elles l'écrit en `.parquet` ou en `.arrow`, pour Polars, pandas ou un autre document, ou en `.xlsx`, pour un tableur.
 
-Les exemples publics comptent **26 fichiers `.txt`**, dont
+Les exemples publics comptent **27 fichiers `.txt`**, dont
 **15 recueils thématiques** (algèbre, algorithmique, analyse, analyse de
 données, bases, chimie,
 démonstrations, géométrie, histoire, physique-chimie, physique, sciences de

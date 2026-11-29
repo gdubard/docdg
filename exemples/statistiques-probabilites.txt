@@ -1,9 +1,9 @@
 document {
     orientation: portrait;
-    marges: 10;
+    marges: 8;
     espacements: 2;
     taille: 11;
-    interligne: 1,5;
+    interligne: 1,4;
 }
 
 soit volume un style défini par <bleu marine gras 19 pt au centre>
@@ -50,7 +50,7 @@ soit releve une liste de décimaux telle que releve = {12 ; 15,5 ; 9 ; 14}
 
 <Calculer>la médiane de la série releve
 
-<h1>Proportionnalité
+<page suivante h1>Proportionnalité
 
 <Calculer>la quatrième proportionnelle de 3, 5 et 12
 
@@ -147,6 +147,7 @@ Un nuage de points avec sa droite d'ajustement :
 
 <Représenter>graphiquement une statistique en nuage avec ajustement et les données {(1;2) ; (2;2,8) ; (3;4,1) ; (4;4,9)}
 
+<page suivante>
 Le même nuage, de deux listes déclarées :
 soit jours une liste d'entiers telle que jours = {1 ; 2 ; 3 ; 4}
 soit recettes une liste de décimaux telle que recettes = {2 ; 2,8 ; 4,1 ; 4,9}
@@ -171,9 +172,9 @@ Les dates se trient :
 soit naissances une liste de dates telle que naissances = classe["Né le"]
 Du plus âgé au plus jeune : #{trier(naissances)}.
 
-<h1>Des données lues dans une base
-La base « magasin.duckdb » range les clients, les produits et les commandes d'une papeterie. Une requête en tire le chiffre d'affaires de chaque rayon :
-soit ventes une table telle que ventes = <Interroger>la base "DONNEES/magasin.duckdb" {
+<h1>Des données lues dans une base de données
+La base de données « magasin.duckdb » range les clients, les produits et les commandes d'une papeterie. Une requête en tire le chiffre d'affaires de chaque rayon :
+soit ventes une table telle que ventes = <Interroger>la base de données "DONNEES/magasin.duckdb" {
 	SELECT rayon, SUM(quantite * prix) AS total
 	FROM commandes
 	JOIN produits ON produits.id = commandes.produit
@@ -184,11 +185,12 @@ soit ventes une table telle que ventes = <Interroger>la base "DONNEES/magasin.du
 
 <Représenter>graphiquement une statistique en barres avec les données ventes
 
-Une table de la base se lit aussi telle quelle ; ses colonnes sont des séries :
-soit commandes une table telle que commandes = <Lire>la table "commandes" de la base "DONNEES/magasin.duckdb"
+Une table de la base de données se lit aussi telle quelle ; ses colonnes sont des séries :
+soit commandes une table telle que commandes = <Lire>la table "commandes" de la base de données "DONNEES/magasin.duckdb"
 
 <Calculer>la moyenne de la série commandes["quantite"]
 
+<page suivante>
 Les tables du document s'interrogent à leur tour — ici celle du fichier « classe.csv » :
 soit bilan une table telle que bilan = <Interroger>les tables {
 	SELECT Classe, COUNT(*) AS effectif, AVG(Note) AS moyenne
@@ -288,7 +290,7 @@ Le quantile gaussien et son cousin de Student se rejoignent quand le nombre de m
 
 <Déterminer>le quantile d'ordre 0,975 de la loi de Student à 100 degrés de liberté
 
-<h1>Les lois à densité
+<page suivante h1>Les lois à densité
 	Une densité de probabilité est positive et d'intégrale 1 ; l'espérance et la variance s'en déduisent :
 <Étudier>la loi de densité f(x) = 3x^2 sur [0 ; 1]
 <Étudier>la loi de densité f(x) = exp(-x) sur [0 ; +infini]

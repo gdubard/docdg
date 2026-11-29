@@ -3,7 +3,7 @@ document {
     marges: 5;
     espacements: 2;
     taille: 11;
-    interligne: 1,5;
+    interligne: 1,4;
 }
 
 soit volume un style défini par <bleu marine gras 19 pt au centre>
@@ -30,12 +30,21 @@ La table : #releves. Elle porte une ligne par station et par jour ; voici les hu
 
 Chaque colonne a reçu le type de ses cellules : la station est un texte, le jour une date, les températures et la pluie des décimaux, la neige un booléen. Une cellule vide, ou « NA », est une valeur manquante — un capteur qui n'a rien transmis.
 
-<h1>Une base de stations
-La base « meteo.duckdb » décrit les stations. Une de ses tables se lit par son nom.
-soit stations une table telle que stations = <Lire>la table "stations" de la base "DONNEES/meteo.duckdb"
+<h1>Une base de données de stations
+La base de données « meteo.duckdb » décrit les stations. Une de ses tables se lit par son nom.
+soit stations une table telle que stations = <Lire>la table "stations" de la base de données "DONNEES/meteo.duckdb"
 <Dresser>un tableau avec les données stations
 
-<page suivante h0>Décrire une série
+<page suivante h1>Un classeur
+Le classeur « observatoire.xlsx » vient du service technique. Sa feuille « Entretien » est habillée comme une feuille de tableur l'est souvent : un titre au-dessus du tableau, une note en dessous. On isole le tableau par sa plage, écrite comme dans le tableur.
+soit entretien une table telle que entretien = <Lire>la plage "B3:E9" de la feuille "Entretien" du classeur "DONNEES/observatoire.xlsx"
+Les dates et les nombres gardent leur type. Le tableau reçoit sa présentation dans son corps : un coût en euros, un total sous les colonnes qui s'additionnent.
+<Dresser>un tableau avec les données entretien {
+	"Coût" en euros
+	le total de "Capteurs" et "Coût"
+}
+
+<h0>Décrire une série
 
 <h1>Les indicateurs
 Une colonne est une série. Voici les températures maximales de l'année, toutes stations confondues.
@@ -50,7 +59,19 @@ Une colonne est une série. Voici les températures maximales de l'année, toute
 
 Une somme de plus de douze termes s'abrège, comme une série rangée de plus de quarante valeurs. Les valeurs manquantes sont écartées, et chaque réponse dit combien.
 
-<page suivante h1>La distribution
+<page suivante h1>Le profil d'une table
+Avant de choisir une série, on regarde la table entière. Le verbe Décrire en dresse le profil : pour chaque colonne, son type, ses valeurs manquantes et distinctes, ses extrêmes et sa valeur la plus fréquente.
+soit profil une table telle que profil = <Décrire>la table releves
+<Dresser>un tableau avec les données profil
+Les valeurs perdues par les capteurs se lisent dans la colonne des manquantes, sans parcourir les relevés.
+
+Les colonnes de nombres ont leurs indicateurs : l'effectif, la moyenne, l'écart-type, et les trois repères que sont le minimum, la médiane et le maximum.
+soit indicateurs une table telle que indicateurs = <Décrire>les nombres de la table releves
+<Dresser>un tableau avec les données indicateurs {
+	toutes les colonnes avec 2 décimales
+}
+
+<h1>La distribution
 L'histogramme compte les valeurs par classes de même amplitude ; la boîte à moustaches situe la médiane et les quartiles.
 <Représenter>graphiquement une statistique en histogramme avec les données releves["Maximale"]
 
@@ -87,7 +108,6 @@ soit mensuel une table telle que mensuel = <Interroger>releves {
 }
 <Représenter>graphiquement une statistique en barres avec les données mensuel
 
-<page suivante>
 « effectif() » compte les lignes d'un groupe, « effectif(Maximale) » ses valeurs présentes, « effectif(où Neige) » celles qui vérifient une condition. Les jours de gel, les jours de neige et les maximales perdues de chaque station :
 soit hiver une table telle que hiver = <Interroger>releves {
 	avec Station, jours_de_gel = effectif(où Minimale < 0), jours_de_neige = effectif(où Neige)
@@ -97,8 +117,24 @@ soit hiver une table telle que hiver = <Interroger>releves {
 }
 <Dresser>un tableau avec les données hiver
 
-<h1>Joindre le fichier et la base
-La table des stations, lue dans la base, se joint aux relevés du fichier : la jointure donne à chaque relevé le nom et l'altitude de sa station.
+<h1>Un tableau croisé
+Deux colonnes se croisent : les valeurs de la première donnent les lignes, celles de la seconde les colonnes. Sans autre précision, chaque case compte des lignes — ici les jours sans neige et avec neige de chaque station, et leurs totaux.
+soit enneigement une table telle que enneigement = <Croiser>les colonnes "Station" et "Neige" de la table releves avec les totaux
+<Dresser>un tableau avec les données enneigement
+
+<page suivante>
+Un calcul remplace le décompte. La pluie de chaque mois dans chaque station, totaux en marge ; la requête écarte d'abord les relevés sans mesure de pluie, que le tableau croisé signalerait sinon un à un :
+soit par_mois une table telle que par_mois = <Interroger>releves {
+	avec Station, mois = mois(Jour) et Pluie
+	où Pluie n'est pas manquante
+}
+soit pluies une table telle que pluies = <Croiser>les colonnes "mois" et "Station" de la table par_mois avec la somme de "Pluie" et les totaux
+<Dresser>un tableau avec les données pluies {
+	toutes les colonnes avec 1 décimale et le séparateur de milliers
+}
+
+<h1>Joindre le fichier et la base de données
+La table des stations, lue dans la base de données, se joint aux relevés du fichier : la jointure donne à chaque relevé le nom et l'altitude de sa station.
 soit bilan une table telle que bilan = <Interroger>releves {
 	avec nom, altitude, moyenne = arrondi(moyenne((Minimale + Maximale) ÷ 2) ; 2)
 		et pluie_totale = arrondi(somme(Pluie))
@@ -122,7 +158,7 @@ soit gel_et_neige une table telle que gel_et_neige = gel ∩ neige
 soit gel_sans_neige une table telle que gel_sans_neige = gel ∖ neige
 Toutes stations confondues, #{longueur(gel_et_neige)} journées ont connu le gel et la neige, et #{longueur(gel_sans_neige)} le gel sans la neige.
 
-<h0>Calculer par fenêtres et par cas
+<page suivante h0>Calculer par fenêtres et par cas
 
 <h1>Chaque jour comparé à sa station
 Un agrégat suivi de « par » calcule sur le groupe de chaque ligne sans regrouper les lignes ; un ordre en fait un rang ou un cumul. Le jour le plus chaud de chaque station :
@@ -176,9 +212,9 @@ soit amplitudes une table telle que amplitudes = <Interroger>releves {
 Pour la station #station, le nuage représente #{longueur(amplitudes)} couples de températures mesurées le même jour.
 <Représenter>graphiquement une statistique en nuage avec ajustement et avec les données amplitudes
 
-<h1>L'écart à la normale
-La base range aussi les normales mensuelles de chaque station. Le SQL reste à disposition, pour le cours où il est l'objet d'étude : la requête s'adresse alors à la base, dont elle lit directement les tables. Une jointure sur la station et le mois compare l'année à ses normales ; un écart négatif se lit sous l'axe.
-soit ecarts une table telle que ecarts = <Interroger>la base "DONNEES/meteo.duckdb" {
+<page suivante h1>L'écart à la normale
+La base de données range aussi les normales mensuelles de chaque station. Le SQL reste à disposition, pour le cours où il est l'objet d'étude : la requête s'adresse alors à la base de données, dont elle lit directement les tables. Une jointure sur la station et le mois compare l'année à ses normales ; un écart négatif se lit sous l'axe.
+soit ecarts une table telle que ecarts = <Interroger>la base de données "DONNEES/meteo.duckdb" {
 	SELECT normales.mois AS mois, ROUND(AVG((Minimale + Maximale) / 2) - temperature, 2) AS ecart
 	FROM releves
 	JOIN normales ON normales.station = releves.Station
@@ -217,7 +253,61 @@ soit jour une table telle que jour = <Interroger>releves {
 }
 Le record de l'année, #{jour["Maximale" ; 0]} degrés, date du #{jour["Jour" ; 0]}, à la station #{jour["Station" ; 0]}.
 
-<h0>Estimer et tester
+<page suivante h1>Des horodatages
+Un horodatage joint l'heure à la date. Le journal des alertes en porte deux par ligne, le début et la fin, écrits comme un tableur les écrit : « 14/07/2025 16:42 ». La colonne est reconnue à la lecture, comme une colonne de dates.
+soit alertes une table telle que alertes = <Lire>le fichier "DONNEES/alertes.csv"
+La table : #alertes.
+
+Un horodatage se déclare, se compare et se trie comme une date. Dans une requête, date(…) en donne le jour, heure(…), minute(…) et seconde(…) en donnent l'heure.
+soit bascule un horodatage tel que bascule = 14/07/2025 16:00
+soit soir une table telle que soir = <Interroger>alertes {
+	avec Station, Motif, Début, Fin et tranche = heure(Début)
+	où Début ⩾ #bascule
+	trier par Début
+}
+Les alertes déclenchées à partir du #bascule :
+<Dresser>un tableau avec les données soir
+
+Les orages éclatent l'après-midi, le gel avant l'aube : on compte les alertes par heure de déclenchement.
+soit horaires une table telle que horaires = <Interroger>alertes {
+	avec tranche = heure(Début) et nombre = effectif()
+	regrouper par tranche
+	trier par tranche
+}
+<Représenter>graphiquement une statistique en barres avec les données horaires
+
+Un tableau croisé garde, pour chaque station et chaque motif, la dernière alerte de l'année.
+soit dernieres une table telle que dernieres = <Croiser>les colonnes "Station" et "Motif" de la table alertes avec le maximum de "Début"
+<Dresser>un tableau avec les données dernieres
+
+<h1>Des durées
+La différence de deux horodatages est une durée. Elle s'écrit en heures et minutes, « 5:00 », avec les secondes s'il y en a ; elle se compare, s'ajoute à un horodatage et se résume comme un nombre.
+soit seuil_long une durée telle que seuil_long = 5:00
+soit longues une table telle que longues = <Interroger>alertes {
+	avec Station, Motif, Début et durée = Fin − Début
+	où Fin − Début > #seuil_long
+	trier par durée décroissant
+}
+Les alertes de plus de #seuil_long :
+<Dresser>un tableau avec les données longues
+
+Par motif : le nombre d'alertes, leur durée totale, la plus longue, et la durée moyenne comptée en heures par heures(…), qui en fait un nombre.
+soit par_motif une table telle que par_motif = <Interroger>alertes {
+	avec Motif, alertes = effectif(), totale = somme(Fin − Début), plus_longue = max(Fin − Début)
+		et moyenne_en_heures = arrondi(heures(moyenne(Fin − Début)) ; 2)
+	regrouper par Motif
+	trier par Motif
+}
+<Dresser>un tableau avec les données par_motif
+
+Un tableau croisé additionne les durées comme il additionne des nombres : le temps passé en alerte, par station et par motif.
+soit durees une table telle que durees = <Interroger>alertes {
+	avec Station, Motif et durée = Fin − Début
+}
+soit en_alerte une table telle que en_alerte = <Croiser>les colonnes "Station" et "Motif" de la table durees avec la somme de "durée" et les totaux
+<Dresser>un tableau avec les données en_alerte
+
+<page suivante h0>Estimer et tester
 
 <h1>Un intervalle de confiance
 Les maximales de juillet de deux stations voisines, la plaine et le bocage. Une jointure de la table avec elle-même, nommée deux fois, range les deux stations côte à côte, jour par jour. Une fois nommée, la table ne se désigne plus que par ses nouveaux noms, p et b.
@@ -235,12 +325,62 @@ soit juillet une table telle que juillet = <Interroger>p = releves {
 
 L'intervalle suppose des mesures indépendantes. Deux jours qui se suivent se ressemblent : il est ici un peu trop étroit, et se lit comme un ordre de grandeur.
 
-<page suivante h1>Un test
+<h1>Un test
 Les deux moyennes diffèrent-elles ? Les deux stations vivent le même temps, jour pour jour : les séries sont appariées, et le test porte sur leurs différences.
 
 <Effectuer>le test de Student d'égalité des moyennes des séries appariées juillet["plaine"] et juillet["bocage"]
 
-<page suivante h0>Définir et modifier une table
+<h0>Modéliser
+
+<h1>Une régression linéaire multiple
+La température ne dépend pas que de l'altitude : elle suit aussi la saison. La requête donne à chaque relevé l'altitude de sa station, comptée en centaines de mètres, et sa saison ; la régression explique ensuite la maximale par les deux à la fois.
+soit journees une table telle que journees = <Interroger>releves {
+	avec Maximale, centaines = altitude ÷ 100
+		et saison = selon la valeur de mois(Jour) { [3 ; 5] { "printemps" } [6 ; 8] { "été" } [9 ; 11] { "automne" } sinon { "hiver" } }
+	joindre stations sur Station = code
+	où Maximale n'est pas manquante
+}
+soit modele une table telle que modele = <Ajuster>la régression linéaire de "Maximale" sur "centaines" et "saison" dans la table journees
+<Dresser>un tableau avec les données modele {
+	toutes les colonnes avec 4 chiffres significatifs
+}
+L'altitude est un nombre : son coefficient est une pente, et la maximale varie de #{arrondi(modele["coefficient" ; 1] ; 2)} degré par centaine de mètres, à saison égale. La saison est un texte, donc un facteur : chacune de ses modalités reçoit son écart à la modalité de référence, la première dans l'ordre alphabétique — l'automne, qui porte un coefficient nul. Chaque coefficient vient avec son erreur-type, sa statistique de Student, sa p-valeur et son intervalle de confiance à 95 %. La règle « avec 4 chiffres significatifs » arrête chaque nombre à son quatrième chiffre qui compte : une p-valeur infime s'écrit 0.
+
+<page suivante>
+La qualité de l'ajustement se demande à part.
+soit qualite une table telle que qualite = <Ajuster>la qualité de la régression linéaire de "Maximale" sur "centaines" et "saison" dans la table journees
+<Dresser>un tableau avec les données qualite {
+	"valeur" avec 4 chiffres significatifs
+}
+
+Les résidus aussi : une ligne par relevé, avec sa valeur ajustée, son résidu, son levier et sa distance de Cook. Leur histogramme doit rappeler la loi normale.
+soit residus une table telle que residus = <Ajuster>les résidus de la régression linéaire de "Maximale" sur "centaines" et "saison" dans la table journees
+<Représenter>graphiquement une statistique en histogramme avec les données residus["résidu"]
+
+<h1>Une régression logistique
+Neigera-t-il ? La colonne « Neige » n'a que deux modalités, vrai et faux. La régression logistique explique la probabilité de la neige par la température minimale et par la pluie du jour ; une requête écarte d'abord les relevés incomplets, que la régression signalerait sinon.
+soit complets une table telle que complets = <Interroger>releves {
+	avec Neige, Minimale et Pluie
+	où Minimale n'est pas manquante et Pluie n'est pas manquante
+}
+soit flocons une table telle que flocons = <Ajuster>la régression logistique de "Neige" sur "Minimale" et "Pluie" dans la table complets
+<Dresser>un tableau avec les données flocons {
+	toutes les colonnes avec 4 chiffres significatifs
+}
+Un coefficient logistique se lit mieux par son rapport de cotes, l'exponentielle du coefficient, donné avec son intervalle de confiance.
+soit cotes une table telle que cotes = <Ajuster>les rapports de cotes de la régression logistique de "Neige" sur "Minimale" et "Pluie" dans la table complets
+<Dresser>un tableau avec les données cotes {
+	toutes les colonnes avec 3 chiffres significatifs
+}
+Un degré de plus multiplie la cote de la neige par #{arrondi(cotes["rapport_de_cotes" ; 0] ; 2)}, un millimètre de pluie de plus par #{arrondi(cotes["rapport_de_cotes" ; 1] ; 2)}.
+
+Les résidus d'une régression logistique disent, pour chaque ligne, s'il a neigé, quelle probabilité le modèle donnait à la neige, et ce qu'il prédit : la neige, dès que cette probabilité atteint un demi. Les croiser dresse la matrice de confusion.
+soit previsions une table telle que previsions = <Ajuster>les résidus de la régression logistique de "Neige" sur "Minimale" et "Pluie" dans la table complets
+soit confusion une table telle que confusion = <Croiser>les colonnes "observée" et "prédite" de la table previsions avec les totaux
+<Dresser>un tableau avec les données confusion
+Le modèle reconnaît bien les jours sans neige, moins bien les jours de neige : ils sont rares. Une variable explicative de plus s'obtient par une requête — un carré, un produit, une saison.
+
+<h0>Définir et modifier une table
 
 <h1>Une table définie par ses colonnes
 Une table se définit aussi par ses colonnes, chacune avec son type et ses contraintes, comme CREATE TABLE ; elle commence vide.
@@ -280,7 +420,62 @@ La mise à jour réaffecte des colonnes, la suppression retire des lignes ; les 
 La vue a suivi : elle garde désormais la visite de la station ALP, et a perdu celle du bocage.
 <Dresser>un tableau avec les données bonnes
 
+<page suivante h1>Des montants exacts
+Un décimal ordinaire est une valeur approchée, à quinze chiffres : il convient à une mesure. Un montant se compte au centime : sa colonne se déclare « un décimal à 2 décimales », et ses sommes sont exactes. Les colonnes DECIMAL d'une base de données arrivent ainsi, sans arrondi.
+soit depenses une table définie par {
+	numero un entier, clé primaire
+	station une chaîne de caractères, obligatoire
+	objet une chaîne de caractères
+	montant un décimal à 2 décimales, obligatoire
+}
+
+<Insérer>dans depenses {
+	numero = 1 ; station = "PLA" ; objet = "pile" ; montant = 0,10
+	numero = 2 ; station = "PLA" ; objet = "joint" ; montant = 0,20
+	numero = 3 ; station = "CRE" ; objet = "anémomètre" ; montant = 1249,90
+	numero = 4 ; station = "CRE" ; objet = "mât" ; montant = 385,05
+	numero = 5 ; station = "ALP" ; objet = "sonde" ; montant = 219,99
+}
+soit achats une table telle que achats = <Interroger>depenses {
+	avec station, pieces = effectif(), hors_taxe = somme(montant) et ttc = arrondi(somme(montant) × 1,2 ; 2)
+	regrouper par station
+	trier par station
+}
+Dix centimes et vingt centimes font trente centimes, exactement ; la taxe s'ajoute sans quitter les décimaux exacts.
+<Dresser>un tableau avec les données achats {
+	"hors_taxe" en euros
+	"ttc" en euros
+	le total de "pieces", "hors_taxe" et "ttc"
+}
+
 <h0>Garder le résultat
 
+<h1>Mettre un tableau en forme
+Un tableau dressé sur une table reçoit ses règles de présentation dans son corps, une par ligne : le format d'une colonne, une couleur passé un seuil, un calcul en bas de tableau. La table, elle, garde ses valeurs exactes.
+soit froid une table telle que froid = <Interroger>releves {
+	avec Station, gel = effectif(où Minimale < 0), part = effectif(où Minimale < 0) ÷ effectif()
+		et cumul = somme(Pluie)
+	regrouper par Station
+	trier par gel
+}
+<Dresser>un tableau avec les données froid {
+	"part" en pourcentage
+	"cumul" avec 1 décimale, l'unité "mm" et le séparateur de milliers
+	"gel" en rouge sous 60 et en bleu à partir de 150
+	le total de "cumul"
+	la moyenne de "gel"
+}
+
 <h1>Exporter une table
-Chaque table de ce document — « releves », « bilan », « juillet » — s'enregistre depuis le ruban Fichier, groupe Tables, au format Parquet ou Arrow. Polars et pandas relisent ces fichiers tels quels, et DocDG aussi : le résultat d'une requête devient à son tour une source.
+Chaque table de ce document — « releves », « bilan », « juillet » — s'enregistre depuis le ruban Fichier, groupe Tables, au format Parquet ou Arrow, ou en classeur Excel pour un tableur. Polars et pandas relisent ces fichiers tels quels, et DocDG aussi : le résultat d'une requête devient à son tour une source.
+
+<page suivante h0>Dire d'où viennent les données
+<h1>Les sources du document
+Un rapport se relit des mois plus tard : il doit dire sur quels fichiers il a été bâti. La table des sources les relève dans l'ordre des lectures. Son empreinte — les seize premiers caractères de l'empreinte SHA-256 du fichier — change dès qu'un seul octet du fichier change.
+soit sources une table telle que sources = <Lire>les sources du document
+soit annexe une table telle que annexe = <Interroger>sources {
+	avec source, objet, lignes, empreinte
+}
+Ce document a lu #{longueur(sources)} sources :
+<Dresser>un tableau avec les données annexe
+La table porte aussi la nature de chaque source, son nombre de colonnes et sa date : celle de la dernière modification du fichier, ou celle de la lecture pour un serveur.

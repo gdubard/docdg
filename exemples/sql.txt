@@ -1,0 +1,369 @@
+document {
+    orientation: portrait;
+    marges: 5;
+    espacements: 2;
+    taille: 11;
+    interligne: 1,5;
+}
+
+soit volume un style défini par <bleu marine gras 19 pt au centre>
+soit h0 un style défini par <bleu marine gras chapitre num>
+soit h1 un style défini par <bleu marine gras section num>
+
+<volume>SQL — interroger une base de données
+
+Une papeterie range ses clients, ses produits et ses commandes dans une base de données DuckDB ; une université range ses formations, ses cours et ses notes dans une base de données SQLite. Ce document interroge les deux en SQL, de la sélection la plus simple aux fenêtres, puis confie le résultat d'une requête aux outils statistiques. Chaque requête est écrite ici, au-dessus de son résultat : rien ne s'affiche qui ne se lise dans la source.
+
+Les deux bases de données sont fictives. La première sort du script « outils/ecrire_base_essai.py », la seconde du script « tests/bases_sql/generer.py », qui tire au hasard les noms et les prénoms de ses étudiants.
+
+<page suivante>
+
+<table des matières>{Sommaire}
+
+<page suivante h0>Les bases de données
+
+<h1>Une base de données DuckDB
+La base de données « magasin.duckdb » tient dans un fichier, posé à côté du document. Une de ses tables se lit par son nom.
+soit liste_clients une table telle que liste_clients = <Lire>la table "clients" de la base de données "DONNEES/magasin.duckdb"
+<Dresser>un tableau avec les données liste_clients
+
+soit liste_produits une table telle que liste_produits = <Lire>la table "produits" de la base de données "DONNEES/magasin.duckdb"
+<Dresser>un tableau avec les données liste_produits
+
+soit liste_commandes une table telle que liste_commandes = <Lire>la table "commandes" de la base de données "DONNEES/magasin.duckdb"
+<Dresser>un tableau avec les données liste_commandes
+
+Une commande désigne son client et son produit par leur numéro : ce sont les clés étrangères, que les jointures suivront.
+
+<page suivante h1>Une base de données SQLite
+Une base de données SQLite se lit de la même façon, sans être modifiée. La base de données « scolarite.sqlite » compte neuf tables ; voici celle des formations.
+soit formations une table telle que formations = <Lire>la table "formation" de la base de données "DONNEES/scolarite.sqlite"
+<Dresser>un tableau avec les données formations
+
+SQLite ne type pas ses colonnes aussi strictement que DuckDB. Chaque colonne reçoit ici le type que montrent ses valeurs : une date écrite année, mois, jour devient une date, une colonne de zéros et de uns déclarée booléenne devient un booléen.
+
+<page suivante h1>Une base de données déclarée
+Nommer le fichier à chaque lecture lasse vite. Une base de données se déclare une fois, par son système et son fichier ; ses tables se lisent ensuite par son nom, et une requête s'adresse à elle directement.
+soit universite une base de données telle que universite = <Connecter>la base de données SQLite "DONNEES/scolarite.sqlite"
+La base de données déclarée : #universite.
+
+Sa structure est elle-même une table : une ligne par colonne, avec son type, si elle est obligatoire, si elle fait partie de la clé. Voici celle de la table « cours ».
+soit plan une table telle que plan = <Lire>les tables de la base de données universite
+soit plan_des_cours une table telle que plan_des_cours = <Interroger>plan {
+	avec colonne, type, obligatoire et clé
+	où table = "cours"
+}
+<Dresser>un tableau avec les données plan_des_cours
+
+Une table se lit par le nom de la base de données, et une requête s'écrit sous ce même nom.
+soit salles une table telle que salles = <Lire>la table "salle" de la base de données universite
+soit amphis une table telle que amphis = <Interroger>universite {
+	SELECT batiment, COUNT(*) AS salles, SUM(capacite) AS places
+	FROM salle
+	WHERE capacite >= 60
+	GROUP BY batiment
+	ORDER BY batiment
+}
+L'université compte #{longueur(salles)} salles ; celles d'au moins soixante places, par bâtiment :
+<Dresser>un tableau avec les données amphis
+
+<page suivante h1>Une base de données définie par son script
+Un énoncé de travaux pratiques donne souvent la base de données par son script : les tables, puis leurs lignes. Ce script s'écrit dans le document, entre les accolades de la déclaration. La base de données est bâtie à chaque composition, sans fichier ni serveur : le document se suffit.
+soit club une base de données telle que club = <Connecter>la base de données DuckDB {
+	CREATE TABLE adherent (id INTEGER PRIMARY KEY, prenom VARCHAR, ville VARCHAR, cotisation DECIMAL(6,2));
+	CREATE TABLE seance (id INTEGER PRIMARY KEY, adherent INTEGER REFERENCES adherent(id), jour DATE, minutes INTEGER);
+	INSERT INTO adherent VALUES (1, 'Zoé', 'Lyon', 120.00), (2, 'Noël', 'Bron', 95.50), (3, 'Léa', 'Lyon', 120.00);
+	INSERT INTO seance VALUES (1, 1, DATE '2026-09-07', 60), (2, 1, DATE '2026-09-14', 45), (3, 2, DATE '2026-09-07', 90), (4, 3, DATE '2026-09-21', 30);
+}
+La base de données : #club.
+
+Elle se lit et s'interroge comme les autres.
+soit adherents une table telle que adherents = <Lire>la table "adherent" de la base de données club
+soit assiduite une table telle que assiduite = <Interroger>club {
+	SELECT a.prenom, COUNT(*) AS seances, SUM(s.minutes) AS minutes
+	FROM adherent a JOIN seance s ON s.adherent = a.id
+	GROUP BY a.prenom
+	ORDER BY minutes DESC
+}
+Le club compte #{longueur(adherents)} adhérents ; leur assiduité :
+<Dresser>un tableau avec les données assiduite
+
+Une base de données définie par son script se modifie aussi : un bloc d'instructions s'y exécute, et la suite du document lit la base de données ainsi changée. Rien n'en reste d'une composition à l'autre.
+<Exécuter>sur la base de données club {
+	UPDATE adherent SET ville = 'Lyon' WHERE prenom = 'Noël';
+	INSERT INTO seance VALUES (5, 3, DATE '2026-09-28', 75);
+	DELETE FROM seance WHERE minutes < 45;
+}
+soit bilan une table telle que bilan = <Interroger>club {
+	SELECT a.ville, COUNT(*) AS seances, SUM(s.minutes) AS minutes
+	FROM adherent a JOIN seance s ON s.adherent = a.id
+	GROUP BY a.ville
+}
+Noël a déménagé, Léa est revenue, la séance trop courte est retirée :
+<Dresser>un tableau avec les données bilan
+
+Le script peut être celui d'un autre système : MySQL, MariaDB, PostgreSQL, SQL Server, Oracle ou SQLite. Il est traduit, puis exécuté comme le précédent ; les requêtes s'écrivent alors dans le langage du script.
+soit papeterie une base de données telle que papeterie = <Connecter>la base de données MySQL {
+	CREATE TABLE `article` (
+		`id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+		`libelle` VARCHAR(40) NOT NULL,
+		`prix` DECIMAL(6,2) NOT NULL,
+		`rayon` VARCHAR(20) DEFAULT 'divers',
+		PRIMARY KEY (`id`)
+	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+	INSERT INTO `article` (`libelle`, `prix`) VALUES ('Cahier', 2.40), ('Stylo', 1.15), ('Gourde', 9.90);
+}
+soit plus_chers une table telle que plus_chers = <Interroger>papeterie {
+	SELECT `id`, `libelle`, `prix`, `rayon` FROM `article` ORDER BY `prix` DESC LIMIT 0, 2
+}
+Les deux articles les plus chers ; la base de données a numéroté les articles et rangé chacun au rayon par défaut :
+<Dresser>un tableau avec les données plus_chers
+
+<h1>Une base de données sur un serveur
+PostgreSQL, MySQL et MariaDB se déclarent de la même façon, à une différence près : le document ne nomme plus le fichier d'une base de données mais un fichier de connexion, qui porte seul l'adresse du serveur. Le dossier DONNEES en contient un modèle, « modele.connexion », à recopier et à remplir. Le document reste ainsi sans adresse ni mot de passe : il peut s'envoyer tel quel.
+
+À la première connexion, DocDG demande votre accord, puis le mot de passe si le fichier de connexion ne le porte pas. Il ne fait que lire : aucune instruction ne modifie une base de données sur un serveur. Les tables se lisent et les requêtes s'écrivent ensuite comme ci-dessus, sous le nom de la base de données déclarée.
+
+<page suivante h0>Choisir
+
+<h1>Des colonnes et des lignes
+SELECT nomme les colonnes à garder, WHERE la condition que les lignes doivent vérifier, ORDER BY l'ordre du résultat. Une variable du document entre dans la requête sous son nom précédé de deux points : on change le prix plancher en une ligne, et le résultat suit.
+soit plancher ∈ 𝔻 tel que plancher = 3
+soit chers une table telle que chers = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT libelle, rayon, prix
+	FROM produits
+	WHERE prix >= :plancher
+	ORDER BY prix DESC
+}
+Les #{longueur(chers)} produits qui coûtent au moins #plancher euros :
+<Dresser>un tableau avec les données chers
+
+<h1>Les valeurs manquantes
+Une ville inconnue n'est ni vide ni égale à quoi que ce soit : elle est manquante, et se cherche par IS NULL.
+soit sans_ville une table telle que sans_ville = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT nom, inscription
+	FROM clients
+	WHERE ville IS NULL
+}
+<Dresser>un tableau avec les données sans_ville
+
+Les agrégats l'ignorent. Le premier compte ci-dessous porte sur les lignes, le deuxième sur les villes connues, le troisième sur les villes distinctes.
+soit comptes une table telle que comptes = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT COUNT(*) AS lignes, COUNT(ville) AS villes_connues, COUNT(DISTINCT ville) AS villes_distinctes
+	FROM clients
+}
+<Dresser>un tableau avec les données comptes
+
+<h1>Des cas
+CASE range chaque ligne dans la première classe dont elle vérifie la condition.
+soit gammes une table telle que gammes = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT libelle, prix,
+		CASE WHEN prix < 3 THEN 'petit prix' WHEN prix < 10 THEN 'prix moyen' ELSE 'prix élevé' END AS gamme
+	FROM produits
+	ORDER BY prix
+}
+<Dresser>un tableau avec les données gammes
+
+<page suivante h0>Joindre
+
+<h1>La jointure
+La jointure suit les clés étrangères : chaque commande retrouve le nom de son client et le libellé de son produit, et le montant se calcule ligne par ligne.
+soit detail une table telle que detail = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT clients.nom, produits.libelle, commandes.quantite,
+		ROUND(commandes.quantite * produits.prix, 2) AS montant, commandes.jour
+	FROM commandes
+	JOIN clients ON clients.id = commandes.client
+	JOIN produits ON produits.id = commandes.produit
+	ORDER BY commandes.jour, commandes.id
+}
+<Dresser>un tableau avec les données detail
+
+<h1>La jointure externe
+Une jointure ordinaire oublie le client qui n'a rien commandé. LEFT JOIN le garde, avec des valeurs manquantes à la place de ses commandes : le compte de ses commandes vaut alors zéro.
+soit fidelite une table telle que fidelite = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT clients.nom, COUNT(commandes.id) AS achats
+	FROM clients
+	LEFT JOIN commandes ON commandes.client = clients.id
+	GROUP BY clients.nom
+	ORDER BY achats DESC, clients.nom
+}
+<Dresser>un tableau avec les données fidelite
+
+<page suivante h1>Une table jointe à elle-même
+Dans la base de données de l'université, chaque enseignant désigne son responsable, qui est lui-même un enseignant. La table se joint à elle-même sous deux noms, r pour le responsable et p pour la personne encadrée.
+soit encadrement une table telle que encadrement = <Interroger>la base de données "DONNEES/scolarite.sqlite" {
+	SELECT r.prenom, r.nom, d.nom AS departement, COUNT(p.id) AS encadres
+	FROM enseignant AS r
+	JOIN enseignant AS p ON p.responsable_id = r.id
+	JOIN departement AS d ON d.id = r.departement_id
+	GROUP BY r.id, r.prenom, r.nom, d.nom
+	ORDER BY r.id
+}
+<Dresser>un tableau avec les données encadrement
+
+<h0>Regrouper
+
+<h1>Des agrégats par groupe
+GROUP BY réunit les lignes d'un même rayon, et SUM les résume. Le résultat a deux colonnes, un libellé et une valeur : il se représente tel quel.
+soit ventes une table telle que ventes = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT rayon, ROUND(SUM(quantite * prix), 2) AS total
+	FROM commandes
+	JOIN produits ON produits.id = commandes.produit
+	GROUP BY rayon
+	ORDER BY total DESC
+}
+<Dresser>un tableau avec les données ventes
+
+<Représenter>graphiquement une statistique en barres avec les données ventes
+
+<page suivante h1>Une condition sur les groupes
+WHERE choisit des lignes avant le regroupement, HAVING choisit des groupes après. Les clients qui ont dépensé au moins trente euros :
+soit bons_clients une table telle que bons_clients = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT clients.nom, ROUND(SUM(quantite * prix), 2) AS total
+	FROM commandes
+	JOIN clients ON clients.id = commandes.client
+	JOIN produits ON produits.id = commandes.produit
+	GROUP BY clients.nom
+	HAVING SUM(quantite * prix) >= 30
+	ORDER BY total DESC
+}
+<Dresser>un tableau avec les données bons_clients
+
+<h1>Les effectifs d'une université
+La même jointure externe, sur la base de données SQLite : chaque formation et le nombre de ses étudiants.
+soit effectifs une table telle que effectifs = <Interroger>la base de données "DONNEES/scolarite.sqlite" {
+	SELECT f.code, f.niveau, COUNT(e.id) AS effectif
+	FROM formation AS f
+	LEFT JOIN etudiant AS e ON e.formation_code = f.code
+	GROUP BY f.code, f.niveau
+	ORDER BY f.code
+}
+<Dresser>un tableau avec les données effectifs
+
+Un étudiant absent à un examen a une note manquante. AVG ne la compte pas : la moyenne porte sur les copies rendues.
+soit moyennes une table telle que moyennes = <Interroger>la base de données "DONNEES/scolarite.sqlite" {
+	SELECT e.formation_code AS formation, ROUND(AVG(v.note), 2) AS moyenne
+	FROM etudiant AS e
+	JOIN evaluation AS v ON v.etudiant_id = e.id
+	WHERE v.session_examen = 1
+	GROUP BY e.formation_code
+	ORDER BY e.formation_code
+}
+<Représenter>graphiquement une statistique en barres avec les données moyennes
+
+<page suivante h0>Imbriquer
+
+<h1>Une sous-requête
+Une requête entre parenthèses rend une valeur, que la requête extérieure compare : les produits plus chers que la moyenne.
+soit au_dessus une table telle que au_dessus = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT libelle, prix
+	FROM produits
+	WHERE prix > (SELECT AVG(prix) FROM produits)
+	ORDER BY prix
+}
+<Dresser>un tableau avec les données au_dessus
+
+NOT EXISTS garde les lignes pour lesquelles la sous-requête ne trouve rien : le client sans commande, retrouvé autrement.
+soit sans_commande une table telle que sans_commande = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT nom
+	FROM clients
+	WHERE NOT EXISTS (SELECT 1 FROM commandes WHERE commandes.client = clients.id)
+}
+<Dresser>un tableau avec les données sans_commande
+
+<h1>Une division
+Quels étudiants ont obtenu la moyenne à tous leurs cours, à l'une ou l'autre session ? La question se retourne : ceux pour qui il n'existe aucune inscription sans note au moins égale à dix. Deux NOT EXISTS s'emboîtent.
+soit reussites une table telle que reussites = <Interroger>la base de données "DONNEES/scolarite.sqlite" {
+	SELECT e.formation_code AS formation, COUNT(*) AS admis
+	FROM etudiant AS e
+	WHERE NOT EXISTS (
+		SELECT 1 FROM inscription AS i
+		WHERE i.etudiant_id = e.id AND NOT EXISTS (
+			SELECT 1 FROM evaluation AS v
+			WHERE v.etudiant_id = i.etudiant_id AND v.cours_code = i.cours_code AND v.note >= 10))
+	GROUP BY e.formation_code
+	ORDER BY e.formation_code
+}
+<Dresser>un tableau avec les données reussites
+
+<h1>Une vue
+Une vue est une requête que la base de données a nommée ; elle se lit comme une table. La papeterie garde celle de ses clients lyonnais.
+soit clients_de_lyon une table telle que clients_de_lyon = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT nom FROM lyonnais ORDER BY nom
+}
+<Dresser>un tableau avec les données clients_de_lyon
+
+<page suivante h1>Une table nommée le temps d'une requête
+WITH nomme un résultat intermédiaire. La dépense de chaque client d'abord, puis la dépense moyenne par ville.
+soit paniers une table telle que paniers = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	WITH depenses AS (
+		SELECT client, SUM(quantite * prix) AS total
+		FROM commandes
+		JOIN produits ON produits.id = commandes.produit
+		GROUP BY client
+	)
+	SELECT clients.ville, ROUND(AVG(depenses.total), 2) AS panier_moyen
+	FROM depenses
+	JOIN clients ON clients.id = depenses.client
+	GROUP BY clients.ville
+	ORDER BY panier_moyen DESC
+}
+<Dresser>un tableau avec les données paniers
+
+<h0>Calculer par fenêtres
+
+<h1>Un cumul
+Une fenêtre calcule sur les lignes voisines sans les réunir. Le chiffre d'affaires de chaque mois, et son cumul depuis janvier :
+soit cumul_mensuel une table telle que cumul_mensuel = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT month(jour) AS mois, ROUND(SUM(quantite * prix), 2) AS total,
+		ROUND(SUM(SUM(quantite * prix)) OVER (ORDER BY month(jour)), 2) AS cumul
+	FROM commandes
+	JOIN produits ON produits.id = commandes.produit
+	GROUP BY month(jour)
+	ORDER BY mois
+}
+<Dresser>un tableau avec les données cumul_mensuel
+
+<h1>Un rang
+RANK numérote les lignes de chaque groupe ; deux notes égales partagent leur rang. Les trois premiers rangs de chaque cours d'une formation, à la première session :
+soit filiere une chaîne de caractères telle que filiere = "L3-INFO"
+soit podium une table telle que podium = <Interroger>la base de données "DONNEES/scolarite.sqlite" {
+	SELECT t.cours, t.prenom, t.nom, t.note, t.rang
+	FROM (
+		SELECT c.intitule AS cours, e.prenom, e.nom, v.note,
+			RANK() OVER (PARTITION BY v.cours_code ORDER BY v.note DESC) AS rang
+		FROM evaluation AS v
+		JOIN cours AS c ON c.code = v.cours_code
+		JOIN etudiant AS e ON e.id = v.etudiant_id
+		WHERE v.session_examen = 1 AND v.note IS NOT NULL AND c.formation_code = :filiere
+	) AS t
+	WHERE t.rang <= 3
+	ORDER BY t.cours, t.rang, t.nom, t.prenom
+}
+<Dresser>un tableau avec les données podium
+
+<h0>Du SQL aux statistiques
+
+<h1>Une série tirée d'une requête
+Le résultat d'une requête est une table du document, et ses colonnes sont des séries. Les notes de première session de toute l'université :
+soit notes une table telle que notes = <Interroger>la base de données "DONNEES/scolarite.sqlite" {
+	SELECT note
+	FROM evaluation
+	WHERE session_examen = 1 AND note IS NOT NULL
+}
+La requête rend #{longueur(notes)} notes.
+
+<Calculer>la moyenne de la série notes["note"]
+
+<Calculer>la médiane de la série notes["note"]
+
+<Calculer>l'écart-type de la série notes["note"]
+
+<Représenter>graphiquement une statistique en histogramme avec les données notes["note"]
+
+<Représenter>graphiquement une statistique en boîte à moustaches avec les données notes["note"]
+
+<h1>Une estimation
+Ces notes sont lues comme un échantillon : l'intervalle encadre la moyenne qu'on attendrait d'une autre promotion.
+
+<Calculer>l'intervalle de confiance à 95 % de la moyenne de la série notes["note"]

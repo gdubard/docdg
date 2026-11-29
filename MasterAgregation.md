@@ -168,7 +168,7 @@ document { niveau: master 1; }
 <Dresser>les prérequis du modèle de Debye de la capacité thermique
 ```
 
-**La base est unique aux trois matières.** Un énoncé de chimie quantique dépend de la perturbation stationnaire du corpus de physique, qui dépend elle-même du théorème spectral du corpus de mathématiques. Rien n'est réécrit : les forces de dispersion se démontrent par le second ordre de perturbation, la chaîne gaussienne par la marche aléatoire de l'équation de Langevin, et le graphe le dit.
+**Le corpus est unique aux trois matières.** Un énoncé de chimie quantique dépend de la perturbation stationnaire du corpus de physique, qui dépend elle-même du théorème spectral du corpus de mathématiques. Rien n'est réécrit : les forces de dispersion se démontrent par le second ordre de perturbation, la chaîne gaussienne par la marche aléatoire de l'équation de Langevin, et le graphe le dit.
 
 **Au master, rien ne reste en suspens.** Les résultats que la licence énonce sans preuve y portent un ancrage « démontré » propre, sans qu'aucun énoncé soit dupliqué : c'est le même énoncé, lu à deux niveaux.
 

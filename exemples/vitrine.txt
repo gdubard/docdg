@@ -222,7 +222,7 @@ tant que terme est inférieur à 200 {
 <page suivante h1>Nombres et calcul
 
 <h3>Le corpus parle, le document ne recopie rien
-	Chaque énoncé est tiré de la base embarquée : 1 674 énoncés et 608 démonstrations, du CP à l'agrégation. On le nomme, il s'écrit.
+	Chaque énoncé est tiré du corpus embarqué : 1 674 énoncés et 608 démonstrations, du CP à l'agrégation. On le nomme, il s'écrit.
 
 <Énoncer>les priorités opératoires
 
@@ -287,7 +287,7 @@ pour n ∈ {100 ; 400 ; 1600 ; 6400} {
 
 <Vérifier>l'homogénéité de div(E) = ρ / ε_0 avec E champ électrostatique, ρ densité volumique de charge, ε_0 permittivité du vide
 
-	La première relation est fausse d'une puissance de célérité, et docdg le dit avant l'impression. C'est le même contrôle qui valide la base à la compilation.
+	La première relation est fausse d'une puissance de célérité, et docdg le dit avant l'impression. C'est le même contrôle qui valide le corpus à la compilation.
 
 <h3>Les unités se convertissent avec leur dimension
 <Convertir>13,6 eV en J

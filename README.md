@@ -1,4 +1,4 @@
-# *DocDG 4.1*
+# *DocDG 4.2*
 
 **docdg** est une application de composition documentaire, écrite pour les
 enseignants et les chercheurs du secondaire et du supérieur, autour d'un
@@ -10,14 +10,18 @@ géométrie plane et spatiale, statistiques et analyse de données,
 physique-chimie et rédaction longue (chapitres, renvois croisés,
 bibliographie).
 
-**Nouveau dans la 4.1 : les tables de données.** Un document lit un fichier
-CSV, Arrow ou Parquet, ou une base DuckDB ou SQLite, puis l'interroge en
+**Nouveau dans la 4.2 : les données venues d'ailleurs.** Un document lit un
+classeur Excel, déclare une base de données, la définit par le script d'un TP
+ou joint un serveur PostgreSQL, MySQL ou MariaDB ; il décrit et croise ses
+tables, les met en forme, leur ajuste une régression linéaire ou logistique,
+et dit d'où viennent ses données. Depuis la 4.1, il lit un fichier CSV, Arrow
+ou Parquet, ou une base de données DuckDB ou SQLite, puis l'interroge en
 français ou en SQL : [les requêtes en français](docs/SQL_FRANCAIS.md) ·
 [interroger des données](docs/DONNEES_DUCKDB_D2.md) ·
 [feuilleter et exporter une table](docs/DONNEES_ARROW_D3.md) ·
 [personnaliser le corpus](docs/CORPUS_DUCKDB_D1.md).
 
-> L'interface de DocDG 4.1 : [rubans, volets, saisies et export](docs/INTERFACE.md).
+> L'interface de DocDG 4.2 : [rubans, volets, saisies et export](docs/INTERFACE.md).
 
 **Auteur et mainteneur :** Gérard Dubard — docdg69@gmail.com
 **Licence :** gratuiciel propriétaire — voir [CLUF.md](CLUF.md)
@@ -29,11 +33,11 @@ français ou en SQL : [les requêtes en français](docs/SQL_FRANCAIS.md) ·
 
 > *Un petit langage de balises, cohérent, pour les documents qu'un enseignant fabrique réellement.*
 
-[![Version](https://img.shields.io/badge/version-4.1-2980b9?style=flat-square)](NOUVEAUTES.md)
+[![Version](https://img.shields.io/badge/version-4.2-2980b9?style=flat-square)](NOUVEAUTES.md)
 [![Standalone](https://img.shields.io/badge/distribution-autonome-27ae60?style=flat-square)](https://github.com/gdubard/docdg)
 [![Licence](https://img.shields.io/badge/licence-propriétaire_freeware-8e44ad?style=flat-square)](CLUF.md)
 
-**[Nouveautés de la 4.1](NOUVEAUTES.md)**
+**[Nouveautés de la 4.2](NOUVEAUTES.md)**
 
 > **Règle normative depuis la version 3.9 : typage explicite obligatoire.** Toute nouvelle variable, tout style, conteneur, paramètre de fonction, type de retour, résultat de saisie et indice de boucle doit porter un **type déclaré explicitement** : l'ensemble pour un nombre ou un booléen (`∈ ℕ`, `∈ 𝔹`), ou le type en toutes lettres **avec son article français** (`un entier`, `une liste d'entiers`, `un style`). Une inférence possible ne dispense jamais de la déclaration. Par exemple `soit n ∈ ℕ tel que n = 5` et `soit h1 un style défini par <bleu gras>` ; `soit n = 5` et `soit n: entier naturel = 5` ne déclarent aucune variable et restent du texte sans avertissement. Une utilisation ultérieure d'un nom sans déclaration valide est signalée à son emplacement. Une réaffectation n'est **pas** une déclaration : `n ← 6`. Le contrat détaillé figure dans [Typage obligatoire](docs/TYPAGE_OBLIGATOIRE.md).
 
@@ -118,7 +122,7 @@ Chaque bloc de code de ces manuels, comme chaque exemple du dossier `exemples/`,
 20. [L'écriture en réglure](#%EF%B8%8F-lécriture-en-réglure) — la réglure Seyès, la cursive, les styles et les mathématiques sur les lignes
 21. [La physique-chimie](#%EF%B8%8F-la-physique-chimie) — équations, masses molaires, avancement, unités, constantes, incertitudes
 22. [La frise chronologique](#%EF%B8%8F-la-frise-chronologique) — l'histoire entre en scène : dates, titres, détails
-23. [Le corpus : le personnaliser, l'emprunter](#%EF%B8%8F-le-corpus--le-personnaliser-lemprunter) — l'onglet Édition, le journal, la base d'un établissement
+23. [Le corpus : le personnaliser, l'emprunter](#%EF%B8%8F-le-corpus--le-personnaliser-lemprunter) — l'onglet Édition, le journal, le corpus d'un établissement
 24. [Les exemples, par niveau](#%EF%B8%8F-les-exemples-par-niveau)
 25. [Les documents complexes](#-les-documents-complexes)
 26. [Comprendre les erreurs et les cas particuliers](#-comprendre-les-erreurs-et-les-cas-particuliers)
@@ -315,7 +319,7 @@ document {
 | `graine`     | entier positif     | *absente*   | Fixe les tirages : le document devient reproductible, l'énoncé et son corrigé coïncident. Absente, chaque composition tire à neuf |
 | `récursion`  | entier de 10 à 100 000 | `500`   | Profondeur maximale des appels imbriqués d'une fonction. Au-delà, le calcul s'arrête avec un message, sans jamais faire planter l'application ; relevez la limite pour une récursion profonde mais légitime |
 | `niveau`     | texte              | *absent*    | Le niveau scolaire du document, en toutes lettres — de `CP` à `master 2`. Il décide de ce que le corpus admet et de ce qu'il démontre |
-| `corpus`     | chemin             | *embarqué*  | Désigne une base personnelle (`.docdgc`) à la place de la base embarquée — celle d'un enseignant ou d'un établissement |
+| `corpus`     | chemin             | *embarqué*  | Désigne un corpus personnel (`.docdgc`) à la place du corpus embarqué — celui d'un enseignant ou d'un établissement |
 
 > **🖱️ Sans écrire le bloc.** L'intercalaire **Document** du classeur affiche toutes ces options. Chaque changement met à jour le bloc `document { }` en tête du fichier, sans bouton à presser, en n'inscrivant que les réglages qui diffèrent du défaut.
 
@@ -356,11 +360,11 @@ L'onglet **Saisie** de l'application porte sept rubans, décrits en détail dans
 
 | ruban | ce qu'on y trouve |
 |---|---|
-| **Fichier** | Nouveau, Ouvrir, Enregistrer sous et Exporter ; le chemin de la source et celui du dernier PDF exporté ; les tables du document, à exporter en Parquet ou en Arrow |
+| **Fichier** | Nouveau, Ouvrir, Enregistrer sous et Exporter ; le chemin de la source et celui du dernier PDF exporté ; les tables du document, à exporter en Parquet, en Arrow ou en classeur Excel |
 | **Document** | tous les réglages du bloc `document { }` — page, texte, marges, espacements, conduite, numérotation, niveau, corpus |
 | **Styles** | tout ce qui se met entre chevrons sans verbe : caractère, alignement, couleur et fond, police, taille, niveau de titre et forme de numérotation |
 | **Actions** | les trente-sept verbes, rangés par catégorie, et leurs objets, filtrés par matière et par niveau |
-| **Corpus** | les énoncés et les démonstrations de la base, filtrés par matière, niveau, domaine et type |
+| **Corpus** | les énoncés et les démonstrations du corpus, filtrés par matière, niveau, domaine et type |
 | **Mathématiques** | les formules prêtes à l'emploi, en cinq domaines puis en catégories |
 | **Programmation** | déclarations, saisies, calcul matriciel, structures et instructions du langage algorithmique |
 
@@ -1250,9 +1254,9 @@ La première vérifie l'initialisation et l'hérédité par le calcul, puis réd
 <Montrer>l'existence et l'unicité de la division euclidienne
 ```
 
-La base ne contient **que** ce qu'aucun outil ne sait faire : une idée, une construction, un argument de structure. Tout ce qu'une identité ou une inégalité vérifiable démontre relève de SymPy — deux sources pour un même résultat finiraient par diverger. On y trouve donc l'irrationalité de √2, le théorème de Cantor, la divergence de la série harmonique, la caractérisation d'un sous-groupe ; on n'y trouve ni la formule du binôme ni l'inégalité de Bernoulli, qui se vérifient par le calcul.
+La bibliothèque ne contient **que** ce qu'aucun outil ne sait faire : une idée, une construction, un argument de structure. Tout ce qu'une identité ou une inégalité vérifiable démontre relève de SymPy — deux sources pour un même résultat finiraient par diverger. On y trouve donc l'irrationalité de √2, le théorème de Cantor, la divergence de la série harmonique, la caractérisation d'un sous-groupe ; on n'y trouve ni la formule du binôme ni l'inégalité de Bernoulli, qui se vérifient par le calcul.
 
-L'énoncé est reconnu après normalisation — accents, mathématiques et ponctuation n'y font rien. Un raisonnement précisé dans la balise l'emporte sur celui de la fiche, et un énoncé absent fait proposer les plus proches. La base vit dans `transpiler/src/maths/demonstrations.json` et suit les versions du logiciel : chaque fiche porte son identifiant, ses clés, son niveau, son raisonnement et son corps **en docdg**.
+L'énoncé est reconnu après normalisation — accents, mathématiques et ponctuation n'y font rien. Un raisonnement précisé dans la balise l'emporte sur celui de la fiche, et un énoncé absent fait proposer les plus proches. La bibliothèque vit dans `transpiler/src/maths/demonstrations.json` et suit les versions du logiciel : chaque fiche porte son identifiant, ses clés, son niveau, son raisonnement et son corps **en docdg**.
 
 <a id="les-actions"></a>
 
@@ -3112,9 +3116,9 @@ soit ventes une liste de décimaux telle que ventes = {2 ; 2,8 ; 4,1 ; 4,9}
 
 Dans **Fichier → Tables**, cliquez sur **Aperçu** à côté du nom pour parcourir les lignes et les colonnes. Le nom de la table permet de l’exporter. [Guide de l’aperçu et des statistiques par lots](docs/DONNEES_ARROW_D3.md).
 
-Un fichier de données — l'export d'un tableur ou d'un logiciel de vie scolaire, un fichier écrit par Polars ou pandas, une base DuckDB — se charge dans une **table**. La table s'emploie ensuite par ses colonnes, dans les actions que l'on connaît déjà : `<Calculer>`, `<Représenter>`, `<Dresser>`.
+Un fichier de données — l'export d'un tableur ou d'un logiciel de vie scolaire, un fichier écrit par Polars ou pandas, une base de données DuckDB — se charge dans une **table**. La table s'emploie ensuite par ses colonnes, dans les actions que l'on connaît déjà : `<Calculer>`, `<Représenter>`, `<Dresser>`.
 
-`exemples/donnees.txt` mène une analyse entière sur un an de relevés : lire un fichier et une base, décrire une série, choisir, regrouper et joindre par des requêtes, ajuster une droite, borner une période par des dates, estimer et tester.
+`exemples/donnees.txt` mène une analyse entière sur un an de relevés : lire un fichier et une base de données, décrire une série, choisir, regrouper et joindre par des requêtes, ajuster une droite, borner une période par des dates, estimer et tester.
 
 **Syntaxe :** `soit NOM une table telle que NOM = <Lire>le fichier "CHEMIN"` — `<Lire>` n'apparaît que là, dans la déclaration d'une table.
 
@@ -3132,6 +3136,7 @@ soit classe une table telle que classe = <Lire>le fichier "DONNEES/classe.csv"
 | `.csv`, `.tsv`, `.txt` | Texte à séparateurs | un tableur, un logiciel de gestion, `to_csv`, `write_csv` |
 | `.arrow`, `.feather`, `.ipc` | Apache Arrow | Polars (`write_ipc`), pandas (`to_feather`) |
 | `.parquet`, `.pq` | Apache Parquet | Polars (`write_parquet`), pandas (`to_parquet`) |
+| `.xlsx`, `.xlsm` | Classeur Excel, lu feuille par feuille | Excel, LibreOffice Calc, Numbers, Google Sheets (« Enregistrer sous », format Excel) |
 
 **Le fichier CSV se lit tel qu'un tableur l'exporte, en France comme ailleurs.** Sa première ligne nomme les colonnes. Le séparateur — point-virgule, tabulation ou virgule — est reconnu ; avec le point-virgule ou la tabulation, la virgule est décimale ; avec la virgule, le point est décimal et la virgule peut séparer les milliers (`"1,234.5"`). L'encodage est reconnu lui aussi : UTF-8, Windows-1252, UTF-16. Le fichier garde sa convention, le document garde la sienne : la table s'écrit toujours à la française, `1 234,5` et `21/06/2025`.
 
@@ -3142,10 +3147,12 @@ soit classe une table telle que classe = <Lire>le fichier "DONNEES/classe.csv"
 | `12`, `-7`, `1 234` | liste d'entiers |
 | `12,5`, `1 234,5`, `1,5e3` — et `12.5` | liste de décimaux |
 | `14/07/2026`, `2026-07-14`, `14 juillet 2026` — et `07/14/2026` | liste de dates |
+| `14/07/2026 08:30`, `14/07/2026 8:30:15`, `2026-07-14 08:30:15`, `2026-07-14T08:30:15.250` | liste d'horodatages |
+| `1:30`, `08:30:15`, `125:10:00,5` — et `PT1H30M`, `0 days 01:30:00` | liste de durées |
 | `vrai`, `faux`, `oui`, `non`, `true`, `false`, `yes`, `no`, en minuscules comme en majuscules | liste de booléens |
 | tout autre texte, et les codes comme `01000` | liste de chaînes de caractères |
 
-Une date à barres se lit jour, mois, année. Elle se lit mois, jour, année, à l'américaine, quand la colonne le prouve : une valeur au moins porte un deuxième nombre supérieur à 12, et aucune n'en porte au premier. Une colonne qui ne contient que `0` et `1` reste une colonne d'entiers : c'est l'usage des indicatrices, dont la somme est un effectif.
+Une date à barres se lit jour, mois, année. Elle se lit mois, jour, année, à l'américaine, quand la colonne le prouve : une valeur au moins porte un deuxième nombre supérieur à 12, et aucune n'en porte au premier. Un **horodatage** est une date suivie d'une heure, de `0:00` à `23:59:59`, à la microseconde près ; il suit la même règle pour l'ordre du jour et du mois. Une colonne qui mêle des dates et des horodatages est une colonne d'horodatages, la date seule valant minuit. Un horodatage qui porte un fuseau — `2026-07-14T08:30:00Z`, `…+02:00` — reste une chaîne de caractères : DocDG ne déplace pas une heure d'un fuseau à l'autre. Une **durée** s'écrit en heures et minutes, avec les secondes s'il y en a : `1:30`, `0:02:15,5`, les heures n'étant pas bornées à 24. Une heure seule, `08:30`, est une durée, le temps écoulé depuis minuit — c'est le choix de R (`hms`). Les écritures de pandas (`0 days 01:30:00`) et de la norme ISO 8601 (`PT1H30M`) sont lues aussi. Une colonne qui ne contient que `0` et `1` reste une colonne d'entiers : c'est l'usage des indicatrices, dont la somme est un effectif.
 
 Une cellule vide, ou qui porte `NA`, `N/A`, `NaN` ou `NULL`, est une **valeur manquante**. Une colonne qui mêle des nombres et autre chose reste une colonne de chaînes ; employée comme une série, elle dit la ligne du fichier qui l'empêche d'être numérique.
 
@@ -3163,7 +3170,35 @@ La table : #notes.
 <Dresser>un tableau avec les données notes
 ```
 
-Un entête peut porter une espace, `"jour du relevé"`, et les guillemets français sont lus aussi : `avec les entêtes « id », « nom » et « note »`. Le nombre d'entêtes égale le nombre de champs. Les types ne servent qu'au diagnostic : une première ligne lue comme des entêtes alors qu'elle a le type des valeurs de ses colonnes, ou lue comme une donnée alors qu'elle ressemble à des entêtes, donne un avertissement en orange, et la table est lue telle que l'écriture le dit. Un fichier entièrement textuel ne permet aucune comparaison : c'est à l'auteur de dire qu'il n'a pas d'entêtes. Une base, un fichier Arrow ou Parquet nomment toujours leurs colonnes : elles se renomment par `<Renommer>`.
+Un entête peut porter une espace, `"jour du relevé"`, et les guillemets français sont lus aussi : `avec les entêtes « id », « nom » et « note »`. Le nombre d'entêtes égale le nombre de champs. Les types ne servent qu'au diagnostic : une première ligne lue comme des entêtes alors qu'elle a le type des valeurs de ses colonnes, ou lue comme une donnée alors qu'elle ressemble à des entêtes, donne un avertissement en orange, et la table est lue telle que l'écriture le dit. Un fichier entièrement textuel ne permet aucune comparaison : c'est à l'auteur de dire qu'il n'a pas d'entêtes. Une base de données, un fichier Arrow ou Parquet nomment toujours leurs colonnes : elles se renomment par `<Renommer>`.
+
+**Un classeur se lit par ses feuilles.** Un classeur Excel porte plusieurs feuilles : on nomme celle que l'on veut, puis le classeur. Le nom de la feuille s'écrit comme dans l'onglet du tableur, majuscules et accents compris.
+
+**Syntaxe :** `soit NOM une table telle que NOM = <Lire>la feuille "FEUILLE" du classeur "CHEMIN"`
+
+Une feuille de travail est souvent habillée : un titre au-dessus du tableau, une note en dessous, un second tableau à côté. On isole alors le tableau par sa **plage**, écrite comme dans le tableur, d'un coin à l'autre : `<Lire>la plage "B3:C6" de la feuille "Bilan" du classeur "CHEMIN"`. Sans plage, la table va de la première cellule remplie à la dernière ; les lignes entièrement vides sont ignorées.
+
+```docdg
+soit ventes une table telle que ventes = <Lire>la feuille "Ventes" du classeur "DONNEES/ventes.xlsx"
+La table : #ventes.
+<Dresser>un tableau avec les données ventes
+
+soit bilan une table telle que bilan = <Lire>la plage "B3:C6" de la feuille "Bilan" du classeur "DONNEES/ventes.xlsx"
+<Dresser>un tableau avec les données bilan
+```
+
+| **Dans la feuille** | **Dans la table** |
+| --- | --- |
+| une formule | son dernier résultat, tel que le tableur l'a enregistré : DocDG ne recalcule pas une feuille |
+| un nombre, quel que soit son affichage (`25 %`, `1 250,00 €`) | sa valeur : `0,25`, `1250` |
+| une date | une date |
+| une date qui porte une heure | un horodatage, à la milliseconde près |
+| une heure seule, une durée | une durée, à la milliseconde près |
+| `VRAI`, `FAUX` | un booléen |
+| une cellule en erreur — `#DIV/0!`, `#N/A`, `#VALEUR!` | une valeur manquante, et leur nombre est dit sous la déclaration |
+| les couleurs, les bordures, les cellules fusionnées, les graphiques | rien : seule la valeur des cellules est lue |
+
+Les types des colonnes, les valeurs manquantes et `avec les entêtes` suivent les règles du fichier CSV. Un classeur `.xls`, `.xlsb` ou `.ods` s'enregistre d'abord au format `.xlsx` depuis le tableur. DocDG ne modifie jamais un classeur : il le lit, et l'export d'une table écrit un nouveau fichier.
 
 **La table se lit par ses colonnes.** `classe["Note"]` est la colonne, une liste ; `classe["Élève" ; 2]` une cellule, par sa colonne puis son rang ; `longueur(classe)` le nombre de lignes ; `#classe` résume la table. Une colonne se déclare en liste comme toute autre valeur.
 
@@ -3201,6 +3236,34 @@ soit classe une table telle que classe = <Lire>le fichier "DONNEES/classe.csv"
 <Dresser>un tableau avec les 2 premières lignes de classe
 ```
 
+**Le tableau se met en forme dans son corps.** Entre accolades, chaque ligne est une règle de présentation. La table garde ses valeurs exactes : seule leur écriture change.
+
+**Syntaxe :** `<Dresser>un tableau avec les données TABLE {` puis une règle par ligne, puis `}`
+
+| **Règle** | **Effet** |
+| --- | --- |
+| `"Prix" en euros` | deux décimales, milliers séparés, le signe € : `1 250,50 €` |
+| `"Part" en pourcentage` | la valeur multipliée par cent, une décimale, le signe % : `0,256` s'écrit `25,6 %` |
+| `"Note" avec 1 décimale`, `"Note" sans décimale` | l'arrondi d'écriture, au plus proche, le cinq vers le haut |
+| `"Effectif" avec le séparateur de milliers` | `12 000` |
+| `"p_valeur" avec 3 chiffres significatifs` | `0,0172`, `12,3`, `1250` — les décimales s'arrêtent au troisième chiffre qui compte, sans zéro final ; la partie entière reste entière |
+| `"Poids" avec l'unité "kg"` | l'unité après le nombre |
+| `"Note" en rouge sous 10` | la couleur des valeurs passé un seuil : `sous`, `jusqu'à`, `au-dessus de`, `à partir de` |
+| `le total de "Absences"` | une ligne « Total » en bas du tableau ; de même `la moyenne de`, `le minimum de`, `le maximum de` |
+
+Une règle nomme une colonne, plusieurs — `"Note" et "Absences"` — ou `toutes les colonnes`, qui vaut pour les colonnes de nombres et cède devant la règle propre à une colonne. Les formats s'enchaînent : `"Poids" avec 2 décimales, l'unité "kg" et le séparateur de milliers`, `"Part" en pourcentage sans décimale`. Plusieurs seuils se suivent, et le premier qui convient donne sa couleur : `"Note" en rouge sous 8 et en vert à partir de 16`. Un seuil s'écrit dans l'unité de la table, ou en pourcentage : `sous 50 %` vaut `sous 0,5`.
+
+```docdg
+soit classe une table telle que classe = <Lire>le fichier "DONNEES/classe.csv"
+<Dresser>un tableau avec les données classe {
+	"Note" avec 1 décimale et en rouge sous 10
+	la moyenne de "Note"
+	le total de "Absences"
+}
+```
+
+Un calcul de bas de tableau porte sur toute la table : il est refusé sous un tableau qui n'en dresse que le début. Les valeurs manquantes n'y entrent pas. La première colonne porte le libellé de la ligne, « Total » ou « Moyenne ».
+
 **La date** se déclare, se compare et se trie comme un nombre ; elle s'affiche à la française.
 
 ```docdg
@@ -3214,6 +3277,87 @@ si fête < rentrée {
 	La fête nationale précède la rentrée du #rentrée.
 }
 ```
+
+**L'horodatage** joint l'heure à la date : `14/07/2025 16:00`, ou `2025-07-14 16:00:30` à la norme ISO. Il se déclare, se compare et se trie comme une date, et s'affiche à la française, sans secondes quand elles sont nulles. Il n'a pas de fuseau : c'est l'heure telle qu'elle est écrite. Dans une requête en français, `date(h)` en donne le jour, `heure(h)`, `minute(h)` et `seconde(h)` en donnent l'heure.
+
+```docdg
+soit alertes une table telle que alertes = <Lire>le fichier "DONNEES/alertes.csv"
+soit bascule un horodatage tel que bascule = 14/07/2025 16:00
+soit soir une table telle que soir = <Interroger>alertes {
+	avec Station, Motif, Début et tranche = heure(Début)
+	où Début ⩾ #bascule
+	trier par Début
+}
+Depuis le #bascule :
+<Dresser>un tableau avec les données soir
+```
+
+| **Écrit** | **Réponse** |
+| --- | --- |
+| `soit h un horodatage tel que h = 14/07/2025` | « 14/07/2025 » n'est pas un horodatage : écrivez la date puis l'heure, « 14/07/2026 08:30 » ou « 2026-07-14 08:30:15 » |
+| `avec plus = Début + 1` | à un horodatage on ajoute une durée, écrite en heures et minutes : « Début + 1:30 » |
+| `soit d une durée telle que d = 90` | « 90 » n'est pas une durée : écrivez les heures, les minutes et, s'il y en a, les secondes, « 1:30 » ou « 0:02:15,5 » |
+| `avec h = heures(Début)` | heures(…) compte une durée : « heures(Fin − Début) » ; heure(…), au singulier, donne l'heure d'un horodatage |
+
+**La durée** est la différence de deux horodatages. Elle s'écrit `1:30` — une heure et trente minutes —, se déclare, se compare et se trie ; dans une requête, elle s'ajoute à un horodatage ou à une date, se multiplie par un nombre, et se résume par `somme`, `moyenne`, `médiane`, `min` et `max`. `heures(d)`, `minutes(d)`, `secondes(d)` et `jours(d)` la comptent, et en font un nombre.
+
+```docdg
+soit alertes une table telle que alertes = <Lire>le fichier "DONNEES/alertes.csv"
+soit seuil une durée telle que seuil = 5:00
+soit longues une table telle que longues = <Interroger>alertes {
+	avec Station, Motif, durée = Fin − Début et en_heures = arrondi(heures(Fin − Début) ; 1)
+	où Fin − Début > #seuil
+	trier par durée décroissant
+}
+Les alertes de plus de #seuil :
+<Dresser>un tableau avec les données longues
+```
+
+| **Opération** | **Résultat** |
+| --- | --- |
+| horodatage − horodatage, horodatage − date | durée |
+| horodatage ± durée, date ± durée | horodatage |
+| durée ± durée, durée × nombre, durée ÷ nombre | durée |
+| durée ÷ durée | décimal |
+| date − date | entier, un nombre de jours, comme avant |
+
+**Le décimal exact** garde un nombre fixé de décimales, et ne s'arrondit pas. Un décimal ordinaire est une valeur approchée à quinze chiffres significatifs : il convient à une mesure. Un montant, lui, se compte au centime ; sa colonne se déclare `un décimal à 2 décimales`, et les colonnes `DECIMAL` d'une base de données, comme les `Decimal` d'un fichier Parquet ou Arrow, arrivent sous ce type. Un fichier CSV, lui, donne des décimaux ordinaires, comme dans pandas et R : `décimal(x ; 2)` les convertit dans une requête.
+
+```docdg
+soit caisse une table définie par {
+	numero un entier, clé primaire
+	montant un décimal à 2 décimales, obligatoire
+}
+
+<Insérer>dans caisse {
+	numero = 1 ; montant = 0,10
+	numero = 2 ; montant = 0,20
+	numero = 3 ; montant = 1249,90
+}
+soit bilan une table telle que bilan = <Interroger>caisse {
+	avec total = somme(montant), ttc = arrondi(somme(montant) × 1,2 ; 2) et moyen = moyenne(montant)
+}
+La table : #caisse.
+<Dresser>un tableau avec les données bilan {
+	"total" en euros
+	"ttc" en euros
+}
+```
+
+| **Calcul sur des décimaux exacts** | **Résultat** |
+| --- | --- |
+| `+`, `−`, `×` entre eux, avec un entier ou avec un nombre écrit dans la requête (`× 1,2`) | décimal exact |
+| `somme`, `min`, `max`, `arrondi(x ; n)`, `abs` | décimal exact |
+| `÷`, `moyenne`, `médiane`, `variance`, `écart-type`, et tout calcul avec un décimal ordinaire | décimal ordinaire |
+| `décimal(x ; 2)` | conversion en décimal à 2 décimales, de 1 à 9 décimales |
+| `décimal(x)` | conversion en décimal ordinaire |
+
+Dans un tableau, un décimal exact s'écrit avec toutes ses décimales, `0,10` ; `en euros`, `en pourcentage` et `le total de` le mettent en forme et l'additionnent sans passer par une valeur approchée.
+
+| **Écrit** | **Réponse** |
+| --- | --- |
+| `montant = 0,125` dans une colonne à 2 décimales | modification annulée : « montant » de caisse porte des décimaux à 2 décimales : la valeur donnée est un nombre qui a plus de 2 décimales ou trop de chiffres |
+| `montant un décimal à 12 décimales` | un décimal exact garde de 1 à 9 décimales — « un décimal à 2 décimales » |
 
 **Un conteneur devient une table par `table(…)`**, une conversion comme `entier(x)` ou `date(x)`. La table obtenue est une table du document : elle s'interroge, se modifie et s'exporte. Le chemin inverse existe déjà : `carnet["notes"]` est une liste.
 
@@ -3248,38 +3392,225 @@ soit groupe une table telle que groupe = table(fiches) avec les entêtes "préno
 La table : #groupe.
 ```
 
-`avec les entêtes` remplace toujours les entêtes donnés par défaut ; il est obligatoire quand le conteneur n'en a pas à offrir — une matrice, une liste de p-uplets, une liste donnée par une expression comme `table(trier(notes))`. Les types viennent de la déclaration du conteneur : un entier reste un entier ; un décimal, un rationnel ou un réel donne un décimal, valeur approchée à 15 chiffres significatifs ; une chaîne de caractères, un booléen ou une date gardent leur type. Un conteneur vide donne une table vide, aux colonnes typées ; une valeur manquante reste manquante ; l'ordre est celui de l'écriture. Aucune forme n'est devinée : une liste de listes est refusée, et le message propose une matrice ou une liste de p-uplets ; un complexe, une pile, une file ou un objet sont refusés avec leur raison.
+`avec les entêtes` remplace toujours les entêtes donnés par défaut ; il est obligatoire quand le conteneur n'en a pas à offrir — une matrice, une liste de p-uplets, une liste donnée par une expression comme `table(trier(notes))`. Les types viennent de la déclaration du conteneur : un entier reste un entier ; un décimal, un rationnel ou un réel donne un décimal, valeur approchée à 15 chiffres significatifs ; une chaîne de caractères, un booléen, une date, un horodatage ou une durée gardent leur type. Un conteneur vide donne une table vide, aux colonnes typées ; une valeur manquante reste manquante ; l'ordre est celui de l'écriture. Aucune forme n'est devinée : une liste de listes est refusée, et le message propose une matrice ou une liste de p-uplets ; un complexe, une pile, une file ou un objet sont refusés avec leur raison.
 
 **Polars et pandas écrivent, DocDG relit.** Un fichier Arrow ou Parquet garde ses types ; DocDG les ramène aux siens :
 
 | **Dans le fichier** | **Dans la table** |
 | --- | --- |
 | entiers de 8 à 64 bits | entiers |
-| décimaux en simple ou double précision, décimaux exacts | décimaux |
+| décimaux en simple ou double précision | décimaux |
+| décimaux exacts (`Decimal`), jusqu'à 38 chiffres et 18 décimales | décimaux exacts, avec leur nombre de décimales ; sans décimale et jusqu'à 18 chiffres, des entiers |
 | chaînes, catégories | chaînes de caractères |
 | dates ; horodatages tous à minuit, comme pandas range les dates | dates |
-| horodatages qui portent une heure, heures, durées | chaînes de caractères, au format ISO : `2026-03-01T08:30:00`, `08:30:00`, `PT5400S` |
+| horodatages sans fuseau qui portent une heure | horodatages, à la microseconde près |
+| durées, heures | durées, à la microseconde près |
+| horodatages avec fuseau | chaînes de caractères, au format ISO, avec leur fuseau |
 | valeur nulle, `NaN` | valeur manquante |
 | listes, structures, binaire | refusé : la colonne est nommée |
 
-**Une base DuckDB ou SQLite se lit par ses tables.** Enregistrez la base à côté du document ou dans un sous-dossier, puis nommez sa table ou sa vue. L’extension usuelle d’une base DuckDB est `.duckdb` ; un fichier DuckDB nommé `.db` convient aussi. Une base SQLite — le `.db` des travaux pratiques de NSI et de classes préparatoires — se lit et s’interroge de la même façon, sans conversion : à l’ouverture, DocDG verse ses tables et ses vues dans DuckDB, qui exécute les requêtes. Le fichier n’est jamais modifié. Une base SQLite est reprise jusqu’à 256 Mio. Une base tenue par un serveur — PostgreSQL, MySQL, SQL Server, Oracle — s’exporte d’abord vers un fichier `.duckdb` : [le guide des données](docs/DONNEES_DUCKDB_D2.md#apporter-une-base-dun-autre-système) donne les commandes.
+**Une base de données DuckDB ou SQLite se lit par ses tables.** Enregistrez la base de données à côté du document ou dans un sous-dossier, puis nommez sa table ou sa vue. L’extension usuelle d’une base de données DuckDB est `.duckdb` ; un fichier DuckDB nommé `.db` convient aussi. Une base de données SQLite — le `.db` des travaux pratiques de NSI et de classes préparatoires — se lit et s’interroge de la même façon, sans conversion : à l’ouverture, DocDG verse ses tables et ses vues dans DuckDB, qui exécute les requêtes. Le fichier n’est jamais modifié. Une base de données SQLite est reprise jusqu’à 256 Mio. Une base de données tenue par un serveur — PostgreSQL, MySQL, SQL Server, Oracle — s’exporte d’abord vers un fichier `.duckdb` : [le guide des données](docs/DONNEES_DUCKDB_D2.md#apporter-une-base-dun-autre-système) donne les commandes.
 
-**Syntaxe :** `soit NOM une table telle que NOM = <Lire>la table "TABLE" de la base "CHEMIN"`
+**Syntaxe :** `soit NOM une table telle que NOM = <Lire>la table "TABLE" de la base de données "CHEMIN"`
 
 ```docdg
-soit clients une table telle que clients = <Lire>la table "clients" de la base "DONNEES/magasin.duckdb"
+soit clients une table telle que clients = <Lire>la table "clients" de la base de données "DONNEES/magasin.duckdb"
 La table : #clients.
 <Dresser>un tableau avec les données clients
 ```
 
-Le nom de la table est, comme le chemin de la base, une chaîne de caractères : il s'écrit toujours entre guillemets, qu'il porte une espace ou non — `<Lire>la table "Élèves 2026" de la base "ecole.db"`.
+Le nom de la table est, comme le chemin de la base de données, une chaîne de caractères : il s'écrit toujours entre guillemets, qu'il porte une espace ou non — `<Lire>la table "Élèves 2026" de la base de données "ecole.db"`.
+
+**Une base de données se déclare une fois.** Quand un document lit plusieurs tables d'une même base de données, on la déclare par son système et son fichier ; ses tables se lisent ensuite par son nom, sans guillemets, et une requête s'adresse à elle directement. Le type s'appelle `base de données`, en toutes lettres.
+
+**Syntaxe :** `soit NOM une base de données telle que NOM = <Connecter>la base de données SYSTÈME "CHEMIN"` — le système est `DuckDB` ou `SQLite` pour un fichier, `PostgreSQL`, `MySQL` ou `MariaDB` pour un serveur, écrit ainsi.
+
+```docdg
+soit universite une base de données telle que universite = <Connecter>la base de données SQLite "DONNEES/scolarite.sqlite"
+soit salles une table telle que salles = <Lire>la table "salle" de la base de données universite
+soit plan une table telle que plan = <Lire>les tables de la base de données universite
+soit amphis une table telle que amphis = <Interroger>universite {
+	SELECT batiment, COUNT(*) AS salles FROM salle WHERE capacite >= 60 GROUP BY batiment ORDER BY batiment
+}
+La base de données : #universite. Elle compte #{longueur(salles)} salles.
+<Dresser>un tableau avec les données amphis
+```
+
+`<Lire>les tables de la base de données …` donne la structure de la base de données sous forme de table, une ligne par colonne : `table`, `colonne`, `type` — tel que la base de données le déclare —, `obligatoire` et `clé`. Elle se dresse et s'interroge comme une autre ; elle s'écrit aussi avec un chemin entre guillemets. Une base de données n'est pas une table : elle ne se dresse pas et ne s'exporte pas. La forme de la 4.1, avec le chemin entre guillemets à chaque lecture, reste valide.
+
+| **Écrit** | **Réponse** |
+| --- | --- |
+| `<Connecter>la base de données duckdb "m.duckdb"` | « duckdb » s'écrit « DuckDB » : « <Connecter>la base de données DuckDB "…" » |
+| `<Connecter>la base de données SQLite "m.duckdb"` | « m.duckdb » est une base de données DuckDB : écrivez « <Connecter>la base de données DuckDB "m.duckdb" » |
+| `<Lire>la table "salle" de la base de données ecole`, sans déclaration | « ecole » n'est pas une base de données du document : déclarez-la avant — « soit meteo une base de données telle que meteo = <Connecter>la base de données DuckDB "meteo.duckdb" » —, ou nommez son fichier entre guillemets |
+| `<Connecter>la base de données Oracle "ecole.connexion"` | DocDG ne joint pas un serveur Oracle : il joint PostgreSQL, MySQL et MariaDB — recopiez le script de la base de données entre les accolades de « <Connecter>la base de données Oracle { », ou exportez ses tables en fichier .duckdb, .parquet ou .csv |
+
+**Une base de données se définit aussi par son script.** Un énoncé de TP donne ses tables et leurs lignes : ce script s'écrit dans le document, entre les accolades de la déclaration, et la base de données est bâtie à chaque composition — sans fichier ni serveur.
+
+```docdg
+soit club une base de données telle que club = <Connecter>la base de données DuckDB {
+	CREATE TABLE adherent (id INTEGER PRIMARY KEY, prenom VARCHAR, ville VARCHAR);
+	INSERT INTO adherent VALUES (1, 'Zoé', 'Lyon'), (2, 'Noël', 'Bron'), (3, 'Léa', 'Lyon');
+}
+soit lyonnais une table telle que lyonnais = <Interroger>club {
+	SELECT prenom FROM adherent WHERE ville = 'Lyon' ORDER BY prenom
+}
+<Dresser>un tableau avec les données lyonnais
+```
+
+| Règle | Raison |
+| --- | --- |
+| Le script crée des tables et les remplit ; `COPY`, `ATTACH`, `INSTALL`, `SET` et leurs pareils sont refusés, et aucune fonction n'y lit un fichier | un document reçu ne doit ni lire ni écrire sur votre disque |
+| Une faute est dite à sa ligne du script | « ligne 3 du script — … » |
+| 2 000 lignes au plus | au-delà, la base de données s'enregistre en fichier `.duckdb`, que le document nomme |
+| Le nom du système dit le langage du script | DuckDB, MySQL, MariaDB, PostgreSQL, SQL Server, Oracle ou SQLite : voir « Un script écrit pour un autre système » |
+| L'accolade qui ferme est seule sur sa ligne | un script peut ainsi contenir n'importe quelle chaîne |
+| `<Interroger>` lit ; pour écrire, `<Exécuter>` | voir ci-dessous |
+
+**`<Exécuter>` écrit dans une base de données définie par son script.** Il s'écrit seul, en début de ligne, comme `<Mettre à jour>` pour une table ; ses instructions s'enchaînent, chacune close par « ; ». Il n'affiche rien : la suite du document lit la base de données ainsi changée.
+
+```docdg
+soit club une base de données telle que club = <Connecter>la base de données DuckDB {
+	CREATE TABLE adherent (id INTEGER PRIMARY KEY, prenom VARCHAR, ville VARCHAR);
+	INSERT INTO adherent VALUES (1, 'Zoé', 'Lyon'), (2, 'Noël', 'Bron'), (3, 'Léa', 'Lyon');
+}
+<Exécuter>sur la base de données club {
+	UPDATE adherent SET ville = 'Lyon' WHERE prenom = 'Noël';
+	DELETE FROM adherent WHERE id = 3;
+}
+soit lyonnais une table telle que lyonnais = <Interroger>club {
+	SELECT prenom FROM adherent WHERE ville = 'Lyon' ORDER BY prenom
+}
+<Dresser>un tableau avec les données lyonnais
+```
+
+| Règle | Raison |
+| --- | --- |
+| Une faute annule tout le bloc | « exécution annulée : ligne 2 des instructions — … » ; la base de données reste comme avant le bloc |
+| Rien n'est durable | la base de données est rebâtie à chaque composition : `<Exécuter>` ne s'applique jamais deux fois |
+| Sur un fichier ou sur un serveur, `<Exécuter>` est refusé | DocDG ne modifie jamais un fichier, et ne fait que lire sur un serveur |
+
+**Un script écrit pour un autre système est traduit.** Le script d'un TP est souvent écrit pour MySQL, PostgreSQL, SQL Server ou Oracle : nommez ce système, DocDG traduit le script et l'exécute sans serveur. Les requêtes et les instructions qui suivent s'écrivent dans le même langage.
+
+```docdg
+soit papeterie une base de données telle que papeterie = <Connecter>la base de données MySQL {
+	CREATE TABLE `article` (
+		`id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+		`libelle` VARCHAR(40) NOT NULL,
+		`prix` DECIMAL(6,2) NOT NULL,
+		`rayon` VARCHAR(20) DEFAULT 'divers',
+		PRIMARY KEY (`id`)
+	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+	INSERT INTO `article` (`libelle`, `prix`) VALUES ('Cahier', 2.40), ('Stylo', 1.15), ('Gourde', 9.90);
+}
+soit plus_chers une table telle que plus_chers = <Interroger>papeterie {
+	SELECT `id`, `libelle`, `prix`, `rayon` FROM `article` ORDER BY `prix` DESC LIMIT 0, 2
+}
+<Dresser>un tableau avec les données plus_chers
+```
+
+| Ce qui est repris | Ce qui en est fait |
+| --- | --- |
+| Tables, colonnes, `NOT NULL`, clés primaires, `UNIQUE`, valeurs par défaut simples | gardés ; les types sont ramenés à ceux de DocDG (`DATETIME`, `NVARCHAR(40)`, `NUMBER(10)`, `VARCHAR2`, `BIT`, `TINYINT(1)`…) |
+| `AUTO_INCREMENT`, `IDENTITY`, `SERIAL`, `GENERATED … AS IDENTITY` | la colonne se numérote seule |
+| Une valeur par défaut « maintenant » : `CURRENT_TIMESTAMP`, `NOW()`, `GETDATE()`, `SYSDATE` | l'instant où la base de données est bâtie, en temps universel |
+| Les types horaires avec fuseau : `TIMESTAMP WITH TIME ZONE`, `DATETIMEOFFSET` | ramenés à un horodatage sans fuseau, en temps universel |
+| Noms entre accents graves ou entre crochets, chaînes `N'…'`, guillemets échappés de MySQL, `dbo.`, `public.`, `GO` | réécrits |
+| `SELECT TOP 5`, `LIMIT 10, 5`, `ISNULL`, `NVL`, `FROM dual` | réécrits |
+| Clés étrangères, `CHECK`, index, options de table (`ENGINE=…`), `SET`, `USE`, `GRANT`, `COMMIT` | laissés de côté : ils ne changent pas les lignes |
+| Déclencheurs, procédures, fonctions, blocs `BEGIN … END`, `DELIMITER` | refusés à leur ligne : ils demandent un vrai serveur |
+
+**La limite à connaître.** La base de données est exécutée par DuckDB après traduction, pas par MySQL ni par Oracle. Les résultats peuvent différer du vrai serveur sur quelques points : comparaison de textes sans égard à la casse, division de deux entiers, fonctions de date. Deux noms qui ne diffèrent que par la casse sont confondus. Une instruction que DocDG ne sait pas traduire est refusée à sa ligne, avec le message de DuckDB.
+
+**Un serveur de bases de données se joint par un fichier de connexion.** PostgreSQL, MySQL et MariaDB se déclarent comme une base de données en fichier ; `<Connecter>` nomme alors un fichier `.connexion`, rangé dans le dossier du document. C'est lui, et lui seul, qui dit où est le serveur : un document ne porte jamais ni adresse ni mot de passe.
+
+```text
+soit ecole une base de données telle que ecole = <Connecter>la base de données PostgreSQL "ecole.connexion"
+soit departements une table telle que departements = <Lire>la table "departement" de la base de données ecole
+soit plan une table telle que plan = <Lire>les tables de la base de données ecole
+soit plancher ∈ ℕ tel que plancher = 170000
+soit riches une table telle que riches = <Interroger>ecole {
+	SELECT nom || ' (' || batiment || ')' AS departement, budget
+	FROM departement WHERE budget >= :plancher ORDER BY budget DESC LIMIT 3
+}
+```
+
+Le fichier de connexion est un texte, une clé par ligne ; une ligne qui commence par `#` est un commentaire.
+
+```text
+sgbd : PostgreSQL
+serveur : sql.exemple.fr
+port : 5432
+base : scolarite
+identifiant : lecture
+mot de passe : …
+```
+
+| **Clé** | **Rôle** |
+| --- | --- |
+| `sgbd` | `PostgreSQL`, `MySQL` ou `MariaDB` ; il doit être celui de la phrase, et celui du serveur — un MariaDB annoncé MySQL est refusé, parce que le nom dit au lecteur le dialecte des requêtes |
+| `serveur` | le nom ou l'adresse du serveur, sans protocole ni port |
+| `port` | facultatif : 5432 pour PostgreSQL, 3306 pour MySQL et MariaDB |
+| `base` | la base de données du serveur |
+| `identifiant` | le compte ; un compte qui ne fait que lire est le bon |
+| `mot de passe` | facultatif. Écrit, c'est le compte partagé d'une salle de TP, et le fichier voyage avec le dossier. Absent, DocDG le demande, une fois par session, sans l'enregistrer |
+| `chiffrement` | `exigé` ou `sans`. Sans cette clé, la connexion est chiffrée et le certificat du serveur vérifié, sauf vers `localhost` ou `127.0.0.1`. `sans` envoie le mot de passe en clair : il ne convient qu'à un serveur de la salle |
+| `certificat` | facultatif : le fichier PEM de l'autorité qui a signé le certificat du serveur, quand le poste ne la connaît pas |
+
+Ce qui diffère d'une base de données en fichier :
+
+| **Règle** | **Pourquoi** |
+| --- | --- |
+| La première connexion d'un document à un serveur attend votre accord | les documents s'échangent : en ouvrir un ne doit pas suffire à joindre un serveur |
+| Une requête s'écrit dans le dialecte du serveur, et une seule à la fois | `<Interroger>ecole { … }` l'envoie telle quelle ; les variables du document y entrent sous leur nom précédé de deux points |
+| Seule la lecture est admise | une instruction qui ne commence pas par `SELECT`, `WITH`, `VALUES`, `SHOW` ou `EXPLAIN` n'est pas envoyée, et la requête s'exécute dans une transaction en lecture seule ; le compte du serveur reste la vraie garantie |
+| Le serveur est lu une fois par session | DocDG recompose à chaque frappe ; il ne rejoint le serveur que pour une lecture nouvelle, ou sur « Actualiser les bases de données » |
+| Une requête est interrompue après 30 secondes, et une table porte un million de lignes au plus | le plafond est annoncé quand il coupe |
+| Sans réseau, la table est remplacée par un message | le reste du document se compose. Un document qui doit circuler lit plutôt un fichier : exportez les tables lues en `.duckdb`, `.parquet` ou `.arrow` |
+
+Les types sont ceux que le serveur déclare : entiers, décimaux, décimaux exacts avec leurs décimales (`NUMERIC`, `DECIMAL`), dates, horodatages, durées (`TIME`, `INTERVAL`), booléens (`BOOLEAN`, et `TINYINT(1)` sous MySQL et MariaDB), chaînes de caractères pour tout le reste. Un horodatage avec fuseau reste une chaîne ; une colonne binaire est refusée.
+
+| **Situation** | **Réponse** |
+| --- | --- |
+| première connexion | la connexion à sql.exemple.fr (PostgreSQL, base de données « scolarite », compte « lecture ») attend votre accord : un document ne joint un serveur qu'avec lui |
+| mauvais mot de passe | le serveur sql.exemple.fr refuse le compte « lecture » : l'identifiant ou le mot de passe ne conviennent pas — le mot de passe n'est jamais cité |
+| serveur éteint | le serveur sql.exemple.fr ne répond pas sur le port 5432 |
+| `<Interroger>ecole { DELETE FROM departement }` | une requête envoyée à un serveur ne fait que lire : elle commence par SELECT, WITH, VALUES, SHOW ou EXPLAIN, et non par « DELETE » |
+| `<Lire>la table "departement" de la base de données "ecole.connexion"` | « ecole.connexion » décrit un serveur : déclarez la base de données par <Connecter>, puis nommez-la sans guillemets |
+| `hôte : sql.exemple.fr` dans le fichier | ligne 2 : « hôte » n'est pas une clé d'un fichier de connexion ; les clés : sgbd, serveur, port, base, identifiant, mot de passe, chiffrement, certificat |
+
+**Dans l'application**, la demande paraît en bandeau au-dessus du document, sans interrompre la frappe : elle nomme le serveur, la base de données et le compte, dit si la connexion est chiffrée, et propose « Autoriser » ou « Refuser ». Si le fichier de connexion ne porte pas de mot de passe, le bandeau le demande dans un champ masqué ; il n'est gardé que pour la session, et un mot de passe que le serveur refuse est redemandé. L'accord vaut pour ce document, ce serveur et ce compte, jusqu'à la fermeture de DocDG. « Actualiser les bases de données » se trouve dans l'intercalaire Fichier, groupe Tables, dès qu'un document joint un serveur : il relit les tables et propose de nouveau une connexion refusée.
+
+DocDG ne joint pas de serveur SQL Server ni Oracle : leurs bases de données se recopient par leur script, comme ci-dessus.
+
+**Un document dit d'où viennent ses données.** `<Lire>les sources du document` donne la table de tout ce que le document a lu jusque-là — fichiers, classeurs, bases de données, serveurs —, dans l'ordre des lectures. Elle se place en fin de document, et s'interroge et se dresse comme une autre.
+
+```docdg
+soit alertes une table telle que alertes = <Lire>le fichier "DONNEES/alertes.csv"
+soit sources une table telle que sources = <Lire>les sources du document
+soit annexe une table telle que annexe = <Interroger>sources {
+	avec source, nature, lignes, empreinte
+}
+<Dresser>un tableau avec les données annexe
+```
+
+| Colonne | Ce qu'elle dit |
+| --- | --- |
+| `source` | le fichier, tel que le document le nomme ; pour un serveur, son fichier `.connexion` — jamais son adresse ; « le document » pour une base de données définie par son script |
+| `objet` | la table, la feuille, « requête » ou « structure » ; vide pour un fichier lu en entier |
+| `nature` | fichier CSV, classeur, fichier Parquet, base de données DuckDB, serveur PostgreSQL… |
+| `lignes`, `colonnes` | ce que la lecture a rendu |
+| `empreinte` | les seize premiers caractères de l'empreinte SHA-256 du fichier : `shasum -a 256 fichier` la redonne, et elle change dès qu'un octet change |
+| `date` | la dernière modification du fichier ; pour un serveur, l'instant de la lecture |
+
+Une même source lue deux fois ne compte qu'une fois. Placée avant les lectures, la demande répond qu'aucune source n'a encore été lue.
 
 **Une requête remplit une table.** `<Interroger>` exécute une requête SQL et range son résultat dans une table, qui s'emploie comme toute autre : par ses colonnes, dans un tableau, dans un diagramme.
 
-**Syntaxe :** `soit NOM une table telle que NOM = <Interroger>la base "CHEMIN" { REQUÊTE }` — la requête s'écrit entre accolades, sur la ligne ou sur plusieurs ; `<Interroger>` n'apparaît que là, dans la déclaration d'une table.
+**Syntaxe :** `soit NOM une table telle que NOM = <Interroger>la base de données "CHEMIN" { REQUÊTE }` — la requête s'écrit entre accolades, sur la ligne ou sur plusieurs ; `<Interroger>` n'apparaît que là, dans la déclaration d'une table.
 
 ```docdg
-soit ventes une table telle que ventes = <Interroger>la base "DONNEES/magasin.duckdb" {
+soit ventes une table telle que ventes = <Interroger>la base de données "DONNEES/magasin.duckdb" {
 	SELECT rayon, SUM(quantite * prix) AS total
 	FROM commandes
 	JOIN produits ON produits.id = commandes.produit
@@ -3293,12 +3624,12 @@ Le premier rayon est « #{ventes["rayon" ; 0]} », pour #{ventes["total" ; 0]} �
 
 **La requête s’écrit en SQL DuckDB.** Les chaînes SQL se mettent entre apostrophes et les identifiants délimités entre guillemets doubles. On peut employer des jointures, des agrégations, des fenêtres, des expressions de table communes et des tableaux croisés à catégories explicites.
 
-**La requête lit les données.** DocDG ouvre la base du document en lecture seule. Le bloc accepte une seule interrogation. La limite d’exécution est de cinq secondes.
+**La requête lit les données.** DocDG ouvre la base de données du document en lecture seule. Le bloc accepte une seule interrogation. La limite d’exécution est de cinq secondes.
 
-**Une requête lit aussi les fichiers du dossier du document.** Un fichier CSV, Parquet ou JSON se nomme entre apostrophes, à la place d’une table : DuckDB le lit lui-même, sans passer par `<Lire>` et sans la borne de 32 Mio. Une même requête joint ainsi une table de la base, un fichier Parquet, un fichier CSV et une table du document. Sans base, on écrit `<Interroger>les fichiers { REQUÊTE }` — ou `<Interroger>les tables { … }`, les deux formes acceptent tables et fichiers.
+**Une requête lit aussi les fichiers du dossier du document.** Un fichier CSV, Parquet ou JSON se nomme entre apostrophes, à la place d’une table : DuckDB le lit lui-même, sans passer par `<Lire>` et sans la borne de 32 Mio. Une même requête joint ainsi une table de la base de données, un fichier Parquet, un fichier CSV et une table du document. Sans base de données, on écrit `<Interroger>les fichiers { REQUÊTE }` — ou `<Interroger>les tables { … }`, les deux formes acceptent tables et fichiers.
 
 ```docdg
-soit bilan une table telle que bilan = <Interroger>la base "DONNEES/magasin.duckdb" {
+soit bilan une table telle que bilan = <Interroger>la base de données "DONNEES/magasin.duckdb" {
 	SELECT p.rayon, SUM(c.quantite * p.prix) AS total, MAX(r.remise) AS remise
 	FROM commandes AS c
 	JOIN produits AS p ON p.id = c.produit
@@ -3330,7 +3661,7 @@ Le nom du fichier s’écrit en toutes lettres, relativement au dossier du docum
 
 **Une requête peut dépasser la mémoire.** DuckDB travaille dans 512 Mio ; au-delà, un tri, une jointure ou un regroupement débordent sur le disque, dans le dossier temporaire du système, jusqu’à 4 Gio. Le résultat, lui, reste une table du document : un million de lignes au plus.
 
-**Un paramètre reçoit une variable du document.** Dans la requête, `:seuil` prend la valeur de la variable `seuil` — un nombre, une chaîne, un booléen ou une date. La valeur est liée à la requête, jamais recopiée dans son texte : c'est la requête préparée, celle qu'on enseigne contre l'injection.
+**Un paramètre reçoit une variable du document.** Dans la requête, `:seuil` prend la valeur de la variable `seuil` — un nombre, une chaîne, un booléen, une date, un horodatage ou une durée. La valeur est liée à la requête, jamais recopiée dans son texte : c'est la requête préparée, celle qu'on enseigne contre l'injection.
 
 ```docdg
 soit seuil ∈ 𝔻 tel que seuil = 12,5
@@ -3352,15 +3683,20 @@ Le paramètre porte le nom de la variable ; les formes sans nom (`?`, `?1`) et l
 | --- | --- |
 | des entiers | liste d'entiers |
 | des réels, ou des entiers et des réels | liste de décimaux |
+| des décimaux SQL de type `DECIMAL(p, s)` ou `NUMERIC(p, s)` | liste de décimaux à s décimales, sans arrondi ; `DECIMAL(p, 0)`, jusqu'à 18 chiffres, donne des entiers |
 | des textes | liste de chaînes de caractères |
 | des dates SQL de type `DATE` | liste de dates |
+| des horodatages SQL de type `TIMESTAMP`, quelle que soit leur précision | liste d'horodatages |
+| des durées SQL de type `INTERVAL`, des heures de type `TIME` | liste de durées |
+| une durée comptée en mois ou en années (`INTERVAL 2 MONTH`) | refusé : un mois n'a pas de longueur fixe |
+| un horodatage avec fuseau (`TIMESTAMPTZ`) | refusé : la colonne est nommée ; `CAST(… AS TIMESTAMP)` ou `CAST(… AS VARCHAR)` la convertit |
 | des booléens SQL | liste de booléens |
 | `NULL` | valeur manquante |
 | des données binaires, une valeur infinie | refusé : la colonne est nommée |
 
 La comparaison `prix > 3 AS cher` produit un booléen, `year(jour)` un entier et `strftime(jour, '%Y')` du texte. Chaque colonne du résultat doit avoir un nom distinct. Employez `AS` pour distinguer deux colonnes homonymes.
 
-**Les tables du document s'interrogent aussi.** Une requête voit, sous leur nom, les tables déjà déclarées — celle d'un CSV, celle d'un fichier Parquet, le résultat d'une autre requête. Sans base, on écrit `<Interroger>les tables { REQUÊTE }`.
+**Les tables du document s'interrogent aussi.** Une requête voit, sous leur nom, les tables déjà déclarées — celle d'un CSV, celle d'un fichier Parquet, le résultat d'une autre requête. Sans base de données, on écrit `<Interroger>les tables { REQUÊTE }`.
 
 ```docdg
 soit classe une table telle que classe = <Lire>le fichier "DONNEES/classe.csv"
@@ -3374,11 +3710,11 @@ soit bilan une table telle que bilan = <Interroger>les tables {
 <Dresser>un tableau avec les données bilan
 ```
 
-Dans la requête, les dates et les booléens gardent leurs types DuckDB `DATE` et `BOOLEAN`. Un nom de colonne contenant une espace s’écrit entre guillemets doubles, par exemple `"Né le"`. Avec une base, les tables du document s'ajoutent aux siennes, et une jointure les réunit. Si un même nom désigne une table de la base et une autre table du document, la requête est refusée : on renomme la table du document.
+Dans la requête, les dates et les booléens gardent leurs types DuckDB `DATE` et `BOOLEAN`. Un nom de colonne contenant une espace s’écrit entre guillemets doubles, par exemple `"Né le"`. Avec une base de données, les tables du document s'ajoutent aux siennes, et une jointure les réunit. Si un même nom désigne une table de la base de données et une autre table du document, la requête est refusée : on renomme la table du document.
 
 ```docdg
 soit remises une table telle que remises = <Lire>le fichier "DONNEES/remises.csv"
-soit tarif une table telle que tarif = <Interroger>la base "DONNEES/magasin.duckdb" {
+soit tarif une table telle que tarif = <Interroger>la base de données "DONNEES/magasin.duckdb" {
 	SELECT libelle, prix, remise, ROUND(prix * (1 - remise / 100.0), 2) AS net
 	FROM produits
 	JOIN remises ON remises.rayon = produits.rayon
@@ -3436,14 +3772,16 @@ soit admis une table telle que admis = <Interroger>classe {
 
 **Les conditions.** `=`, `≠`, `<`, `⩽`, `>`, `⩾` ; `et`, `ou`, `non` ; `x ∈ [a ; b]` (`BETWEEN`), `x ∈ {"6A" ; "6B"}` (`IN`), `x ∈ t["col"]` (`IN (SELECT …)`, sur les valeurs présentes de la colonne), et `∉` pour leur contraire ; `x est manquante`, `x n'est pas manquante` (`IS NULL`) ; `nom commence par "Ma"`, `finit par "on"`, `contient "ar"`, `correspond au modèle "M_r%"`, qui comparent les caractères exactement, majuscules et accents compris ; `il existe une ligne k de t où …`, `il n'existe aucune ligne k de t où …` (`EXISTS`) ; `x > toutes les valeurs de t["col"]`, `x > l'une des valeurs de t["col"]`. Une valeur manquante rend la comparaison inconnue, et la ligne n'est pas retenue : `x ∈ t["col"]` et `x ∉ t["col"]` sont tous deux inconnus pour un `x` manquant. Sur une colonne vide, « toutes » est vrai et « l'une » est faux, comme en mathématiques.
 
-**Les expressions.** `+`, `−`, `×`, `÷`, `%` ; `÷` rend toujours un décimal : `7 ÷ 2` vaut 3,5, et une division par zéro donne une valeur manquante. `+` met deux chaînes bout à bout, un nombre s'y écrivant avec sa virgule et une date en `jj/mm/aaaa` ; une date plus un entier avance d'autant de jours, et la différence de deux dates est un nombre de jours. `si condition { a } sinon { b }` choisit une valeur, avec les accolades de `si` partout dans DocDG ; `selon la valeur de x { [0 ; 10[ { "insuffisant" } [10 ; 14[ { "assez bien" } sinon { "bien" } }` range une valeur dans ses cas, comme partout dans DocDG, une valeur manquante ne choisissant aucun cas ; `note1 à défaut note2 à défaut 0` prend la première valeur présente (`COALESCE`).
+**Les expressions.** `+`, `−`, `×`, `÷`, `%` ; `÷` rend toujours un décimal : `7 ÷ 2` vaut 3,5, et une division par zéro donne une valeur manquante. `+` met deux chaînes bout à bout, un nombre s'y écrivant avec sa virgule et une date en `jj/mm/aaaa` ; une date plus un entier avance d'autant de jours, et la différence de deux dates est un nombre de jours. Un horodatage s'écrit dans la requête comme dans le document, `Début ⩾ 14/07/2025 16:00`, et se compare à une date, qui vaut alors minuit. La différence de deux horodatages est une durée, `Fin − Début` ; une durée s'écrit `1:30` et s'ajoute à un horodatage, `Début + 1:30`. `si condition { a } sinon { b }` choisit une valeur, avec les accolades de `si` partout dans DocDG ; `selon la valeur de x { [0 ; 10[ { "insuffisant" } [10 ; 14[ { "assez bien" } sinon { "bien" } }` range une valeur dans ses cas, comme partout dans DocDG, une valeur manquante ne choisissant aucun cas ; `note1 à défaut note2 à défaut 0` prend la première valeur présente (`COALESCE`).
 
 | **Fonctions** | **SQL** |
 | --- | --- |
 | `arrondi(x ; 1)`, `abs(x)`, `racine(x)`, `partie entière(x)` | `ROUND`, `ABS`, `SQRT`, `FLOOR` |
 | `longueur(s)`, `majuscule(s)`, `minuscule(s)`, `s[1 à 3]`, `remplacer(s ; "a" ; "b")`, `élaguer(s)`, `indice de("a" ; s)` | `LENGTH`, `UPPER`, `LOWER`, `SUBSTR`, `REPLACE`, `TRIM`, `INSTR` |
-| `année(d)`, `mois(d)`, `jour(d)`, `jour de la semaine(d)` — du lundi, 1, au dimanche, 7 | `strftime` |
-| `entier(x)`, `décimal(x)`, `chaîne(x)`, `date(x)` | `CAST` |
+| `année(d)`, `mois(d)`, `jour(d)`, `jour de la semaine(d)` — du lundi, 1, au dimanche, 7 — d'une date ou d'un horodatage | `strftime` |
+| `heure(h)`, `minute(h)`, `seconde(h)` d'un horodatage ou d'une durée ; `date(h)` en donne le jour | `hour`, `minute`, `second`, `CAST(… AS DATE)` |
+| `heures(d)`, `minutes(d)`, `secondes(d)`, `jours(d)` : une durée comptée dans une unité, en décimal | `epoch` |
+| `entier(x)`, `décimal(x)`, `décimal(x ; 2)` — exact, à 2 décimales —, `chaîne(x)`, `date(x)`, `horodatage(x)`, `durée(x)` | `CAST` |
 | `effectif()`, `effectif(x)`, `effectif(où condition)`, `effectif(x sans doublons)` | `COUNT(*)`, `COUNT(x)`, `COUNT(*) FILTER (WHERE …)`, `COUNT(DISTINCT x)` |
 | `somme`, `moyenne`, `médiane`, `min`, `max`, `variance`, `écart-type` | `SUM`, `AVG`, …, au sens de `<Calculer>` pour la variance |
 | `énumération(nom ; ", ")` | `GROUP_CONCAT` |
@@ -3479,7 +3817,9 @@ soit les_deux une table telle que les_deux = sixieme_a ∩ externes
 <Dresser>un tableau avec les données les_deux
 ```
 
-**Une table se définit par ses colonnes, et se modifie.** Une table définie par ses colonnes, chacune avec son type et ses contraintes, commence vide ; chaque écriture vérifie ses contraintes, et une commande fautive est annulée en entier : « modification annulée : … ». Les commandes d'écriture modifient la table du document à partir de leur ligne, comme `←` une variable ; le fichier et la base ne sont jamais écrits, et le résultat se garde par l'export. Une table déclarée avant une modification garde l'état qu'elle avait : c'est une valeur. Un tableau montre la table telle qu'elle est à la fin de son paragraphe : une ligne vide sépare l'avant de l'après.
+**Une table se définit par ses colonnes, et se modifie.** Une table définie par ses colonnes, chacune avec son type et ses contraintes, commence vide ; chaque écriture vérifie ses contraintes, et une commande fautive est annulée en entier : « modification annulée : … ». Les commandes d'écriture modifient la table du document à partir de leur ligne, comme `←` une variable ; le fichier et la base de données ne sont jamais écrits, et le résultat se garde par l'export. Une table déclarée avant une modification garde l'état qu'elle avait : c'est une valeur. Un tableau montre la table telle qu'elle est à la fin de son paragraphe : une ligne vide sépare l'avant de l'après.
+
+Le type d'une colonne s'écrit avec son article : `un entier`, `un décimal`, `une chaîne de caractères`, `un décimal à 2 décimales` pour un décimal exact, `un booléen`, `une date`, `un horodatage` ou `une durée`.
 
 | **Contrainte** | **SQL** |
 | --- | --- |
@@ -3567,7 +3907,7 @@ soit ascendants une table définie par récurrence {
 <Dresser>un tableau avec les données ascendants
 ```
 
-**Ce qui est sans objet dans un document est refusé, avec sa raison** : les transactions (`BEGIN`, `COMMIT`, `ROLLBACK`), car un document s'exécute seul et n'écrit aucun fichier ; `GRANT` et `REVOKE`, car il n'a ni utilisateurs ni droits ; `CREATE INDEX`, car chaque interrogation travaille sur une copie en mémoire ; `PRAGMA`, `ATTACH`, `VACUUM`, réglages du moteur. Le SQL reste disponible pour le cours où il est l'objet d'étude : `<Interroger>les tables { … }` et `<Interroger>la base "…" { … }`, en lecture seule. Le tri suit l'ordre alphabétique français : « Émile » se range avant « Zoé ». `limiter` sans `trier par` est accepté, avec un avertissement en orange : les lignes retenues dépendraient de l'ordre de lecture.
+**Ce qui est sans objet dans un document est refusé, avec sa raison** : les transactions (`BEGIN`, `COMMIT`, `ROLLBACK`), car un document s'exécute seul et n'écrit aucun fichier ; `GRANT` et `REVOKE`, car il n'a ni utilisateurs ni droits ; `CREATE INDEX`, car chaque interrogation travaille sur une copie en mémoire ; `PRAGMA`, `ATTACH`, `VACUUM`, réglages du moteur. Le SQL reste disponible pour le cours où il est l'objet d'étude : `<Interroger>les tables { … }` et `<Interroger>la base de données "…" { … }`, en lecture seule. Le tri suit l'ordre alphabétique français : « Émile » se range avant « Zoé ». `limiter` sans `trier par` est accepté, avec un avertissement en orange : les lignes retenues dépendraient de l'ordre de lecture.
 
 | **Source** | **Message** |
 | --- | --- |
@@ -3598,7 +3938,106 @@ soit ascendants une table définie par récurrence {
 | `<Supprimer>la table parents`, que référence `enfants` | modification annulée : « parents » est référencée par enfants : supprimez d'abord cette table |
 | `<Interroger>les tables { BEGIN }` | […] BEGIN est refusé : un document s'exécute de haut en bas, seul, et n'écrit aucun fichier |
 
-**Le résultat suit ses sources.** La requête est rejouée dès que la base change, ou une table qu'elle nomme ; sinon son résultat est gardé, et le document ne l'attend pas. Une requête qui emploie `random()` ou la date du jour ne donne donc pas le même résultat d'une ouverture à l'autre.
+**Le résultat suit ses sources.** La requête est rejouée dès que la base de données change, ou une table qu'elle nomme ; sinon son résultat est gardé, et le document ne l'attend pas. Une requête qui emploie `random()` ou la date du jour ne donne donc pas le même résultat d'une ouverture à l'autre.
+
+**Une table se décrit et se croise.** Deux verbes remplissent une table à partir d'une autre : `<Décrire>` en dresse le profil, colonne par colonne ; `<Croiser>` en tire un tableau croisé. Comme `<Lire>` et `<Interroger>`, ils n'apparaissent que dans la déclaration d'une table ; le résultat se dresse, s'interroge et s'exporte comme toute table.
+
+**Syntaxe :** `soit NOM une table telle que NOM = <Décrire>la table TABLE`
+
+Le profil compte une ligne par colonne de la table décrite, et sept colonnes :
+
+| **Colonne du profil** | **Ce qu'elle dit** |
+| --- | --- |
+| `colonne`, `type` | le nom de la colonne et son type : entier, décimal, décimal à n décimales, chaîne de caractères, date, horodatage, durée, booléen |
+| `manquantes`, `distinctes` | le nombre de valeurs manquantes, et de valeurs différentes |
+| `minimum`, `maximum` | la plus petite et la plus grande valeur ; pour des chaînes, la première et la dernière dans l'ordre alphabétique |
+| `mode` | la valeur la plus fréquente, si une valeur revient au moins deux fois |
+
+**Syntaxe :** `soit NOM une table telle que NOM = <Décrire>les nombres de la table TABLE`
+
+Cette seconde forme ne retient que les colonnes de nombres et donne leurs indicateurs : `effectif`, le nombre de valeurs présentes, puis `moyenne`, `écart-type`, `minimum`, `médiane` et `maximum`. L'écart-type est σ, celui de `<Calculer>l'écart-type de la série …`. Ce sont des nombres : ils se trient, se comparent et se mettent en forme. La moyenne et l'écart-type y sont arrondis à quatre chiffres utiles, deux décimales au moins ; pour leur valeur exacte, on la demande à `<Calculer>`.
+
+**Syntaxe :** `soit NOM une table telle que NOM = <Croiser>les colonnes "A" et "B" de la table TABLE`
+
+Les valeurs de la colonne A donnent les lignes, celles de la colonne B les colonnes ; chaque case compte les lignes de la table qui portent ces deux valeurs. Un calcul remplace ce décompte, et `et les totaux` ajoute la ligne et la colonne de marge : `<Croiser>les colonnes "A" et "B" de la table TABLE avec la somme de "C" et les totaux`. Pour les effectifs avec leurs marges, on écrit `avec les totaux`.
+
+| **Calcul** | **Case** | **Marge** |
+| --- | --- | --- |
+| `les effectifs`, par défaut | le nombre de lignes | `Total` |
+| `la somme de "C"` | la somme de la colonne C, nombres ou durées | `Total` |
+| `la moyenne de "C"`, `la médiane de "C"` | sur les valeurs de C, nombres ou durées | `Ensemble`, calculée sur toutes les valeurs de la ligne ou de la colonne |
+| `le minimum de "C"`, `le maximum de "C"` | sur des nombres, des dates, des horodatages ou des durées | `Ensemble` |
+
+```docdg
+soit ventes une table telle que ventes = <Lire>la feuille "Ventes" du classeur "DONNEES/ventes.xlsx"
+
+soit profil une table telle que profil = <Décrire>la table ventes
+<Dresser>un tableau avec les données profil
+
+soit indicateurs une table telle que indicateurs = <Décrire>les nombres de la table ventes
+<Dresser>un tableau avec les données indicateurs {
+	toutes les colonnes avec 2 décimales
+}
+
+soit bilan une table telle que bilan = <Croiser>les colonnes "Rayon" et "Livré" de la table ventes avec la somme de "Quantité" et les totaux
+<Dresser>un tableau avec les données bilan
+```
+
+Une ligne dont l'une des deux valeurs croisées manque est écartée, et une valeur manquante de la colonne calculée n'entre pas dans le calcul : leur nombre est dit sous la déclaration. Une case sans aucune ligne vaut 0 pour les effectifs ; pour les autres calculs, c'est une valeur manquante. Les lignes et les colonnes se rangent dans l'ordre de leurs valeurs — alphabétique, sans tenir compte des accents, pour des chaînes. Une moyenne est arrondie à quatre chiffres utiles, deux décimales au moins ; pour choisir son nombre de décimales, on dresse le tableau avec la règle `toutes les colonnes avec 2 décimales`. La colonne B prend 50 valeurs distinctes au plus : au-delà, on la nomme en premier, pour la lire en lignes.
+
+**Un modèle s'ajuste à une table.** `<Ajuster>` explique une colonne par d'autres et remplit une table : celle des coefficients de la régression. La régression linéaire explique une colonne de nombres ; la régression logistique, une colonne à deux modalités.
+
+> **Deux régressions, deux usages.** `<Étudier>la régression multiple de la série … selon les séries …` (voir le [guide de la régression, de l'ACP et de l'ANOVA](docs/STATISTIQUES_MULTIVARIEES_S3.md)) rédige une étude : hypothèses, tableau des coefficients, diagnostics commentés, comme dans une copie. `<Ajuster>` remplit des tables, que la suite du document trie, croise, représente ou exporte, et admet des facteurs et la régression logistique. Sur les mêmes données, les deux donnent les mêmes coefficients.
+
+**Syntaxe :** `soit NOM une table telle que NOM = <Ajuster>la régression linéaire de "Y" sur "A", "B" et "C" dans la table TABLE`
+
+| **Demande** | **La table obtenue** |
+| --- | --- |
+| `la régression linéaire de "Y" sur …` | une ligne par terme : `terme`, `coefficient`, `erreur_type`, `t`, `p_valeur`, `borne_basse`, `borne_haute` |
+| `la régression logistique de "Y" sur …` | les mêmes colonnes, avec `z` à la place de `t` |
+| `les rapports de cotes de la régression logistique …` | une ligne par terme, sans la constante : `terme`, `rapport_de_cotes`, `borne_basse`, `borne_haute` |
+| `la qualité de la régression …` | deux colonnes, `indicateur` et `valeur` : observations, R², R² ajusté, écart-type résiduel, F et sa p-valeur, AIC ; pour la logistique, l'effectif de la modalité étudiée, la log-vraisemblance, les déviances, le khi-deux du modèle, le pseudo-R² de McFadden et l'AIC |
+| `les résidus de la régression …` | une ligne par ligne retenue : `ligne`, `observée`, `ajustée`, `résidu`, `résidu_standardisé`, `levier`, `cook` ; pour la logistique, `ligne`, `observée`, `prédite`, `probabilité`, `résidu` |
+
+Une colonne explicative est un nombre, un booléen ou un texte. Un texte est un facteur : chacune de ses modalités reçoit son écart à la modalité de référence, la première dans l'ordre alphabétique, qui figure dans la table avec un coefficient nul. Une constante est toujours estimée. Un carré, un produit, un logarithme s'obtiennent par une requête, qui ajoute la colonne.
+
+La régression logistique explique un booléen, ou une colonne de 0 et de 1. Pour toute autre colonne, la modalité étudiée se nomme : `la régression logistique de "Filière" = "Maths" sur …` oppose cette modalité à toutes les autres. Les résidus logistiques disent, pour chaque ligne, si elle porte la modalité étudiée (`observée`) et si le modèle la prédit (`prédite`, quand la probabilité atteint un demi) : `<Croiser>les colonnes "observée" et "prédite"` en dresse la matrice de confusion.
+
+L'intervalle de confiance est à 95 % ; `, au niveau de confiance de 90 %`, après le nom de la table, le change.
+
+```docdg
+soit releves une table telle que releves = <Lire>le fichier "DONNEES/releves.csv"
+soit complets une table telle que complets = <Interroger>releves {
+	avec Neige, Minimale, Maximale et Pluie
+	où Minimale n'est pas manquante et Maximale n'est pas manquante et Pluie n'est pas manquante
+}
+
+soit modele une table telle que modele = <Ajuster>la régression linéaire de "Maximale" sur "Minimale" et "Pluie" dans la table complets
+<Dresser>un tableau avec les données modele {
+	toutes les colonnes avec 4 chiffres significatifs
+}
+
+soit qualite une table telle que qualite = <Ajuster>la qualité de la régression linéaire de "Maximale" sur "Minimale" et "Pluie" dans la table complets
+<Dresser>un tableau avec les données qualite {
+	"valeur" avec 4 chiffres significatifs
+}
+
+soit flocons une table telle que flocons = <Ajuster>la régression logistique de "Neige" sur "Minimale" et "Pluie" dans la table complets
+<Dresser>un tableau avec les données flocons {
+	toutes les colonnes avec 4 chiffres significatifs
+}
+
+soit cotes une table telle que cotes = <Ajuster>les rapports de cotes de la régression logistique de "Neige" sur "Minimale" et "Pluie" dans la table complets
+<Dresser>un tableau avec les données cotes {
+	toutes les colonnes avec 3 chiffres significatifs
+}
+
+soit previsions une table telle que previsions = <Ajuster>les résidus de la régression logistique de "Neige" sur "Minimale" et "Pluie" dans la table complets
+soit confusion une table telle que confusion = <Croiser>les colonnes "observée" et "prédite" de la table previsions avec les totaux
+<Dresser>un tableau avec les données confusion
+```
+
+Une ligne où manque la colonne expliquée ou une colonne explicative est écartée, et leur nombre est dit sous la déclaration. Une colonne explicative qui se déduit des autres est refusée, et nommée. Quand les colonnes explicatives séparent parfaitement les deux modalités, la régression logistique n'a pas de coefficients finis : DocDG le dit au lieu d'en inventer. `<Ajuster>f(x) = a*x + b aux données {…}` garde son sens : la courbe ajustée à des points.
 
 **Une table s'exporte.** Le ruban **Fichier** montre, sous **Tables**, les tables du document : une pastille par table, avec son nombre de lignes. Un clic ouvre l'enregistrement ; l'extension choisit le format, `.parquet` par défaut ou `.arrow`. La table écrite est celle du document tel qu'il est au moment du clic, résultat d'une requête compris.
 
@@ -3606,12 +4045,17 @@ soit ascendants une table définie par récurrence {
 | --- | --- |
 | liste d'entiers | entier sur 64 bits |
 | liste de décimaux | flottant sur 64 bits |
+| liste de décimaux à n décimales | décimal exact, avec sa précision et ses n décimales |
 | liste de chaînes de caractères | texte UTF-8 |
 | liste de booléens | booléen |
 | liste de dates | date, au jour près |
+| liste d'horodatages | horodatage sans fuseau, à la microseconde près |
+| liste de durées | durée, à la microseconde près |
 | valeur manquante | valeur nulle |
 
 Le fichier Parquet est compressé (Snappy) ; le fichier Arrow est au format de fichier Arrow, celui que pandas nomme Feather. Polars et pandas les relisent tels quels, et `<Lire>` aussi : une table exportée puis relue est la même table.
+
+**Une table s'exporte aussi en classeur Excel**, en choisissant l'extension `.xlsx` : une feuille au nom de la table, les entêtes en gras sur une ligne figée, les nombres, les dates, les horodatages, les durées et les booléens écrits comme tels — un horodatage et une durée y gardent leurs millisecondes, la précision d'un tableur ; une durée négative, qu'un tableur n'affiche pas, y est écrite en texte. Un tableur ne garde que quinze chiffres : un décimal exact plus long y est écrit en texte, pour ne rien perdre. Un texte qui commence par `=` reste un texte, jamais une formule. Le classeur est fait pour être ouvert dans un tableur ; pour un autre logiciel d'analyse, Parquet et Arrow gardent les types sans perte.
 
 ```python
 import polars
@@ -3629,15 +4073,15 @@ ventes = pandas.read_parquet("ventes.parquet")
 | `<Lire>le fichier "notes.xlsx"` | `<Lire>` lit un fichier .csv, .arrow ou .parquet |
 | `<Lire>le fichier "../notes.csv"` | « ../notes.csv » sort du dossier du document |
 | `<Lire>le fichier notes.csv` | `<Lire>` nomme son fichier entre guillemets |
-| `<Lire>la table clients de la base "magasin.duckdb"` | le nom d'une table est une chaîne de caractères : il s'écrit entre guillemets — « <Lire>la table "clients" de la base "…" » |
+| `<Lire>la table clients de la base de données "magasin.duckdb"` | le nom d'une table est une chaîne de caractères : il s'écrit entre guillemets — « <Lire>la table "clients" de la base de données "…" » |
 | `<Lire>` hors d'une déclaration de table | `<Lire>` remplit une table, dans sa déclaration |
 | une ligne du CSV plus courte que l'entête | ligne 7 du fichier : 4 champs pour 5 colonnes |
 | `la série classe["Age"]` | la table n'a pas de colonne « Age » ; ses colonnes : … |
 | `la série classe["Élève"]` | la colonne « Élève » est une colonne de chaînes de caractères |
 | une colonne où une cellule n'est pas un nombre | ligne 14 du fichier : « abs » n'est pas un nombre |
 | `classe["Note"][0]` | une cellule se lit par sa colonne puis son rang : `classe["Note" ; 0]` |
-| `<Lire>le fichier "magasin.duckdb"` | « magasin.duckdb » est une base : elle se lit par ses tables |
-| `<Lire>la table "clientz" de la base "magasin.duckdb"` | la base n'a pas de table « clientz » ; ses tables : « clients », « commandes »… |
+| `<Lire>le fichier "magasin.duckdb"` | « magasin.duckdb » est une base de données : elle se lit par ses tables |
+| `<Lire>la table "clientz" de la base de données "magasin.duckdb"` | la base de données n'a pas de table « clientz » ; ses tables : « clients », « commandes »… |
 | `<Interroger>` hors d'une déclaration de table | `<Interroger>` remplit une table, dans sa déclaration |
 | `FORM produits` en deuxième ligne | DuckDB signale l’erreur de syntaxe et DocDG indique la ligne de la requête. |
 | `{ SELECT nom FROM clientz }` | DuckDB signale la table inconnue et DocDG énumère les tables disponibles. |
@@ -3647,24 +4091,24 @@ ventes = pandas.read_parquet("ventes.parquet")
 | `{ SELECT a.id, b.id FROM … }` | deux colonnes portent le nom « id » […] distinguez-les par AS dans la requête |
 | l'accolade fermante d'une requête oubliée | ce bloc n'est pas fermé : il manque son accolade fermante |
 | une requête sans fin | la requête dépasse 5 secondes : elle est interrompue |
-| un journal DuckDB en attente | Fermez proprement le logiciel qui écrit la base, puis relisez-la dans DocDG. |
+| un journal DuckDB en attente | Fermez proprement le logiciel qui écrit la base de données, puis relisez-la dans DocDG. |
 
 ```docdg refusé
 soit ventes une table telle que ventes = <Lire>le fichier "DONNEES/absent.csv"
 ```
 
 ```docdg refusé
-soit ventes une table telle que ventes = <Interroger>la base "DONNEES/magasin.duckdb" {
+soit ventes une table telle que ventes = <Interroger>la base de données "DONNEES/magasin.duckdb" {
 	SELECT rayon, prix AS tarif
 	FORM produits
 }
 ```
 
 ```docdg refusé
-soit ventes une table telle que ventes = <Interroger>la base "DONNEES/magasin.duckdb" { DELETE FROM commandes }
+soit ventes une table telle que ventes = <Interroger>la base de données "DONNEES/magasin.duckdb" { DELETE FROM commandes }
 ```
 
-**Les bornes.** Un fichier CSV, Arrow ou Parquet chargé par `<Lire>` est limité à 32 Mio ; lu depuis une requête, il n’a pas cette borne. Une base DuckDB peut être plus volumineuse ; une base SQLite est reprise jusqu’à 256 Mio. Une requête travaille dans 512 Mio de mémoire, puis déborde sur le disque jusqu’à 4 Gio. Une requête dispose de 5 secondes d’exécution et renvoie au plus un million de lignes. Un tableau composé présente jusqu’à 1 000 lignes.
+**Les bornes.** Un fichier CSV, Arrow ou Parquet chargé par `<Lire>` est limité à 32 Mio ; lu depuis une requête, il n’a pas cette borne. Un classeur Excel est limité à 32 Mio lui aussi, à 256 Mio une fois déplié, et une feuille à 20 millions de cases : au-delà, on nomme la plage utile. Une base de données DuckDB peut être plus volumineuse ; une base de données SQLite est reprise jusqu’à 256 Mio. Une requête travaille dans 512 Mio de mémoire, puis déborde sur le disque jusqu’à 4 Gio. Une requête dispose de 5 secondes d’exécution et renvoie au plus un million de lignes. Un tableau composé présente jusqu’à 1 000 lignes.
 
 ### **🎲 Probabilités conjointes et simulations**
 
@@ -4033,17 +4477,17 @@ texte, une matière, au moins un ancrage de niveau. Un prérequis se choisit
 docdg inscrit ce qu'il faut.
 
 **Modifier.** Toute entrée, publiée ou personnelle, se reprend. La vôtre
-remplace celle de la base pour vos documents ; celle de la base reste intacte
-pour tout le monde.
+remplace celle du corpus publié pour vos documents ; celle du corpus publié
+reste intacte pour tout le monde.
 
-**Masquer.** Rien ne se supprime de la base publiée — on la masque. L'entrée
+**Masquer.** Rien ne se supprime du corpus publié — on le masque. L'entrée
 cesse d'exister pour vos documents, et le masque se lève d'un retour en
 arrière.
 
 Chaque enregistrement est **contrôlé avant d'être accepté** : un prérequis
 qui n'existe pas, une démonstration rattachée à un énoncé absent, une
 définition qu'on prétendrait démontrer — docdg refuse et nomme la règle,
-plutôt que d'accepter une base incohérente qu'un document révélerait plus
+plutôt que d'accepter un corpus incohérent qu'un document révélerait plus
 tard.
 
 ### Revenir en arrière
@@ -4057,10 +4501,10 @@ Rien n'est effacé en reculant. La seule opération irréversible est
 d'**enregistrer** après avoir reculé : les opérations que vous aviez devant
 vous tombent, et docdg vous demande confirmation en vous disant combien.
 
-### Emprunter la base d'un établissement
+### Emprunter le corpus d'un établissement
 
-La clé `corpus` du bloc `document` fait composer un document sur une **autre**
-base que la vôtre — celle qu'un établissement ou un collègue a partagée :
+La clé `corpus` du bloc `document` fait composer un document sur un **autre**
+corpus que le vôtre — celui qu'un établissement ou un collègue a partagé :
 
 ```
 document {
@@ -4069,11 +4513,11 @@ document {
 }
 ```
 
-Le chemin s’écrit entre guillemets et se lit depuis le dossier du document, comme celui des images. La valeur `""` utilise le corpus habituel. Cette
-base **remplace** entièrement celle de docdg : elle n'est pas fusionnée à
+Le chemin s’écrit entre guillemets et se lit depuis le dossier du document, comme celui des images. La valeur `""` utilise le corpus habituel. Ce
+corpus **remplace** entièrement celui de docdg : elle n'est pas fusionnée à
 votre travail personnel, afin que le document rende exactement ce que son
 auteur voyait. Si le fichier manque ou n'est pas lisible, docdg le dit et
-compose sur sa base à lui plutôt que de s'arrêter.
+compose sur son propre corpus plutôt que de s'arrêter.
 
 ### Où vivent vos fichiers
 
@@ -4109,7 +4553,8 @@ Le dossier contient 26 documents, dont les deux parcours autonomes statistiques 
 | [calcul.txt](exemples/calcul.txt) | Calcul élémentaire et nombres au collège |
 | [chimie.txt](exemples/chimie.txt) | Collège, Lycée, Enseignement supérieur, Approfondissements |
 | [demonstration.txt](exemples/demonstration.txt) | Démonstrations rédigées par l'auteur, Démonstrations automatiques : lycée, Démonstrations automatiques : supérieur |
-| [donnees.txt](exemples/donnees.txt) | Analyse de données : fichier CSV et base DuckDB, indicateurs, histogrammes, requêtes, jointures, ajustement, dates, intervalle de confiance et test |
+| [donnees.txt](exemples/donnees.txt) | Analyse de données : fichier CSV, base de données DuckDB et classeur Excel, profil et tableau croisé, indicateurs, histogrammes, requêtes, jointures, dates, horodatages et durées, intervalle de confiance et test, régressions linéaire et logistique, sources du document |
+| [sql.txt](exemples/sql.txt) | SQL sur des bases de données DuckDB et SQLite, déclarées ou définies par leur script, y compris celui d'un autre système : sélection, valeurs manquantes, jointures, regroupements, sous-requêtes, vues, fenêtres, puis statistiques sur le résultat d'une requête |
 | [factorisation.txt](exemples/factorisation.txt) | Étude de fonctions au lycée, zéros, dérivées et tableaux de variations |
 | [geometrie.txt](exemples/geometrie.txt) | École élémentaire, Collège, Lycée, Enseignement supérieur |
 | [histoire.txt](exemples/histoire.txt) | École élémentaire, Collège, Lycée, Enseignement supérieur |
@@ -4129,7 +4574,7 @@ Le dossier contient 26 documents, dont les deux parcours autonomes statistiques 
 | [probabilites.txt](exemples/probabilites.txt) | Parcours autonome : lois, lois conjointes, conditionnement et simulations reproductibles |
 | [vitrine.txt](exemples/vitrine.txt) | Réglure Seyès, notations, démonstrations scientifiques et typographiques |
 
-**Organisation des exemples :** les 26 fichiers publics regroupent les démonstrations thématiques du langage. Les réglages `document { … }` s'appliquent à chaque fichier entier ; les démonstrations nécessitant un niveau particulier utilisent une surcharge explicite.
+**Organisation des exemples :** les 27 fichiers publics regroupent les démonstrations thématiques du langage. Les réglages `document { … }` s'appliquent à chaque fichier entier ; les démonstrations nécessitant un niveau particulier utilisent une surcharge explicite.
 
 Les exemples numérotés des versions antérieures (`algebre2`, `algebre3`, `demonstration4`…) sont réunis dans ces fichiers, un par thème. Seule la série `publication1` à `publication5` reste séparée, pour garder ses mises en page ; leurs saisies interactives sont préremplies là où une question bloquerait la lecture des chapitres suivants.
 

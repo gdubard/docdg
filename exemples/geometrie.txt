@@ -253,7 +253,7 @@ $vecteur(u) perpendiculaire vecteur(v)$.
 
 <h1>Repères et symboles
 Un repère du plan est $repère(O; i; j)$, de l'espace $repère(O; i; j; k)$ et l'orthonormé $repère orthonormé(O; i; j)$.
-Les symboles se lisent : un triangle $triangle(ABC)$, un arc $arc(AB)$, un angle droit $angle droit$,, un cercle $cercle(O; r)$ par centre et rayon
+Les symboles se lisent : un triangle $triangle(ABC)$, un arc $arc(AB)$, un angle droit $angle droit$, un cercle $cercle(O; r)$ par centre et rayon
 
 <h1>Vecteurs dans un repère : somme et différence
 	La règle du parallélogramme pour la somme, la règle du triangle pour la différence, sur une même figure :

@@ -1,0 +1,13 @@
+# Modèle de fichier de connexion à un serveur de bases de données.
+# Recopiez-le, renommez-le, remplissez-le : le document, lui, ne nomme que ce fichier.
+# Systèmes reconnus : PostgreSQL, MySQL, MariaDB.
+sgbd : PostgreSQL
+serveur : serveur.exemple.fr
+port : 5432
+base : scolarite
+identifiant : lecture
+# Sans ligne « mot de passe », docdg le demande à chaque session et ne l'écrit nulle part.
+# La connexion est chiffrée d'office, sauf vers ce poste. « chiffrement : sans » envoie le
+# mot de passe en clair : il ne convient qu'à un serveur de la salle.
+# Si le serveur présente un certificat privé, nommez son autorité :
+# certificat : autorite.pem
