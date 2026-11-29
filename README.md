@@ -1,14 +1,6 @@
 # *DocDG 4.2*
 
-**docdg** est une application de composition documentaire, écrite pour les
-enseignants et les chercheurs du secondaire et du supérieur, autour d'un
-langage de balises en français. Vous écrivez un fichier texte ordinaire ;
-docdg en compose le document, affiché à côté de la source pendant la frappe et
-exporté en PDF, identique page pour page. Elle couvre notamment cadres,
-grilles, tableaux, images, notations mathématiques, tracés de fonctions,
-géométrie plane et spatiale, statistiques et analyse de données,
-physique-chimie et rédaction longue (chapitres, renvois croisés,
-bibliographie).
+**DocDG** est un environnement de composition typographique, scientifique et analytique en français naturel destiné aux enseignants et aux étudiants du secondaire et du supérieur. Depuis un simple fichier texte sans verbosité technique, il compose le document à côté de la source pendant la frappe et l'exporte en PDF identique page pour page : calcul formel et numérique, exploitation directe des données (bases relationnelles, Apache Arrow, Parquet, CSV, XLSX), disciplines scientifiques (mathématiques, tracés de fonctions, géométrie plane et spatiale, statistiques, physique-chimie) et rédaction longue (cadres, grilles, tableaux, images, chapitres, renvois croisés, bibliographie) sont ainsi réunis dans un même flux.
 
 **Nouveau dans la 4.2 : les données venues d'ailleurs.** Un document lit un
 classeur Excel, déclare une base de données, la définit par le script d'un TP
