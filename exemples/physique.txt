@@ -110,6 +110,8 @@ soit correction un style défini par <fond gris clair>
 <h2>Les deux formes d'énergie
 <Énoncer>l'énergie cinétique d'un point matériel
 <Énoncer>le théorème de l'énergie cinétique <étiquette>{tec}
+
+
 <Énoncer>l'énergie potentielle de pesanteur
 <Énoncer>l'énergie mécanique
 
@@ -120,6 +122,7 @@ soit correction un style défini par <fond gris clair>
 <Démontrer>la conservation de l'énergie mécanique
 	<remarque>La démonstration combine <renvoi>{tec} et <renvoi>{travail-poids} : les deux variations sont opposées, donc leur somme est nulle. Une fois écrite ainsi, l'hypothèse d'absence de frottement se voit à l'œil nu.
 <Énoncer>la dissipation en présence de frottements
+
 <h2>Exercice type
 <Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice, des coins arrondis de 2 mm et un titre {Exercice — vitesse au bas d'une piste} {
 	Un skieur de 70 kg part sans vitesse initiale d'un point situé 40 m plus haut que l'arrivée.
@@ -142,21 +145,18 @@ soit correction un style défini par <fond gris clair>
 <h2>La loi fondamentale
 <Énoncer>la deuxième loi de Newton <étiquette>{pfd}
 	<remarque>Le principe d'inertie, admis en seconde, en est le cas particulier où la somme des forces est nulle. Le corpus enregistre cette filiation.
+	
 <Énoncer>l'accélération dans un mouvement circulaire uniforme <étiquette>{centripete}
 
 <h2>Application aux satellites
-
 <Énoncer>la vitesse d'un satellite en orbite circulaire <étiquette>{vitesse}
-
 <Démontrer>la vitesse d'un satellite en orbite circulaire
 	<remarque>La masse du satellite se simplifie. C'est le même phénomène qu'en chute libre, et il mérite d'être signalé comme tel.
 
 <Énoncer>la troisième loi de Kepler <étiquette>{kepler}
-
 <Démontrer>la troisième loi de Kepler
 
-<page suivante h2>Exercice type
-
+<h2>Exercice type
 <Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice, des coins arrondis de 2 mm et un titre {Exercice — l'orbite géostationnaire} {
 	Un satellite géostationnaire reste à la verticale du même point de l'équateur.
 	Déterminer le rayon de son orbite, sachant que $G * M_T = 3,99 * 10^14$ en unités du système international.
@@ -165,22 +165,21 @@ soit correction un style défini par <fond gris clair>
 	<remarque>Faire vérifier l'homogénéité avant l'application numérique : c'est le seul garde-fou contre une erreur d'exposant, et le corpus fait le même contrôle à la compilation.
 
 <h1>Équations différentielles et signaux, calculés pas à pas
-
-Certaines équations différentielles se résolvent à la main, d'autres non. Dans tous les cas, docdg les intègre numériquement par scipy.integrate.solve_ivp, la fonction des TP Python, avec les mêmes réglages : les valeurs affichées sont celles qu'obtiendrait un élève sur son ordinateur. Le spectre d'un son se calcule de même par scipy.fft.
+Certaines équations différentielles se résolvent à la main, d'autres non. Dans tous les cas, docdg les intègre numériquement par la méthode de Runge-Kutta à pas adaptatif des TP de physique, avec les mêmes réglages : les valeurs affichées sont celles qu'obtiendrait un élève sur son ordinateur. Le spectre d'un son se calcule de même par la transformée de Fourier rapide.
 
 <h2>Décroissance radioactive du carbone 14
 Le nombre N de noyaux décroît selon N' = -λN, où la constante radioactive vaut λ = ln(2)/T, avec T = 5730 ans la demi-vie.
-<Résoudre>numériquement l'équation différentielle N' = -λN, avec T = 5730, λ = ln(2)/T et N(0) = 1000, sur [0 ; 20000]
+<Résoudre>numériquement l'équation différentielle N' = -λN, avec T = 5730, λ = ln(2)/T et N(0) = 1000, sur [0, 20 000]
 	<remarque>Au bout de 20 000 ans, soit un peu moins de quatre demi-vies, il reste environ 1000/2^3,5 ≈ 89 noyaux sur 1000 : la valeur numérique le confirme.
 
-<page suivante h2>Charge d'un condensateur
+<h2>Charge d'un condensateur
 Dans un circuit RC soumis à un échelon de tension E, la tension u aux bornes du condensateur vérifie RC u' + u = E.
 <Résoudre>numériquement l'équation différentielle RC u' + u = E, avec R = 1000, C = 10^(-6), E = 5 et u(0) = 0, sur [0 ; 0,005]
 	<remarque>L'équation est écrite telle qu'elle sort de la loi des mailles, sans isoler u'. La constante de temps τ = RC vaut 1 ms : après 5τ, le condensateur est chargé à plus de 99 %.
 
 <h2>Chute d'un parachutiste
 Avec un frottement de l'air proportionnel au carré de la vitesse, la deuxième loi de Newton donne m v' = m g - k v². Cette équation n'a pas de solution simple au programme ; le calcul numérique la traite directement.
-<Résoudre>numériquement l'équation différentielle m v' = m g - k v^2, avec m = 80, g = 9,81, k = 0,25 et v(0) = 0, sur [0 ; 30]
+<Résoudre>numériquement l'équation différentielle m v' = m g - k v^2, avec m = 80, g = 9,81, k = 0,25 et v(0) = 0, sur [0, 30]
 	<remarque>La vitesse se stabilise vers la vitesse limite, atteinte quand le poids équilibre le frottement : v = √(mg/k) ≈ 56 m/s.
 
 <page suivante h2>Le spectre d'une note de musique
@@ -190,16 +189,16 @@ Un son musical n'est pas une sinusoïde pure : à la fréquence fondamentale s'a
 
 <h2>Lisser des mesures bruitées
 Une sonde relève la température d'un liquide chauffé chaque minute ; les mesures fluctuent autour de la tendance. Une spline de lissage suit la tendance sans passer par chaque point, et permet d'estimer la température entre deux relevés.
-<Tracer>l'interpolation de T en fonction de t des données {(0;20,1) ; (1;24,8) ; (2;28,2) ; (3;32,9) ; (4;35,1) ; (5;39,3) ; (6;41,0) ; (7;44,6) ; (8;45,8) ; (9;48,9) ; (10;49,7)} par une spline de lissage, en t = 2,5 ; 7,5
+<Tracer>l'interpolation de T en fonction de t des données ((0 ; 20,1) ; (1 ; 24,8) ; (2 ; 28,2) ; (3 ; 32,9) ; (4 ; 35,1) ; (5 ; 39,3) ; (6 ; 41,0) ; (7 ; 44,6) ; (8 ; 45,8) ; (9 ; 48,9) ; (10 ; 49,7)) par une spline de lissage, en t = (2,5 ; 7,5)
 	<remarque>Le degré de lissage est choisi par validation croisée : ni trop, ce qui effacerait la tendance, ni trop peu, ce qui reproduirait le bruit.
 
-<h2>Le temps de vol d'un projectile
+<page suivante h2>Le temps de vol d'un projectile
 Un projectile est lancé verticalement à 20 m/s. On intègre le mouvement jusqu'à ce qu'il retombe au sol : l'intégration s'arrête d'elle-même à l'instant cherché.
-<Résoudre>numériquement l'équation différentielle y'' = -g, avec g = 9,81, y(0) = 0 et y'(0) = 20, sur [0 ; 10], jusqu'à ce que y = 0
+<Résoudre>numériquement l'équation différentielle y'' = -g, avec g = 9,81, y(0) = 0 et y'(0) = 20, sur [0, 10], jusqu'à ce que y = 0
 	<remarque>Le temps de vol vaut 2v₀/g ≈ 4,08 s ; la vitesse au retour est l'opposée de la vitesse de lancement.
 
 L'apogée est l'instant où la vitesse s'annule :
-<Résoudre>numériquement l'équation différentielle y'' = -g, avec g = 9,81, y(0) = 0 et y'(0) = 20, sur [0 ; 10], jusqu'à ce que y' = 0
+<Résoudre>numériquement l'équation différentielle y'' = -g, avec g = 9,81, y(0) = 0 et y'(0) = 20, sur [0, 10], jusqu'à ce que y' = 0
 
 <page suivante h1>Les constantes fondamentales
 
@@ -270,28 +269,28 @@ Une relation écrite sans le carré de la célérité serait rejetée par le con
 
 <h1>Oscillateurs, signaux et filtres : le calcul numérique
 
-Les phrases qui suivent confient le calcul à SciPy, embarqué dans docdg : scipy.integrate.solve_ivp pour les équations du mouvement, scipy.fft pour les spectres, scipy.signal pour les filtres et les diagrammes de Bode. Les valeurs sont celles d'un TP Python.
+Les phrases qui suivent confient le calcul au moteur numérique embarqué dans docdg : l'intégration de Runge-Kutta pour les équations du mouvement, la transformée de Fourier rapide pour les spectres, les fonctions de transfert pour les filtres et les diagrammes de Bode. Les valeurs sont celles d'un TP de physique.
 
 <h2>Le pendule pesant, sans approximation
 L'équation θ'' + (g/L) sin θ = 0 n'est linéarisée que pour les petits angles. Lancé de θ(0) = 2,5 rad, près de la position d'équilibre instable, le pendule a une période nettement plus longue que 2π√(L/g).
-<Résoudre>numériquement l'équation différentielle θ'' + (g/L)sin(θ) = 0, avec g = 9,81, L = 1, θ(0) = 2,5 et θ'(0) = 0, sur [0 ; 12]
-<Résoudre>numériquement l'équation différentielle θ'' + (g/L)sin(θ) = 0, avec g = 9,81, L = 1, θ(0) = 2,5 et θ'(0) = 0, sur [0 ; 12], le portrait de phase
+<Résoudre>numériquement l'équation différentielle θ'' + (g/L)sin(θ) = 0, avec g = 9,81, L = 1, θ(0) = 2,5 et θ'(0) = 0, sur [0, 12]
+<Résoudre>numériquement l'équation différentielle θ'' + (g/L)sin(θ) = 0, avec g = 9,81, L = 1, θ(0) = 2,5 et θ'(0) = 0, sur [0, 12], le portrait de phase
 	<remarque>Le portrait de phase est une courbe fermée : l'énergie mécanique se conserve, le mouvement est périodique.
 
 La période de ce mouvement a une expression exacte, par l'intégrale elliptique complète de première espèce : on peut la confronter à la courbe ci-dessus, dont les oscillations durent environ 3,3 s.
 <Calculer>la période du pendule simple d'amplitude 2,5 rad, avec L = 1 et g = 9,81
 
 <h2>L'oscillateur amorti
-<Résoudre>numériquement l'équation différentielle x'' + 2λx' + ω^2 x = 0, avec λ = 0,3, ω = 3, x(0) = 1 et x'(0) = 0, sur [0 ; 15], le portrait de phase
+<Résoudre>numériquement l'équation différentielle x'' + 2λx' + ω^2 x = 0, avec λ = 0,3, ω = 3, x(0) = 1 et x'(0) = 0, sur [0, 15], le portrait de phase
 	<remarque>En régime pseudo-périodique, la trajectoire spirale vers l'origine, point d'équilibre stable.
 
 <h2>Deux fréquences, une fenêtre
-<Tracer>le spectre du signal s(t) = sin(2π·50t) + 0,5sin(2π·120t), échantillonné à 1000 Hz sur [0 ; 1], avec une fenêtre de Hann
+<Tracer>le spectre du signal s(t) = sin(2π·50t) + 0,5sin(2π·120t), échantillonné à 1000 Hz sur [0, 1], avec une fenêtre de Hann
 	<remarque>La fenêtre de Hann limite les fuites spectrales au prix d'un lobe principal plus large ; l'amplitude affichée est corrigée de son gain.
 
 <page suivante h2>Les harmoniques d'un signal carré
 La série de Fourier d'un créneau d'amplitude 1 ne contient que des harmoniques impaires, d'amplitudes 4/(nπ).
-<Tracer>le spectre du signal s(t) = 4/π (sin(2π f t) + sin(6π f t)/3 + sin(10π f t)/5 + sin(14π f t)/7), échantillonné à 2 kHz sur [0 ; 1], avec f = 50, jusqu'à 500 Hz
+<Tracer>le spectre du signal s(t) = 4/π (sin(2π f t) + sin(6π f t)/3 + sin(10π f t)/5 + sin(14π f t)/7), échantillonné à 2 kHz sur [0, 1], avec f = 50, jusqu'à 500 Hz
 
 <h2>La modulation d'amplitude
 <Tracer>le spectre du signal u(t) = (1 + m cos(2π fm t)) cos(2π fp t), échantillonné à 10 kHz sur [0 ; 0,5], avec m = 0,5, fm = 100, fp = 1000, jusqu'à 1500 Hz
@@ -311,7 +310,7 @@ La série de Fourier d'un créneau d'amplitude 1 ne contient que des harmoniques
 
 <page suivante h2>Débruiter une mesure
 Une mesure lente à 5 Hz est polluée par un parasite à 120 Hz et par un bruit gaussien. Un passe-bas de Butterworth, appliqué en aller-retour, restitue la composante utile sans la déphaser.
-<Tracer>le filtrage du signal s(t) = sin(2π·5t) + 0,3sin(2π·120t), échantillonné à 1000 Hz sur [0 ; 1], par un passe-bas de Butterworth d'ordre 4 à 20 Hz, avec un bruit d'écart-type 0,2
+<Tracer>le filtrage du signal s(t) = sin(2π·5t) + 0,3sin(2π·120t), échantillonné à 1000 Hz sur [0, 1], par un passe-bas de Butterworth d'ordre 4 à 20 Hz, avec un bruit d'écart-type 0,2
 
 <h2>Isoler une fréquence
 <Tracer>le filtrage du signal s(t) = sin(2π·10t) + sin(2π·50t) + sin(2π·200t), échantillonné à 2 kHz sur [0 ; 0,5], par un passe-bande de Butterworth d'ordre 3 entre 40 et 60 Hz
@@ -319,7 +318,7 @@ Une mesure lente à 5 Hz est polluée par un parasite à 120 Hz et par un bruit 
 
 <h2>Un problème aux limites : l'ailette de refroidissement
 Dans une ailette de longueur unité, l'écart de température θ à l'air ambiant vérifie θ'' = m²θ. La base est maintenue à θ = 1 ; l'extrémité, isolée, impose un flux nul : θ'(1) = 0. Les deux conditions portent sur les deux bouts : docdg reconnaît un problème aux limites et le résout par collocation à maillage adaptatif.
-<Résoudre>numériquement l'équation différentielle θ'' = m^2 θ, d'inconnue θ(x), avec m = 3, θ(0) = 1 et θ'(1) = 0, sur [0 ; 1]
+<Résoudre>numériquement l'équation différentielle θ'' = m^2 θ, d'inconnue θ(x), avec m = 3, θ(0) = 1 et θ'(1) = 0, sur [0, 1]
 	<remarque>La solution exacte θ(x) = ch(m(1 − x))/ch(m) donne θ(1) = 1/ch(3) ≈ 0,0993 et θ'(0) = −m th(m) ≈ −2,985 : la pente à la base mesure le flux évacué par l'ailette.
 
 <page suivante h0>Approfondissements
@@ -358,25 +357,32 @@ Dans une ailette de longueur unité, l'écart de température θ à l'air ambian
 	<remarque>Le béryllium et l'aluminium donnent une constante de Hall positive. Aucun modèle à porteurs négatifs n'en rend compte : c'est la preuve expérimentale que le trou décrit quelque chose de réel.
 
 <h2>Outils mobilisés
+
 <Rappeler>la distribution de Fermi-Dirac
 
 <Rappeler>les phonons et la relation de dispersion du réseau
 
 <h2>À l'agrégation, rien n'est admis
+
 	Un même énoncé, un seul identifiant, deux exigences : le master énonce sans preuve ce que le concours demande de démontrer. La voie déclarée en tête de page suffit à basculer le statut.
+	
 <Énoncer>le modèle de Debye de la capacité thermique
 
 <Démontrer>le modèle de Debye de la capacité thermique
 
 <h2>Le contrôle dimensionnel
+
 <Vérifier>l'homogénéité de σ_e = (n q^2 τ) / m avec σ_e conductivité, n densité particulaire, q charge électrique, τ temps de relaxation des porteurs, m masse effective
+
 	<remarque>Les grandeurs sont nommées telles que le corpus les déclare. La masse effective et le temps de relaxation des porteurs sont des grandeurs du master, ajoutées avec le domaine.
 
 <Vérifier>l'homogénéité de E_F = (ℏ^2 k_F^2) / (2m) avec E_F énergie de Fermi, ℏ constante de Planck réduite, k_F vecteur d'onde de Fermi, m masse
+
 <Vérifier>l'homogénéité de R_H = 1 / (n q) avec R_H constante de Hall, n densité particulaire, q charge électrique
+
 	<remarque>La constante de Hall ne dépend ni de la masse effective ni du temps de relaxation : la vérification le montre avant tout calcul.
 
-<h2>Exercices types
+<page suivante h2>Exercices types
 <Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice, des coins arrondis de 2 mm et un titre {Exercice 1 — vitesse de dérive dans le cuivre} {
 	Le cuivre compte un électron de conduction par atome, pour une masse volumique de $8,96 * 10^3$ kg·m⁻³ et une masse molaire de $63,5$ g·mol⁻¹.
 	Un fil de section $1,0$ mm² est parcouru par un courant de $1,0$ A.

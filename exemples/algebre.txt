@@ -4,7 +4,7 @@ document {
     marges: 5;
     espacements: 2;
     taille: 11;
-    interligne: 2,1;
+    interligne: 2,2;
 }
 
 soit volume un style défini par <bleu marine gras 19 pt au centre>
@@ -79,21 +79,36 @@ La solution de l'équation 2(x - 1) = x + 4 est : <Résoudre>l'équation 2(x - 1
 <page suivante h0>Lycée
 
 <h1>Blocs matrices
-	Une matrice est un bloc : chacune de ses lignes s'écrit sur une ligne, le point-virgule sépare les coefficients. Chaque cellule passe par le mini-langage, donc $2x + 1$ ou $1/2$ y vivent. Parenthèses ou crochets servent eux-mêmes de délimiteur — ce que l'on voit à l'écriture est ce que l'on voit au rendu :
+	Une matrice est un bloc : chacune de ses lignes s'écrit sur une ligne, la virgule sépare les coefficients — le point-virgule, dès qu'un coefficient de la matrice est décimal. Chaque cellule passe par le mini-langage, donc $2x + 1$ ou $1/2$ y vivent. Parenthèses ou crochets servent eux-mêmes de délimiteur — ce que l'on voit à l'écriture est ce que l'on voit au rendu :
 <Afficher>la matrice(
-	1 ; 2 ; 3
-	4 ; 5 ; 6
+	1, 2, 3
+	4, 5, 6
 )
 <Afficher>la matrice[
-	2x + 1 ; 0
-	0 ; 1/2
+	2x + 1, 0
+	0, 1/2
 ]
+<h1>Matrices entre crochets
+
+Une matrice du calcul s'écrit aussi entre crochets, sur une ligne ou ligne par ligne ; elle garde ses crochets au rendu, et ses produits retrouvent les parenthèses usuelles.
+
+soit P une matrice 2×2 d'entiers telle que P = [[2, 1], [1, 3]]
+soit Q une matrice 2×2 d'entiers telle que Q = [
+	1, 0
+	−1, 2
+]
+
+soit PQ ∈ ℳ₂(ℤ) telle que PQ = P Q
+
+P = #P, Q = #Q, et leur produit PQ = #PQ. Le coefficient de la deuxième ligne, première colonne de P vaut #{P[2, 1]}.
+
 <h1>Matrice augmentée
 	Une barre | dans une ligne trace la barre d'augmentation à cette colonne sur toutes les lignes — la mise en place d'un pivot de Gauss :
 <Afficher>la matrice[
-	2 ; 1 | 7
-	1 ; -1 | 1
+	2, 1 | 7
+	1, -1 | 1
 ]
+
 <h1>Systèmes d'équations
 	Un système s'aligne tout seul sur le premier opérateur relationnel, égalités et inégalités mêlées, une équation par ligne :
 <Soit>s un système défini par {
@@ -103,10 +118,10 @@ La solution de l'équation 2(x - 1) = x + 4 est : <Résoudre>l'équation 2(x - 1
 <Résoudre>le système s
 
 <h1>Déterminant et inverse
-<Soit>M une matrice définie par {
-	2 ; 1
-	1 ; 1
-}
+<Soit>M une matrice définie par (
+	2, 1
+	1, 1
+)
 <Calculer>le déterminant de M
 <Calculer>l'inverse de M
 
@@ -121,26 +136,37 @@ La solution de l'équation 2(x - 1) = x + 4 est : <Résoudre>l'équation 2(x - 1
 
 Un discriminant qui n'est pas un carré parfait garde le radical et donne une valeur approchée :
 
-
 <Étudier>le second degré {
 	x^2 - 2
 }
 
 <h1>Vecteurs en colonne
-<Écrire>le vecteur u de coordonnées (3 ; -2)
-<Écrire>le vecteur v de coordonnées (1/2 ; -3 ; 4)
+<Écrire>le vecteur u de coordonnées (3, -2)
+<Écrire>le vecteur v de coordonnées (1/2, -3, 4)
 
 <h1>Suite par récurrence
 	La suite se définit d'un premier terme et d'une relation ; les termes se calculent ensuite à la demande.
 	<Soit>u une suite définie par u(0) = 1 et u(n+1) = 2u(n) + 1
 	<Calculer>les 6 premiers termes de u
+	Un terme se lit dans le calcul, par son rang entre parenthèses ou en indice : u(10) = #{u(10)}, u₁₂ = #{u₁₂}, et au clavier u_(5 + 1) = #{u_(5 + 1)}.
+
+<page suivante h2>Une suite écrite avec ses indices
+	La déclaration reprend l'écriture du tableau ; le rang commence là où le premier terme le fixe.
+	<Soit>(vₙ) une suite définie par v₁ = 2 et vₙ₊₁ = vₙ/2 + 1/vₙ
+	Les termes restent exacts : v₂ = #{v₂}, v₃ = #{v₃} et v₄ = #{v₄}, qui approchent √2.
+
+<h2>Une récurrence d'ordre 2
+	Une relation qui remonte de deux rangs demande deux termes initiaux.
+	<Soit>F une suite définie par F(0) = 0, F(1) = 1 et F(n+2) = F(n+1) + F(n)
+	<Calculer>les 10 premiers termes de F
+	Le calcul reste exact à tout rang : F₁₀₀ = #{F₁₀₀}.
 
 <h2>Suites arithmétiques et géométriques
 <Étudier>la suite arithmétique de premier terme 3 et de raison 2
 
 <Étudier>la suite géométrique u de premier terme 5 et de raison 1/2
 
-<page suivante h1>Congruences
+<h1>Congruences
 <Étudier>la congruence 3x ≡ 4 [7]
 
 <Étudier>la congruence 6x ≡ 4 [8]
@@ -160,7 +186,7 @@ Un discriminant qui n'est pas un carré parfait garde le radical et donne une va
 
 <Résoudre>le système t
 
-<h1>Table de Cayley
+<page suivante h1>Table de Cayley
 	Le groupe se nomme, la table se calcule : addition modulo n pour Z/nZ, multiplication des inversibles pour (Z/nZ)*.
 <Dresser>la table de Cayley du groupe Z/4Z
 <Dresser>la table de Cayley du groupe (Z/8Z)*
@@ -171,7 +197,7 @@ Un discriminant qui n'est pas un carré parfait garde le radical et donne une va
 <Dénombrer>les permutations de 5 éléments
 <Dresser>le triangle de Pascal jusqu'à la ligne 5
 
-<h1>Arithmétique
+<page suivante h1>Arithmétique
 <Dresser>la décomposition en facteurs premiers de 360
 <Appliquer>l'algorithme d'Euclide à 84 et 60
 
@@ -181,10 +207,10 @@ Un discriminant qui n'est pas un carré parfait garde le radical et donne une va
 <Écrire>le complexe w = -2i sous ses trois formes
 
 <h1>Puissances de matrices et chaînes de Markov
-<Soit>M une matrice définie par {
+<Soit>M une matrice définie par (
 	0,5 ; 0,5
 	0,25 ; 0,75
-}
+)
 <Calculer>la puissance 3 de M
 <Calculer>l'état stable de M
 
@@ -208,18 +234,18 @@ Un discriminant qui n'est pas un carré parfait garde le radical et donne une va
 
 soit remarque un style défini par <gris foncé italique>
 <h1>Valeurs propres et diagonalisation
-<Soit>A une matrice définie par {
-	2 ; 1
-	1 ; 2
-}
+<Soit>A une matrice définie par (
+	2, 1
+	1, 2
+)
 <Déterminer>les valeurs propres de A
 <Diagonaliser>A
 Une matrice à valeur propre double :
 
-<Soit>B une matrice définie par {
-	3 ; 0
-	0 ; 3
-}
+<Soit>B une matrice définie par (
+	3, 0
+	0, 3
+)
 <Déterminer>les valeurs propres de B
 
 <h1>Polynômes et fractions rationnelles
@@ -227,21 +253,21 @@ Une matrice à valeur propre double :
 <Calculer>la somme de k^3 pour k de 1 à n
 
 <h1>Rang, noyau, image
-<Soit>C une matrice définie par {
-	1 ; 2 ; 3
-	2 ; 4 ; 6
-	1 ; 0 ; 1
-}
+<Soit>C une matrice définie par (
+	1, 2, 3
+	2, 4, 6
+	1, 0, 1
+)
 <Calculer>le rang de C
 <Déterminer>le noyau de C
 <Déterminer>l'image de C
 
 <h2>Réduction : polynômes caractéristique et minimal, trigonalisation
-<Soit>D une matrice définie par {
-	3 ; 1 ; 0
-	0 ; 3 ; 0
-	0 ; 0 ; 2
-}
+<Soit>D une matrice définie par (
+	3, 1, 0
+	0, 3, 0
+	0, 0, 2
+)
 <Calculer>le polynôme caractéristique de D
 <Calculer>le polynôme minimal de D
 <Trigonaliser>D
@@ -277,7 +303,7 @@ Optimiser une fonction linéaire sous des contraintes linéaires : le maximum, s
 <h2>Un problème de production
 Un atelier fabrique deux produits en quantités x et y ; chacun rapporte 3 et 2 euros par unité. Les heures de machine et de main-d'œuvre imposent deux contraintes.
 <Résoudre>le programme linéaire : maximiser z = 3x + 2y sous les contraintes x + y ≤ 4, x + 3y ≤ 6, x ≥ 0 et y ≥ 0
-	<remarque>La droite de niveau 3x + 2y = 12 ne touche le polygone qu'en son sommet (4 ; 0) : l'optimum est unique.
+	<remarque>La droite de niveau 3x + 2y = 12 ne touche le polygone qu'en son sommet (4, 0) : l'optimum est unique.
 
 <page suivante h2>Un problème de coût
 <Résoudre>le programme linéaire : minimiser C = 2a + 3b sous les contraintes a + b ≥ 5, a - b ≤ 1, b ≤ 4, a ≥ 0 et b ≥ 0
@@ -292,62 +318,62 @@ Au-delà du calcul exact, les méthodes numériques de l'algèbre linéaire déc
 
 <h2>Les décompositions LU et QR
 Le premier pivot de A est nul : la décomposition LU exige une permutation des lignes.
-<Soit>A une matrice définie par {
-	0 ; 2 ; 1
-	1 ; 1 ; 1
-	2 ; 1 ; 3
-}
+<Soit>A une matrice définie par (
+	0, 2, 1
+	1, 1, 1
+	2, 1, 3
+)
 <Calculer>la décomposition LU de A
 <Calculer>la décomposition QR de A
 
 <h2>La décomposition de Cholesky
 Une matrice symétrique définie positive s'écrit LLᵀ, avec L triangulaire inférieure : c'est la méthode de choix pour résoudre les systèmes normaux des moindres carrés.
-<Soit>S une matrice définie par {
-	4 ; 2
-	2 ; 3
-}
+<Soit>S une matrice définie par (
+	4, 2
+	2, 3
+)
 <Calculer>la décomposition de Cholesky de S
 
 <h2>Valeurs singulières et conditionnement
-<Soit>R une matrice définie par {
-	1 ; 2
-	2 ; 4
-	3 ; 6
-}
+<Soit>R une matrice définie par (
+	1, 2
+	2, 4
+	3, 6
+)
 <Calculer>les valeurs singulières de R
 	<remarque>Une seule valeur singulière non nulle : les colonnes de R sont proportionnelles, la matrice est de rang 1.
 
 La matrice de Hilbert, symétrique et inversible, est pourtant redoutable pour le calcul numérique :
-<Soit>H une matrice définie par {
-	1 ; 1/2 ; 1/3 ; 1/4
-	1/2 ; 1/3 ; 1/4 ; 1/5
-	1/3 ; 1/4 ; 1/5 ; 1/6
-	1/4 ; 1/5 ; 1/6 ; 1/7
-}
+<Soit>H une matrice définie par (
+	1, 1/2, 1/3, 1/4
+	1/2, 1/3, 1/4, 1/5
+	1/3, 1/4, 1/5, 1/6
+	1/4, 1/5, 1/6, 1/7
+)
 <Calculer>le conditionnement de H
 
 <h2>L'exponentielle de matrice
 Le système X' = JX décrit une rotation uniforme ; sa solution s'écrit avec l'exponentielle de J.
-<Soit>J une matrice définie par {
-	0 ; -1
-	1 ; 0
-}
+<Soit>J une matrice définie par (
+	0, -1
+	1, 0
+)
 <Calculer>l'exponentielle de J
 	<remarque>On reconnaît la matrice de la rotation d'angle 1 radian : cos 1 ≈ 0,5403 et sin 1 ≈ 0,8415.
 
 <h2>Des valeurs propres hors de portée du calcul exact
 Au-delà du degré 4, les racines d'un polynôme caractéristique n'ont en général pas d'expression par radicaux : le calcul numérique prend le relais.
-<Soit>C une matrice définie par {
-	0 ; 1 ; 0 ; 0 ; 0
-	0 ; 0 ; 1 ; 0 ; 0
-	0 ; 0 ; 0 ; 1 ; 0
-	0 ; 0 ; 0 ; 0 ; 1
-	1 ; 0 ; 0 ; 0 ; 0
-}
+<Soit>C une matrice définie par (
+	0, 1, 0, 0, 0
+	0, 0, 1, 0, 0
+	0, 0, 0, 1, 0
+	0, 0, 0, 0, 1
+	1, 0, 0, 0, 0
+)
 <Déterminer>numériquement les valeurs propres de C
 	<remarque>Ce sont les cinq racines cinquièmes de l'unité : la matrice de permutation circulaire vérifie C⁵ = I.
 
-<h1>Une table à la demande
+<page suivante h1>Une table à la demande
 soit n ∈ ℤ tel que n = 5
 La valeur choisie est n = #n. Voici la table pour Z/5Z :
 <Dresser>la table de Z/5Z pour l'addition
@@ -356,25 +382,25 @@ La valeur choisie est n = #n. Voici la table pour Z/5Z :
 <Calculer>les racines cinquièmes de l'unité
 <Calculer>les racines cubiques de 8i
 
-<Soit>T une matrice définie par {
-	2 ; 1
-	0 ; 2
-}
+<Soit>T une matrice définie par (
+	2, 1
+	0, 2
+)
 <Trigonaliser>T
-<Soit>u(1;0;1) et v(0;1;1) 2 vecteurs
+<Soit>u(1, 0, 1) et v(0, 1, 1) 2 vecteurs
 <Orthonormaliser>la famille u et v
 
 
 <h2>L'article pluriel
 
-	L'article pluriel factorise une déclaration : une seule phrase pose plusieurs objets, et « <<Soit>> » reste invariable dans la source ; la phrase imprimée s'accorde d'elle-même, comme dans « Soient A et B deux points ». Il ne vaut que pour les objets qui tiennent sur la ligne, points, vecteurs et fonctions. Une matrice porte son tableau entre accolades : elle se déclare seule, au singulier.
+	L'article pluriel factorise une déclaration : une seule phrase pose plusieurs objets, et « <<Soit>> » reste invariable dans la source ; la phrase imprimée s'accorde d'elle-même, comme dans « Soient A et B deux points ». Il ne vaut que pour les objets qui tiennent sur la ligne, points, vecteurs et fonctions. Une matrice porte son tableau entre parenthèses, une ligne de la matrice par ligne de la source : elle se déclare seule, au singulier.
 
-<Soit>w(2;1;0) et z(0;1;2) 2 vecteurs
+<Soit>w(2, 1, 0) et z(0, 1, 2) 2 vecteurs
 
-<Soit>P une matrice définie par {
-	1 ; 1
-	0 ; 1
-}
+<Soit>P une matrice définie par (
+	1, 1
+	0, 1
+)
 <Déterminer>les valeurs propres de P
 
 <page suivante h0>Approfondissements
@@ -383,16 +409,78 @@ La valeur choisie est n = #n. Voici la table pour Z/5Z :
 
 <h2>Déclarer un vecteur et une matrice
 
-soit V un vecteur de 4 rationnels tel que V = {1 ; 2 ; 3 ; 4}
-soit W un vecteur de 4 rationnels tel que W = {2 ; 2 ; 2 ; 2}
-soit A une matrice 2×2 de rationnels telle que A = {{2 ; 1} ; {1 ; 3}}
-soit M une matrice 2×3 de rationnels telle que M = {{1 ; 2 ; 3} ; {4 ; 5 ; 6}}
+soit V un vecteur de 4 rationnels tel que V = (1, 2, 3, 4)
+soit W un vecteur de 4 rationnels tel que W = (2, 2, 2, 2)
+soit A une matrice 2×2 de rationnels telle que A = ((2, 1), (1, 3))
+soit M une matrice 2×3 de rationnels telle que M = ((1, 2, 3), (4, 5, 6))
 
 Le type porte la forme, la valeur porte le contenu : la taille se dit une fois, à gauche du signe égal, et le membre de droite ne dit plus que ce que les cases valent.
 
 soit Z un vecteur de 4 rationnels tel que Z = le vecteur nul
 soit U un vecteur de 4 rationnels tel que U = le vecteur unité
 soit I une matrice 2×2 d'entiers naturels telle que I = la matrice identité
+
+<h2>Déclarer par l'ensemble
+
+Un vecteur, une matrice, un couple ou un ensemble se déclarent aussi par l'ensemble qui les contient, comme au tableau. La forme en toutes lettres et la forme ensembliste sont équivalentes : ℝ⁴ déclare un vecteur, ℳ₂(ℚ) une matrice carrée, ℤ × ℚ un couple, et ⊂ ℤ une partie de ℤ.
+
+soit X ∈ ℚ⁴ tel que X = (1, 0, 2, 1)
+soit B ∈ ℳ₂(ℚ) telle que B = ((1, 1), (0, 2))
+soit R ∈ ℳ_(2, 3)(ℚ) telle que R = ((1, 0, 2), (0, 1, 1))
+soit c ∈ ℤ × ℚ tel que c = (3, 1/2)
+soit Spectre ⊂ ℚ tel que Spectre = {1, 2}
+
+X vaut #X, B vaut #B, R vaut #R, le couple c vaut #c et l'ensemble des valeurs propres de B est #Spectre, de cardinal #{cardinal de Spectre}.
+
+Un vecteur se délie en ses coordonnées, nommées entre parenthèses et séparées par la virgule comme tout nom :
+
+soit x₁, x₂, x₃, x₄ ∈ ℚ tels que (x₁, x₂, x₃, x₄) = X
+
+La deuxième coordonnée de X est #x₂, la quatrième #x₄.
+
+Le produit s'écrit par juxtaposition, comme au tableau : A B est le produit matriciel, 2B la loi externe, B(B + I) le produit de deux facteurs.
+
+soit AB ∈ ℳ₂(ℚ) telle que AB = A B
+soit DB ∈ ℳ₂(ℚ) telle que DB = 2B
+soit BB ∈ ℳ₂(ℚ) telle que BB = B(B + I)
+
+A B vaut #AB, 2B vaut #DB et B(B + I) vaut #BB.
+
+<h2>Nommer les dimensions
+
+Une dimension peut s'écrire par un nom : ℳₙ(ℝ), ℳₙ,ₚ(ℝ), ℝⁿ. Un nom qui n'est pas encore déclaré est lié par la valeur, puis se lit comme toute variable ; un nom déjà déclaré est contrôlé ; un nom répété impose l'égalité.
+
+soit H ∈ ℳₘ,ₖ(ℚ) telle que H = ((1, 2, 3), (4, 5, 6))
+
+H compte #m lignes et #k colonnes.
+
+Un nom déjà déclaré est contrôlé ; il peut appartenir à une partie usuelle, ℕ*, ℝ₊, ℝ*₊ :
+
+soit r ∈ ℕ* tel que r = 2
+soit J ∈ ℳᵣ(ℚ) telle que J = ((0, 1), (1, 0))
+
+J est carrée d'ordre #r, comme r l'annonçait.
+
+Dans une signature, le nom est lié par la valeur reçue, à chaque appel, et sert dans le corps :
+
+soit diagonale : ℳₙ(ℚ) → ℚ, T ↦ {
+	soit t ∈ ℚ tel que t = 0
+	pour i ∈ ⟦1, n⟧ {
+		t ← t + T[i, i]
+	}
+	renvoyer t
+}
+soit image : ℳₙ,ₚ(ℚ) × ℚᵖ → ℚⁿ, (F, x) ↦ F x
+
+La somme des coefficients diagonaux de B vaut #{diagonale(B)}, celle de B(B + I) #{diagonale(BB)} ; l'image de (1, 1, 1) par H est #{image(H, (1, 1, 1))}.
+
+Une matrice posée pour l'algèbre garde le délimiteur qu'on lui donne : des crochets s'écrivent et se voient.
+
+<Soit>N une matrice définie par [
+	2, 1
+	1, 2
+]
+<Calculer>le déterminant de N
 
 <h2>Les réductions
 
@@ -409,7 +497,7 @@ La moyenne de V vaut #{moy} et sa médiane #{med} : ce sont des fractions, pas d
 
 <h2>Les normes
 
-soit T un vecteur de 2 rationnels tel que T = {3 ; 4}
+soit T un vecteur de 2 rationnels tel que T = (3, 4)
 soit N ∈ ℝ tel que N = la norme de T
 soit N1 ∈ ℚ tel que N1 = la norme 1 de T
 soit Ninf ∈ ℚ tel que Ninf = la norme infinie de T
@@ -417,18 +505,16 @@ soit Ninf ∈ ℚ tel que Ninf = la norme infinie de T
 La norme euclidienne vaut #{N}, la norme 1 vaut #{N1} et la norme infinie #{Ninf}.
 
 <h2>Les opérateurs
-
-soit C une matrice 2×2 de rationnels telle que C = A × I
-soit D une matrice 2×2 de rationnels telle que D = 2 × A
+soit C une matrice 2×2 de rationnels telle que C = A I
+soit D une matrice 2×2 de rationnels telle que D = 2A
 soit E une matrice 2×2 de rationnels telle que E = A + I
 soit Y une liste de rationnels telle que Y = le produit terme à terme de V et W
 soit Q une liste de rationnels telle que Q = le quotient terme à terme de V par W
 soit G une liste de rationnels telle que G = V augmenté de 2
 
-<remarque>Le signe × garde son sens mathématique : entre deux matrices c'est le produit matriciel, entre un nombre et une matrice la loi externe. Le produit terme à terme, qui n'est pas une opération des mathématiques, se dit en toutes lettres.
+<remarque>Le produit s'écrit par juxtaposition, comme au tableau : A B est le produit matriciel, 2A la loi externe, A(A + I) un produit de deux facteurs. Le produit terme à terme, qui n'est pas une opération des mathématiques, se dit en toutes lettres.
 
 <h2>L'algèbre de la matrice carrée
-
 soit Tr ∈ ℚ tel que Tr = la trace de A
 soit Det ∈ ℚ tel que Det = le déterminant de A
 soit Rg ∈ ℕ tel que Rg = le rang de A
@@ -437,19 +523,18 @@ soit Ai une matrice 2×2 de rationnels telle que Ai = l'inverse de A
 
 La trace de A vaut #{Tr}, son déterminant #{Det} et son rang #{Rg}.
 
-L'inverse se calcule exactement : ses coefficients sont des fractions, et le produit de A par son inverse redonne l'identité.
+soit Verif une matrice 2×2 de rationnels telle que Verif = A Ai
 
-soit Verif une matrice 2×2 de rationnels telle que Verif = A × Ai
+L'inverse se calcule exactement, ses coefficients sont des fractions : A⁻¹ = #Ai. Le produit de A par son inverse redonne l'identité : A A⁻¹ = #Verif.
 
-<page suivante h2>Résoudre un système
+<h2>Résoudre un système
 
-soit B un vecteur de 2 rationnels tel que B = {5 ; 6}
-soit X un vecteur de 2 rationnels tel que X = la solution de l'équation A × X = B
+soit B un vecteur de 2 rationnels tel que B = (5, 6)
+soit X un vecteur de 2 rationnels tel que X = la solution de l'équation A X = B
 
-La solution vaut #{X[0]} et #{X[1]} : deux fractions exactes, et non deux décimaux approchés.
+La solution vaut #{X[1]} et #{X[2]} : deux fractions exactes, et non deux décimaux approchés.
 
 <h2>Le rectangulaire et ses refus
-
 soit RgM ∈ ℕ tel que RgM = le rang de M
 soit Mt une matrice 3×2 de rationnels telle que Mt = la transposée de M
 
@@ -458,17 +543,15 @@ Le rang de M vaut #{RgM}, et sa transposée est de taille 3 sur 2.
 <remarque>La trace, le déterminant et l'inverse d'une matrice 2 sur 3 n'existent pas : docdg les refuse en nommant les dimensions, au lieu de rendre un résultat qui n'aurait pas de sens.
 
 <h2>Extraire
+soit L une liste de rationnels telle que L = la ligne 1 de M
+soit K une liste de rationnels telle que K = la colonne 3 de M
+soit Sm une matrice 2×2 de rationnels telle que Sm = la sous-matrice de M des lignes 1 à 2 et des colonnes 2 à 3
 
-soit L une liste de rationnels telle que L = la ligne 0 de M
-soit K une liste de rationnels telle que K = la colonne 2 de M
-soit Sm une matrice 2×2 de rationnels telle que Sm = la sous-matrice de M des lignes 0 à 1 et des colonnes 1 à 2
-
-La première ligne de M commence par #{L[0]}, et sa dernière colonne par #{K[0]}.
+La première ligne de M commence par #{L[1]}, et sa dernière colonne par #{K[1]}.
 
 <h2>Géométrie et statistique
-
-soit O un vecteur de 2 rationnels tel que O = {0 ; 0}
-soit Pt un vecteur de 2 rationnels tel que Pt = {3 ; 4}
+soit O un vecteur de 2 rationnels tel que O = (0, 0)
+soit Pt un vecteur de 2 rationnels tel que Pt = (3, 4)
 soit ps ∈ ℚ tel que ps = le produit scalaire de V et W
 soit dist ∈ ℝ tel que dist = la distance de O à Pt
 soit Pr une liste de rationnels telle que Pr = la projection orthogonale de T sur Pt
@@ -476,7 +559,6 @@ soit cov ∈ ℚ tel que cov = la covariance de V et W
 soit frq ∈ ℚ tel que frq = la proportion des éléments de V strictement supérieurs à 2
 
 Le produit scalaire de V et W vaut #{ps}, la distance de O à Pt vaut #{dist}.
-
 La covariance de V et W vaut #{cov}, et la proportion des éléments de V strictement supérieurs à 2 vaut #{frq}.
 
 <h2>Les tirages au hasard
@@ -488,4 +570,32 @@ soit Six ∈ ℚ tel que Six = la proportion des éléments de De supérieurs ou
 La moyenne des vingt lancers vaut #{Moy}, et la fréquence des six #{Six}.
 
 <remarque>La graine 41 du bloc document fixe le tirage : le même document rend le même résultat, ce qui permet de composer un énoncé et son corrigé sans qu'ils divergent. Le compte se dit une seule fois, devant le mot tirages : le type se contente alors de nommer l'ensemble.
+
+<h1>Calculer avec l'écriture des formules
+
+Ce qui s'écrit dans une formule se calcule avec la même écriture, dans un calcul ##{{…}} comme dans une déclaration : on n'apprend pas une écriture pour afficher et une autre pour calculer. Le calcul est exact, et ses domaines sont finis.
+
+<h2>Sommes et produits indexés
+
+soit N ∈ ℕ tel que N = 10
+
+La somme des carrés des dix premiers entiers vaut #{∑(k = 1, N) k²}, comme l'annonce la formule n(n + 1)(2n + 1)/6 : #{N(N + 1)(2N + 1)/6}. Le produit des entiers de 1 à 6 vaut #{∏(k = 1, 6) k}, soit 6!.
+
+La même somme se dit en toutes lettres — la somme des 1/k pour k de 1 à 6 vaut #{la somme des 1/k pour k de 1 à 6} —, et sur un ensemble : #{∑(k ∈ {1, 2, 4, 8}) k} est la somme des puissances de 2 jusqu'à 8.
+
+<h2>Quantificateurs, implication, divisibilité
+
+soit E ⊂ ℤ tel que E = {−3, −1, 2, 5}
+soit tous ∈ 𝔹 tel que tous = ∀ x ∈ E, x² ≥ 1
+soit un_seul ∈ 𝔹 tel que un_seul = il existe un unique x ∈ E tel que x > 4
+
+Tous les carrés des éléments de E dépassent 1 : #tous. Un seul élément dépasse 4 : #un_seul. Pour tout entier de ⟦1, 30⟧, être multiple de 6 implique être pair : #{pour tout n ∈ ⟦1, 30⟧, 6 ∣ n ⇒ 2 ∣ n}. La réciproque est fausse : #{pour tout n ∈ ⟦1, 30⟧, 2 ∣ n ⇒ 6 ∣ n}.
+
+La partie entière : ⌊17/5⌋ vaut #{⌊17/5⌋}, ⌈17/5⌉ vaut #{⌈17/5⌉}, et la partie entière de −7/2 vaut #{la partie entière de (−7/2)}.
+
+<h2>Ensembles en compréhension
+
+soit diviseurs ⊂ ℕ tel que diviseurs = {d ∈ ⟦1, 36⟧ | d ∣ 36}
+
+Les diviseurs de 36 : #diviseurs, au nombre de #{cardinal de diviseurs}. Leurs carrés pairs : #{{d² pour d ∈ diviseurs} ∩ {k ∈ ⟦1, 1296⟧ | 2 ∣ k}}.
 

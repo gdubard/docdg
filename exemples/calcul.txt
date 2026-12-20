@@ -85,7 +85,7 @@ soit remarque un style défini par <gris foncé italique>
 
 <Énoncer>l'échelle d'un plan
 
-<page suivante h1>La géométrie
+<h1>La géométrie
 
 <Énoncer>les cas d'isométrie des triangles : trois côtés
 
@@ -99,4 +99,4 @@ soit remarque un style défini par <gris foncé italique>
 
 <Soit>f : ℝ → ℝ, x ↦ 2x
 
-<Représenter>graphiquement la fonction f pour x appartient à [-3 ; 3] et y à [-6 ; 6], avec 100 échantillons
+<Représenter>graphiquement la fonction f pour x appartient à [-3, 3] et y à [-6, 6], avec 100 échantillons

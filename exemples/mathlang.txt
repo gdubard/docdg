@@ -26,7 +26,7 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 	Multiplication explicite : $a * b$
 	Plus ou moins : $x +- y$
 	Égalité : $a = b$
-	Différence : $a différent de b$, ou au clavier $a != b$
+	Différence : $a différent de b$, ou avec le symbole $a ≠ b$
 	Inégalité large inférieure : $a <= b$
 	Inégalité large supérieure : $a >= b$
 	Infériorité stricte : $a < b$
@@ -63,9 +63,9 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 
 <h1>Sommes et produits
 
-	Somme : $somme(k=1;n) k^2$
-	Produit : $produit(k=1;n) k$
-	Somme sur un intervalle : $somme(k=0;n) (k+1)$
+	Somme : $somme(k=1, n) k^2$
+	Produit : $produit(k=1, n) k$
+	Somme sur un intervalle : $somme(k=0, n) (k+1)$
 
 <page suivante h1>Lettres grecques minuscules
 
@@ -129,13 +129,10 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 
 <h1>Fonctions hyperboliques
 
-	Sinus hyperbolique : $sinh(x)$
-	Cosinus hyperbolique : $cosh(x)$
-	Tangente hyperbolique : $tanh(x)$
-	Sinus hyperbolique (notation française) : $sh(x)$
-	Cosinus hyperbolique (notation française) : $ch(x)$
-	Tangente hyperbolique (notation française) : $th(x)$
-	Identité fondamentale : $cosh(x)^2 - sinh(x)^2 = 1$
+	Sinus hyperbolique : $sh(x)$
+	Cosinus hyperbolique : $ch(x)$
+	Tangente hyperbolique : $th(x)$
+	Identité fondamentale : $ch(x)^2 - sh(x)^2 = 1$
 
 <h1>Fonctions hyperboliques réciproques
 
@@ -150,19 +147,19 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 <h1>Limites et intégrales
 
 	Limite : $lim(x->0) sin(x)/x = 1$
-	Intégrale définie : $intégrale(x=a;b) f(x)$
+	Intégrale définie : $intégrale(x=a, b) f(x)$
 	Primitive : $intégrale(x) f(x)$
-	Intégrale double : $intégrale(x=a;b ; y=c;d) f(x;y)$
-	Intégrale sur un contour : $intégrale contour(C; z) f(z)$
+	Intégrale double : $intégrale(x=a, b, y=c, d) f(x, y)$
+	Intégrale sur un contour : $intégrale contour(C, z) f(z)$
 	Limite à l'infini : $lim(x->infini) 1/x = 0$
-	Intégrale triple : $intégrale(x=a;b ; y=c;d ; z=e;f) g(x;y;z)$
+	Intégrale triple : $intégrale(x=a, b, y=c, d, z=e, f) g(x, y, z)$
 
 <h1>Calcul différentiel supplémentaire
 
 	Dérivée, notation de Leibniz : $dd(f)/dd(x)$
 	Dérivée partielle selon y : $partielle(f)/partielle(y)$
-	Dérivée directionnelle (autre fonction) : $dérivée directionnelle(g; u)$
-	Gradient et produit scalaire : $produit scalaire(gradient(f); v)$
+	Dérivée directionnelle (autre fonction) : $dérivée directionnelle(g, u)$
+	Gradient et produit scalaire : $produit scalaire(gradient(f), v)$
 
 <page suivante h1>Analyse vectorielle
 
@@ -172,7 +169,7 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 	Laplacien : $laplacien(f)$
 	Dérivée partielle : $partielle(f)/partielle(x)$
 	Nabla : $nabla f$
-	Dérivée directionnelle : $dérivée directionnelle(f; v)$
+	Dérivée directionnelle : $dérivée directionnelle(f, v)$
 
 <h1>Quatre transformées intégrales
 
@@ -188,7 +185,7 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 	Variable indicée par une lettre grecque : $x_lambda$
 	Flèche vers l’infini : $n -> infini$
 	Suite des termes : $u_0, u_1, ..., u_n$
-	Somme de série : $somme(n=1;infini) 1/n^2$
+	Somme de série : $somme(n=1, infini) 1/n^2$
 	Composition : $f rond g$
 
 <page suivante h1>Ensembles de nombres
@@ -206,17 +203,20 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 
 <h1>Ensembles et intervalles supplémentaires
 
-	Intervalle fermé : $[0; 1]$
-	Intervalle ouvert : $]0; 1[$
-	Intervalle semi-ouvert : $[0; 1[$
-	Intervalle non borné : $]-infini; +infini[$
+	Intervalle fermé : $[0, 1]$
+	Intervalle ouvert : $]0, 1[$
+	Intervalle semi-ouvert : $[0, 1[$
+	Intervalle non borné : $]-infini, +infini[$
 
 	Quantificateur restreint :
 
-	$pour tout x appartenant à [0; 1]$
+	$pour tout x appartenant à [0, 1]$
 
 	Différence à elle-même : $A privé de A = vide$
-	Ensemble des réels non nuls : $RR^*$
+	Ensemble des réels non nuls : $ℝ*$
+	Entiers naturels non nuls : $ℕ*$
+	Réels strictement positifs et strictement négatifs : $ℝ*₊$ et $ℝ*₋$
+	Couples de réels strictement positifs : $ℝ*₊²$
 
 <page suivante h1>Ensembles et logique
 
@@ -303,16 +303,16 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 	Loi de De Morgan pour intersection : $non(A inter B) = non(A) union non(B)$
 	Ensemble des parties : $parties de(A)$
 	Cardinal : $cardinal(A)$
-	Intervalle entier : $intervalle entier(1; n)$
-	Réunion indexée : $réunion de(i=1; n) A_i$
-	Intersection indexée : $intersection de(i=1; n) A_i$
+	Intervalle entier : $intervalle entier(1, n)$
+	Réunion indexée : $réunion de(i=1, n) A_i$
+	Intersection indexée : $intersection de(i=1, n) A_i$
 
 <h1>Arithmétique et dénombrement
 	Factorielle : $factorielle(n)$
-	Coefficient binomial : $C(n; k)$
-	Arrangement : $A(n; k)$
-	Formule de Pascal : $C(n; k) = C(n-1; k-1) + C(n-1; k)$
-	Formule du binôme : $(a+b)^n = somme(k=0;n) C(n; k) a^k b^(n-k)$
+	Coefficient binomial : $C(n, k)$
+	Arrangement : $A(n, k)$
+	Formule de Pascal : $C(n, k) = C(n-1, k-1) + C(n-1, k)$
+	Formule du binôme : $(a+b)^n = somme(k=0, n) C(n, k) a^k b^(n-k)$
 
 	Congruence : $a congru à b modulo n$
 	Signe : $signe(x)$
@@ -335,9 +335,9 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 	Angle en degrés : $angle(ABC) = 90°$
 	Triangle : $triangle(ABC)$
 	Arc de cercle : $arc(AB)$
-	Cercle : $cercle(O; r)$
-	Distance : $distance(A; B)$
-	Milieu : $milieu(A; B)$
+	Cercle : $cercle(O, r)$
+	Distance : $distance(A, B)$
+	Milieu : $milieu(A, B)$
 	Parallélisme : $(AB) parallèle (CD)$
 	Perpendicularité : $(AB) perpendiculaire (CD)$
 	Non parallélisme : $(AB) non parallèle (CD)$
@@ -347,18 +347,18 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 <page suivante h1>Vecteurs et repères
 
 	Vecteur : $vecteur(AB)$
-	Vecteur nommé en ligne : $vecteur u(3;5)$
-	Vecteur colonne : $vecteur colonne u(3;5)$
-	Vecteur de l’espace : $vecteur v(1;2;3)$
-	Colonne de l’espace : $vecteur colonne v(1;2;3)$
+	Vecteur nommé en ligne : $vecteur u(3, 5)$
+	Vecteur colonne : $vecteur colonne u(3, 5)$
+	Vecteur de l’espace : $vecteur v(1, 2, 3)$
+	Colonne de l’espace : $vecteur colonne v(1, 2, 3)$
 	Somme de vecteurs : $vecteur(AB) + vecteur(BC) = vecteur(AC)$
 	Produit scalaire infixe : $vecteur(u) . vecteur(v)$
 	Produit vectoriel infixe : $vecteur(u) ^ vecteur(v)$
 	Orthogonalité vectorielle : $vecteur(u) perpendiculaire vecteur(v)$
-	Colinéarité : $colinéaires(u; v)$
-	Repère du plan : $repère(O; i; j)$
-	Repère de l’espace : $repère(O; i; j; k)$
-	Repère orthonormé : $repère orthonormé(O; i; j)$
+	Colinéarité : $colinéaires(u, v)$
+	Repère du plan : $repère(O, i, j)$
+	Repère de l’espace : $repère(O, i, j, k)$
+	Repère orthonormé : $repère orthonormé(O, i, j)$
 	Norme et produit scalaire : $norme(vecteur(u))^2 = vecteur(u) . vecteur(u)$
 
 <h1>Algèbre linéaire
@@ -367,24 +367,24 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 	Trace : $trace(A)$
 	Rang : $rang(A)$
 	Noyau : $noyau(A)$
-	Produit scalaire : $produit scalaire(u; v)$
+	Produit scalaire : $produit scalaire(u, v)$
 
 <page suivante h1>Fonctions et opérations linéaires supplémentaires
 
 	Comatrice : $comatrice(A)$
 	Spectre : $spectre(A)$
 	Image : $image(A)$
-	Sous-espace engendré : $engendré par(u; v)$
+	Sous-espace engendré : $engendré par(u, v)$
 	Orthogonal d’un espace : $orthogonal(F)$
-	Projection orthogonale : $projeté orthogonal(F; x)$
-	Produit mixte : $produit mixte(u; v; w)$
+	Projection orthogonale : $projeté orthogonal(F, x)$
+	Produit mixte : $produit mixte(u, v, w)$
 	Matrice inverse : $A^(-1)$
 	Adjoint : $A^*$
 
 <h1>Probabilités et statistiques
 
 	Variance : $variance(X)$
-	Covariance : $covariance(X; Y)$
+	Covariance : $covariance(X, Y)$
 	Écart-type : $écart-type(X)$
 
 <h1>Probabilités : événements
@@ -425,31 +425,31 @@ Les lettres sont des symboles de présentation, pas des variables à déclarer. 
 	Identité de König-Huygens : $variance(X) = EE(X^2) - EE(X)^2$
 	Moyenne avec barre : $moyenne(x)$
 	Variance de X et Y : $variance(X) + variance(Y)$
-	Covariance nulle : $covariance(X; Y) = 0$
+	Covariance nulle : $covariance(X, Y) = 0$
 	Écart-type et variance : $écart-type(X) = racine(variance(X))$
 
 <h1>Statistiques : fonctions
 
-	Fonction de répartition : $répartition de(X; x)$
-	Densité de probabilité : $densité de(X; x)$
-	Répartition et probabilité : $répartition de(X; x) = PP(X <= x)$
-	Répartition par intégration : $répartition de(X; x) = intégrale(t=-infini;x) densité de(X; t)$
+	Fonction de répartition : $répartition de(X, x)$
+	Densité de probabilité : $densité de(X, x)$
+	Répartition et probabilité : $répartition de(X, x) = PP(X <= x)$
+	Répartition par intégration : $répartition de(X, x) = intégrale(t=-infini, x) densité de(X, t)$
 	Cette représentation intégrale suppose que la loi de X admet une densité ; elle ne convient pas telle quelle à une variable aléatoire purement discrète.
 
 <h1>Lois de probabilité
 
-	Loi normale centrée réduite : $normale(0; 1)$
-	Loi normale générale : $normale(mu; sigma)$
+	Loi normale centrée réduite : $normale(0, 1)$
+	Loi normale générale : $normale(mu, sigma^2)$
 	Pour cette notation, sigma désigne l’écart-type, strictement positif ; la variance vaut son carré.
-	Loi binomiale : $binomiale(n; p)$
+	Loi binomiale : $binomiale(n, p)$
 	Paramètres : n est un entier naturel ; p est une probabilité comprise entre zéro et un. La loi décrit notamment la somme de n épreuves de Bernoulli indépendantes de même paramètre.
 	Loi de Poisson : $poisson(lambda)$
 	Paramètre de la loi de Poisson : lambda est strictement positif dans le modèle usuel présenté ici.
-	Loi uniforme : $uniforme(a; b)$
+	Loi uniforme : $uniforme(a, b)$
 	La loi uniforme continue sur un intervalle exige que la borne a soit strictement inférieure à la borne b.
 	Loi exponentielle : $exponentielle(lambda)$
 	Le paramètre de taux lambda est strictement positif.
-	Probabilité d’une binomiale : $PP(X = k) = C(n; k) p^k (1-p)^(n-k)$
+	Probabilité d’une binomiale : $PP(X = k) = C(n, k) p^k (1-p)^(n-k)$
 	Cette formule suppose que X suit une loi binomiale de paramètres n et p, et que k est un entier entre zéro et n inclus.
 	Probabilité d’une Poisson : $PP(X = k) = exp(-lambda) lambda^k / factorielle(k)$
 	Cette formule suppose que X suit une loi de Poisson de paramètre lambda strictement positif et que k est un entier naturel.

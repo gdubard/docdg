@@ -1,6 +1,7 @@
 document {
 	graine: 41;
 	récursion: 500;
+	indice: 0;
 	orientation: portrait;
 	marges: 10;
 	espacements: 0;
@@ -31,8 +32,6 @@ Chaque chapitre correspond à un niveau ou à une étape. Choisissez son titre d
 <page suivante h0>Collège
 
 
-<italique>{Version de démonstration : les saisies sont préremplies pour permettre la lecture intégrale.}
-
 soit h1algo un style défini par <bleu nuit gras section num>
 soit h2algo un style défini par <bleu nuit italique sous-section>
 
@@ -46,16 +45,14 @@ Une variable se pose avec « soit », se relit avec « ## », entre dans un calc
 
 soit tva ∈ 𝔻 tel que tva = 0,2
 soit prix ∈ ℤ tel que prix = 150
-Le prix TTC est #{prix × (1 + tva)} euros.
+Le prix TTC est #{prix(1 + tva)} euros.
 
-<h1algo>Une valeur initialisée
+<h1algo>Une question au lecteur
 
-Pour conserver la navigation libre entre les chapitres, cet exemple utilise un entier déjà initialisé.
+« <<Saisir>> » pose une question : la réponse devient une variable du type déclaré, ici un entier naturel. Elle n'arrête jamais la lecture : tant que le lecteur n'a pas répondu, le champ part d'une valeur provisoire, écrite en gris, et tout ce qui suit se compose. Un clic sur la valeur ouvre le champ ; Entrée valide la réponse, et la condition qui suit se recalcule.
 
-Pour découvrir la saisie interactive bloquante, consulter exclusivement l’atelier placé à la fin de basique.txt.
-
-soit âge ∈ ℤ tel que âge = 16
-soit majorité une chaîne de caractères telle que majorité = si âge est inférieur à 18 { "mineur(e)" } sinon { "majeur(e)" }
+soit âge ∈ ℕ tel que âge = <Saisir>{Quel est ton âge ?}
+soit majorité une chaîne de caractères telle que majorité = si âge est strictement inférieur à 18 { "mineur(e)" } sinon { "majeur(e)" }
 Tu es #majorité.
 
 
@@ -63,8 +60,8 @@ Tu es #majorité.
 
 « pour » répète un bloc un nombre de fois connu à l'avance — l'équivalent d'un « for ».
 
-pour k ∈ ⟦1 ; 3⟧ {
-	Ligne #k : le carré de #k vaut #{k×k}.
+pour k ∈ ⟦1, 3⟧ {
+	Ligne #k : le carré de #k vaut #{k²}.
 }
 
 <h1algo>Une répétition sans compteur
@@ -77,7 +74,7 @@ répéter 3 fois {
 
 <h1algo>Une condition simple
 
-« si ... sinon » choisit entre deux issues, une fois, sans répétition.
+« si ... sinon » choisit entre deux branches, une fois, sans répétition.
 
 soit note ∈ ℤ tel que note = 12
 si note est supérieur ou égal à 10 {
@@ -87,17 +84,32 @@ sinon {
 	Ajourné.
 }
 
+<h1algo>Comparer au sens large ou au sens strict
+
+En mathématiques, « supérieur » se lit au sens large : 10 est supérieur à 10. La comparaison stricte se dit « strictement ». « est supérieur à » seul, qui ne se lirait pas de la même façon au tableau et dans un programme, est refusé avec la ligne corrigée.
+
+soit seuil ∈ ℤ tel que seuil = 10
+pour n ∈ ⟦9, 11⟧ {
+	si n est strictement supérieur à seuil {
+		#n dépasse le seuil.
+	} sinon si n est supérieur ou égal à seuil {
+		#n atteint le seuil sans le dépasser.
+	} sinon {
+		#n reste sous le seuil.
+	}
+}
+
 <h1algo>Choisir parmi plusieurs cas : selon la valeur de
 
-« selon la valeur de » évite une succession de « si » quand une même valeur doit être comparée à plusieurs cas. Les valeurs isolées, les choix séparés par « ; » et les intervalles peuvent se combiner. Le premier cas compatible est retenu ; « sinon » reste facultatif.
+« selon la valeur de » évite une succession de « si » quand une même valeur doit être comparée à plusieurs cas. Les valeurs isolées, les choix séparés par la virgule et les intervalles peuvent se combiner. Le premier cas compatible est retenu ; « sinon » reste facultatif.
 
 La note utilisée dans la section précédente vaut #note. Voici les différents cas possibles :
 
 selon la valeur de note {
     0 { Note nulle. }
-    1 ; 2 ; 3 { Note très faible. }
-    [4 ; 10] { Note comprise entre 4 et 10, bornes incluses. }
-    ]10 ; 20] ou [25 ; 30[ { Note située dans l'un des deux intervalles. }
+    1, 2, 3 { Note très faible. }
+    [4, 10] { Note comprise entre 4 et 10, bornes incluses. }
+    ]10, 20] ou [25, 30[ { Note située dans l'un des deux intervalles. }
     sinon { Note hors des cas précédents. }
 }
 
@@ -105,8 +117,8 @@ selon la valeur de note {
 
 Le pas s'écrit après l'intervalle : « par pas de p ». Ici la boucle recule de 0,25 en 0,25.
 
-pour k ∈ [0 ; 2] par pas de −0,25 {
-	Terme #{défaut(−4×k)+9} : #k.
+pour k ∈ [0, 2] par pas de −0,25 {
+	Terme #{défaut(−4k)+9} : #k.
 }
 
 <h1algo>Une boucle qui filtre
@@ -118,28 +130,28 @@ Aucune ligne n'est écrite pour les tours silencieux — ils n'existent simpleme
 <Dresser>un tableau {
 	<mc>	<mc>
 	n	Multiple de 3 ?
-	pour n ∈ ⟦1 ; 20⟧ {
+	pour n ∈ ⟦1, 20⟧ {
 		si n % 3 vaut 0 {
 			[#n]	[oui]
 		}
 	}
 }
 
-<page suivante h1algo>Chercher les diviseurs d'un entier
+<h1algo>Chercher les diviseurs d'un entier
 
 Un entier $d$ divise $n$ lorsque le reste de la division de $n$ par $d$ est nul. Balayer tous les diviseurs candidats de 1 à $n$, et ne retenir que ceux qui divisent effectivement, donne la liste complète des diviseurs — la première brique, sur le papier comme ici, de tout test de primalité.
 
 <Dresser>un tableau sécable {
 	<mc>	<mc>
 	Diviseur	de 84
-	pour d ∈ ⟦1 ; 84⟧ {
+	pour d ∈ ⟦1, 84⟧ {
 		si 84 % d vaut 0 {
 			[#d]	[convient]
 		}
 	}
 }
 
-Un nombre premier n'a, par définition, aucun diviseur strictement compris entre 1 et lui-même. La table ci-dessus liste ceux de 84 — huit en tout, largement plus que les deux attendus d'un nombre premier.
+Un nombre premier n'a, par définition, aucun diviseur strictement compris entre 1 et lui-même. La table ci-dessus liste ceux de 84 — douze en tout, largement plus que les deux attendus d'un nombre premier.
 
 <h1algo>Filtrer par intervalle
 
@@ -148,13 +160,103 @@ Un nombre premier n'a, par définition, aucun diviseur strictement compris entre
 <Dresser>un tableau {
 	<mc>	<mc>	<mc>
 	Rang	Terme	Écart
-	pour n ∈ ⟦0 ; 20⟧ {
-		si (n appartient à [16;20]) {
+	pour n ∈ ⟦0, 20⟧ {
+		si (n appartient à [16, 20]) {
 			[#n]	[#{2^(n+1) − 1}]	[#{2^n}]
 		}
 	}
 }
 
+
+<h1algo>Écrire comme au tableau
+
+Python écrit la liste [a, b], OCaml [a; b] ; le reste se dit % dans l'un, mod dans l'autre ; l'égalité se teste par == en Python, par = en OCaml. Le langage de ce document prend pour base la notation que l'enseignant de mathématiques et l'enseignant d'informatique partagent, celle du tableau, et s'en tient à trois règles : une notion qui existe en mathématiques s'écrit sous sa forme mathématique, et le type déclaré en donne la lecture algorithmique ; une notion propre à l'algorithmique garde sa forme algorithmique — la flèche ←, renvoyer, le reste 17 % 5 ; chaque notion garde enfin sa version en toutes lettres. Une seconde graphie symbolique est refusée, avec la ligne corrigée.
+
+soit n ∈ ℕ tel que n = 6
+soit prix ∈ ℕ tel que prix = 4
+soit quantité ∈ ℕ tel que quantité = 3
+soit série une liste d'entiers telle que série = (3, 1, 3, 2, 1)
+
+Le produit s'écrit par juxtaposition, ou par × quand on veut le rendre explicite : la somme des carrés des entiers de 1 à #n vaut #{n(n + 1)(2n + 1)/6}, et le montant #{prix × quantité}. La puissance s'écrit en exposant, 2¹⁰ = #{2¹⁰}. Le reste de 17 par 5 vaut #{reste de 17 par 5}, et s'écrit aussi 17 % 5 = #{17 % 5}.
+La série #série compte #{longueur(série)} termes, mais l'ensemble de ses valeurs n'en compte que #{cardinal de série} ; l'ensemble {1, 2, 3, 5} a pour cardinal #{cardinal({1, 2, 3, 5})}.
+
+si n ≠ 5 ∧ n ∈ ℕ {
+	#n est un entier naturel différent de 5.
+}
+si 3 ∈ série et 7 ∉ série {
+	3 appartient à la série, 7 n'y appartient pas.
+}
+
+La même famille (3, 5) est une liste ou un couple selon le type déclaré : la liste se concatène, le couple s'additionne et se multiplie par un nombre. ℤ × ℤ et ℤ² désignent le même ensemble, comme en mathématiques : un couple d'entiers et un vecteur à deux coordonnées entières sont un seul et même objet.
+
+soit l une liste d'entiers telle que l = (3, 5)
+soit c ∈ ℤ × ℤ tel que c = (3, 5)
+soit u ∈ ℤ² tel que u = (3, 5)
+
+La liste prolongée : #{l + (8, 13)}. Le couple, par son second membre : #{c[1]}. Le couple doublé : #{2c}, égal à #{c + u}.
+
+<page suivante h1algo>Les variantes du pseudo-code
+
+Les manuels d'algorithmique écrivent volontiers si … alors, pour … faire, tant que … faire et retourner. Ces formes se lisent comme les formes canoniques, sans message : chacun garde l'écriture de son cours. Le document, lui, n'en écrit qu'une — la ligne corrigée d'une erreur, le bandeau, les exemples suivent toujours la forme canonique.
+
+soit m ∈ ℕ tel que m = 0
+pour k ∈ ⟦1, 30⟧ faire {
+	si k ≡ 2 (mod 7) alors {
+		m ← m + 1
+	}
+}
+
+Entre 1 et 30, #m entiers sont congrus à 2 modulo 7 : 2, 9, 16, 23 et 30.
+
+soit puissance ∈ ℕ tel que puissance = 1
+soit rang ∈ ℕ tel que rang = 0
+tant que puissance ≤ 1000 faire {
+	puissance ← 2 × puissance
+	rang ← rang + 1
+}
+
+La première puissance de 2 qui dépasse 1000 vaut #puissance ; elle est atteinte au rang #rang.
+
+soit signe : ℤ → ℤ, n ↦ {
+	si n > 0 alors {
+		retourner 1
+	}
+	sinon si n < 0 alors {
+		retourner −1
+	}
+	retourner 0
+}
+
+Le signe de −7 vaut #{signe(−7)}, celui de 0 vaut #{signe(0)}.
+
+<h2algo>La congruence
+
+La congruence a ses trois écritures, a ≡ b [n], a ≡ b (mod n) et a congru à b modulo n ; elle se lit dans une condition comme dans un calcul, où elle rend vrai ou faux.
+
+soit a ∈ ℤ tel que a = 2027
+
+2027 ≡ 2 [5] est #{a ≡ 2 [5]}, 2027 ≡ 1 (mod 3) est #{a ≡ 1 (mod 3)}.
+
+<Dresser>un tableau {
+	<mc>	<mc>
+	n	n² modulo 4
+	pour n ∈ ⟦1, 8⟧ {
+		si n² ≡ 0 [4] ou n² ≡ 1 [4] {
+			[#n]	[#{n² % 4}]
+		}
+	}
+}
+
+Un carré n'est jamais congru à 2 ni à 3 modulo 4 : les huit lignes le confirment.
+
+<h2algo>Délier un couple
+
+Un vecteur se délie en ses composantes, par leurs noms ou par l'ensemble produit :
+
+soit w ∈ ℤ² tel que w = (4, −3)
+soit (p, q) ∈ ℤ² tel que (p, q) = w
+
+Les composantes de w valent #p et #q ; le cardinal de l'ensemble {p, q, 4} vaut #{card({p, q, 4})}.
 
 <h1algo>L'opérateur ternaire
 
@@ -165,13 +267,12 @@ soit parité une chaîne de caractères telle que parité = si n % 2 vaut 0 { "p
 #n est #parité.
 
 <h1algo>Conditions composées
-
-« et » comme « ou » combinent deux conditions dans le même test ; les parenthèses en précisent l'ordre quand les deux se mêlent.
+« et » comme « ou » combinent deux conditions dans le même test — leurs symboles ∧ et ∨ aussi, avec ¬ pour « non » ; les parenthèses en précisent l'ordre quand les deux se mêlent.
 
 <Dresser>un tableau {
 	<mc>	<mc>
 	n	Retenu
-	pour n ∈ ⟦1 ; 30⟧ {
+	pour n ∈ ⟦1, 30⟧ {
 		si n % 3 vaut 0 et n % 5 vaut 0 {
 			[#n]	[multiple de 15]
 		}
@@ -187,27 +288,25 @@ sinon {
 }
 
 <h1algo>L'accumulateur
-
 Une variable posée avant la boucle et réaffectée à l'intérieur garde sa valeur d'un tour au suivant : c'est l'accumulateur, celui qui totalise une somme ou compte les cas retenus.
 
 soit somme ∈ ℕ tel que somme = 0
-pour k ∈ ⟦1 ; 100⟧ {
+pour k ∈ ⟦1, 100⟧ {
 	somme ← somme + k
 }
 La somme des entiers de 1 à 100 vaut #somme.
 
 soit produit ∈ ℕ tel que produit = 1
-pour k ∈ ⟦1 ; 5⟧ {
-	produit ← produit × k
+pour k ∈ ⟦1, 5⟧ {
+	produit ← produit k
 }
 La factorielle de 5 vaut #produit.
 
 <h1algo>Compter sous condition
-
 L'accumulateur placé à l'intérieur d'un « si » ne s'incrémente que sur les tours retenus — le compteur de l'algorithmique classique.
 
 soit diviseurs ∈ ℕ tel que diviseurs = 0
-pour d ∈ ⟦1 ; 84⟧ {
+pour d ∈ ⟦1, 84⟧ {
 	si 84 % d vaut 0 {
 		diviseurs ← diviseurs + 1
 	}
@@ -215,21 +314,20 @@ pour d ∈ ⟦1 ; 84⟧ {
 84 possède #diviseurs diviseurs.
 
 soit diviseurs ∈ ℕ tel que diviseurs = 0
-pour d ∈ ⟦1 ; 83⟧ {
+pour d ∈ ⟦1, 83⟧ {
 	si 83 % d vaut 0 {
 		diviseurs ← diviseurs + 1
 	}
 }
 83 en possède #diviseurs : c'est donc un nombre premier.
 
-<page suivante h1algo>Les boucles conditionnelles
-
+<h1algo>Les boucles conditionnelles
 « pour » répète un nombre de fois connu d'avance. Quand ce nombre dépend du calcul lui-même, c'est « tant que » qui convient : la condition est vérifiée <gras>{avant} chaque passage, si bien que la boucle peut n'en faire aucun.
 
 soit p ∈ ℕ tel que p = 1
 soit rang ∈ ℕ tel que rang = 0
-tant que p < 1000 faire {
-	p ← p × 2
+tant que p < 1000 {
+	p ← 2p
 	rang ← rang + 1
 }
 La première puissance de 2 supérieure à 1000 est #p, atteinte au rang #rang.
@@ -242,6 +340,16 @@ faire {
 	n ← n + 1
 } tant que n < 3
 
+Le pseudo-code français dit la même boucle à l'envers : « répéter … jusqu'à ce que » s'arrête dès que la condition devient vraie.
+
+soit lancer ∈ ℕ tel que lancer = 0
+soit essais ∈ ℕ tel que essais = 0
+répéter {
+	lancer ← aléatoire(1, 6)
+	essais ← essais + 1
+} jusqu'à ce que lancer = 6
+Le premier six est sorti au lancer numéro #essais.
+
 Les deux formes reposent sur l'accumulateur de la section précédente : sans une variable qui avance d'un tour à l'autre, une boucle conditionnelle ne s'arrêterait jamais.
 
 <h1algo>Interrompre une répétition
@@ -249,7 +357,7 @@ Les deux formes reposent sur l'accumulateur de la section précédente : sans un
 Deux mots gouvernent le cours d'une boucle. « sortir » l'arrête entièrement — c'est la recherche qui cesse dès qu'elle a trouvé. « continuer » n'arrête que le tour en cours.
 
 soit premier_diviseur ∈ ℕ tel que premier_diviseur = 0
-pour d ∈ ⟦2 ; 100⟧ {
+pour d ∈ ⟦2, 100⟧ {
 	si reste de 91 par d vaut 0 {
 		premier_diviseur ← d
 		sortir
@@ -258,7 +366,7 @@ pour d ∈ ⟦2 ; 100⟧ {
 
 Le plus petit diviseur de 91 autre que 1 est #premier_diviseur.
 
-pour k ∈ ⟦1 ; 6⟧ {
+pour k ∈ ⟦1, 6⟧ {
 	si reste de k par 2 vaut 0 {
 		continuer
 	}
@@ -272,35 +380,36 @@ Seuls les rangs impairs ont laissé une trace.
 
 <h1algo>Trois conteneurs, une seule grammaire
 
-Un conteneur se déclare comme toute variable — le nom, le type en toutes lettres entre virgules, puis la valeur après « tel que ». Le type est toujours écrit ; le point-virgule sépare les éléments ; l'accolade les rassemble. Les indices commencent à 0, comme en NSI.
+Un conteneur se déclare comme toute variable — le nom, le type en toutes lettres, puis la valeur après « tel que ». Le type est toujours écrit ; la virgule sépare les éléments, le point-virgule dès qu'un élément est décimal ; la parenthèse les rassemble. Ce document suit l'usage du cours d'informatique : comme en Python et en OCaml, la première position d'une liste, d'une chaîne ou d'une matrice est 0. Il le déclare une seule fois, en tête, par « indice: 0; » ; tout le reste s'écrit comme dans les autres documents, qui comptent à partir de 1, comme au tableau. Le réglage ne touche que les positions : un intervalle d'entiers ⟦1, n⟧ garde ses bornes, et le rang initial d'une suite reste celui que la définition donne.
 
 <h1algo>La liste
 
-soit notes une liste de décimaux telle que notes = {12,5 ; 15 ; 9,5}
-soit mots une liste de chaînes de caractères telle que mots = {"chat" ; "chien" ; "cheval"}
+soit notes une liste de décimaux telle que notes = (12,5 ; 15 ; 9,5)
+soit mots une liste de chaînes de caractères telle que mots = ("chat", "chien", "cheval")
 
-Le dièse affiche le conteneur entier : #notes — et l'indice lit un élément : la deuxième note est #notes[1], le premier mot est #mots[0]. Un élément entre dans un calcul comme toute valeur : le double de la deuxième note vaut #{notes[1] × 2}.
+Le dièse affiche le conteneur entier : #notes — et l'indice lit un élément : la deuxième note, en position 1, est #notes[1], le premier mot est #mots[0]. Un élément entre dans un calcul comme toute valeur : le double de la deuxième note vaut #{2 notes[1]}.
 
 L'écriture indexée modifie une case existante, sans soit puisque rien n'est déclaré :
 
 notes[2] ← 14
 
-Après correction : #notes. L'indice 7 dépasserait les trois éléments disponibles : docdg refuserait cette lecture. Le cas fautif reste testé séparément.
+Après correction : #notes. La position 7 dépasserait les trois éléments disponibles : docdg refuserait cette lecture. Le cas fautif reste testé séparément.
 
-<h2algo>Grandir par concaténation
+<h2algo>Grandir
 
-Une liste déclarée vide grandit par +, qui concatène toujours deux conteneurs — l'élément ajouté s'écrit donc en singleton, entre accolades. La réaffectation ne redit ni soit ni le type : ils ont été posés à la déclaration.
+Une liste déclarée vide grandit par ajouter, qui lui ajoute un élément ; le signe + concatène deux listes. L'écriture S + (k²), qu'un mathématicien lirait S + k², est refusée. La réaffectation ne redit ni soit ni le type : ils ont été posés à la déclaration.
 
-soit S une liste d'entiers telle que S = {}
-pour k ∈ ⟦1 ; 5⟧ {
-	S ← S + {k × k}
+soit S une liste d'entiers telle que S = ()
+pour k ∈ ⟦1, 5⟧ {
+	S ← ajouter(S, k²)
 }
+S ← S + (36, 49)
 
-Les cinq premiers carrés : #S.
+Les sept premiers carrés : #S.
 
 <h1algo>Le dictionnaire
 
-soit trajets un dictionnaire de chaînes de caractères et d'entiers tel que trajets = {"Marche": 5 ; "Bus": 3}
+soit trajets un dictionnaire de chaînes de caractères et d'entiers tel que trajets = {"Marche": 5, "Bus": 3}
 
 La clé lit sa valeur : à pied, #trajets["Marche"] minutes. Le + ajoute une paire :
 
@@ -314,52 +423,80 @@ pour t ∈ trajets {
 	#t : #{trajets[t]} minutes.
 }
 
-<page suivante h1algo>La matrice
+<h1algo>L'ensemble
 
-Une matrice porte ses dimensions dans son type. La forme littérale tient sur une ligne ; la forme bloc s'aligne à l'œil dans l'éditeur — tabulations entre les colonnes, retours à la ligne entre les lignes, aucun point-virgule :
+Un ensemble n'a ni ordre ni répétition : il s'écrit entre accolades, et l'ensemble vide s'écrit ∅. Le document le présente dans l'ordre où ses éléments ont été écrits, puis ajoutés — une règle de présentation, que l'égalité ignore. Il se déclare en toutes lettres ou par l'ensemble qui le contient.
 
-soit A une matrice 2×2 d'entiers telle que A = {{1 ; 2} ; {3 ; 4}}
-soit B une matrice 2×2 d'entiers telle que B = {
-	5	6
-	7	8
+soit multiples_de_2 un ensemble d'entiers tel que multiples_de_2 = {2, 4, 6, 8, 10, 12}
+soit multiples_de_3 ⊂ ℤ tel que multiples_de_3 = {3, 6, 9, 12}
+soit trouvés ⊂ ℤ tel que trouvés = ∅
+
+Leur réunion #{multiples_de_2 ∪ multiples_de_3}, leur intersection #{multiples_de_2 ∩ multiples_de_3}, et la différence #{multiples_de_2 ∖ multiples_de_3} ; le premier compte #{cardinal de multiples_de_2} éléments.
+
+L'algorithmique le fait grandir et maigrir élément par élément, en rendant chaque fois un nouvel ensemble :
+
+pour k ∈ ⟦1, 12⟧ {
+	si k ∈ multiples_de_2 et k ∈ multiples_de_3 {
+		trouvés ← ajouter(trouvés, k)
+	}
+}
+trouvés ← retirer(trouvés, 12)
+
+Les multiples de 6 jusqu'à 11 : #trouvés.
+
+si trouvés ⊂ multiples_de_2 {
+	Tout multiple de 6 est pair.
+}
+si multiples_de_3 = {12, 9, 6, 3} {
+	L'ordre d'écriture ne change pas l'ensemble.
 }
 
-A vaut #A et B vaut #B. Une case se lit par [ligne ; colonne] : #A[0 ; 1] puis #B[1 ; 0].
+<h1algo>La matrice
 
-Déclarée avec {}, une matrice naît remplie de ses valeurs par défaut, puis se remplit case par case :
+Une matrice porte ses dimensions dans son type. La forme littérale tient sur une ligne ; la forme bloc écrit chaque ligne de la matrice sur sa propre ligne, ses coefficients séparés par la virgule — par le point-virgule si l'un d'eux est décimal —, entre parenthèses comme au tableau :
 
-soit T une matrice 3×3 d'entiers telle que T = {}
-pour i ∈ ⟦0 ; 2⟧ {
-	pour j ∈ ⟦0 ; 2⟧ {
-		T[i ; j] ← (i + 1) × (j + 1)
+soit A une matrice 2×2 d'entiers telle que A = ((1, 2), (3, 4))
+soit B une matrice 2×2 d'entiers telle que B = (
+	5, 6
+	7, 8
+)
+
+A vaut #A et B vaut #B. Une case se lit par [ligne, colonne], toutes deux comptées à partir de 0 : #A[0, 1] puis #B[1, 0].
+
+Déclarée avec (), une matrice naît remplie de ses valeurs par défaut, puis se remplit case par case :
+
+soit T une matrice 3×3 d'entiers telle que T = ()
+pour i ∈ ⟦0, 2⟧ {
+	pour j ∈ ⟦0, 2⟧ {
+		T[i, j] ← (i + 1)(j + 1)
 	}
 }
 
-La table de multiplication : #T — et sa case centrale : #T[1 ; 1].
+La table de multiplication : #T — et sa case centrale : #T[1, 1]. La ligne T[1] est elle-même une matrice d'une ligne : #T[1], dont le dernier coefficient se lit T[1][2] : #{T[1][2]}.
 
 <h1algo>Composer les conteneurs
 
 Un tableau à plusieurs dimensions dont la taille n'est pas connue d'avance est une liste de listes. La ligne se déclare dans la boucle — elle repart vide à chaque tour — pendant que le conteneur extérieur, déclaré avant, accumule :
 
-soit M une liste de listes d'entiers telle que M = {}
-pour i ∈ ⟦0 ; 2⟧ {
-	soit ligne une liste d'entiers telle que ligne = {}
-	pour j ∈ ⟦0 ; 3⟧ {
-		ligne ← ligne + {i × j}
+soit M une liste de listes d'entiers telle que M = ()
+pour i ∈ ⟦0, 2⟧ {
+	soit ligne une liste d'entiers telle que ligne = ()
+	pour j ∈ ⟦0, 3⟧ {
+		ligne ← ajouter(ligne, i j)
 	}
-	M ← M + {ligne}
+	M ← ajouter(M, ligne)
 }
 
 Le résultat : #M.
 
-<h1algo>Les quatre types de nombres
+<page suivante h1algo>Les quatre types de nombres
 
-Le langage distingue les ensembles tels que les mathématiques les enseignent, et il respecte leur emboîtement $NN inclus dans ZZ inclus dans DD inclus dans QQ inclus dans RR inclus dans CC$ : un entier relatif appartient à $ZZ$, un décimal à $DD$ — son écriture décimale est finie — un rationnel à $QQ$, un réel à $RR$, et un complexe à $CC$, sous sa forme algébrique $a + ib$.
+Le langage distingue les ensembles tels que les mathématiques les enseignent, et il respecte leur emboîtement $NN inclus dans ZZ inclus dans DD inclus dans QQ inclus dans RR inclus dans CC$ : un entier appartient à $ZZ$, un décimal à $DD$ — son écriture décimale est finie — un rationnel à $QQ$, un réel à $RR$, et un complexe à $CC$, sous sa forme algébrique $a + ib$.
 
-soit ent une liste d'entiers telle que ent = {1 ; −4 ; 12}
-soit dec une liste de décimaux telle que dec = {12,5 ; 0,25 ; 15}
-soit ree une liste de réels telle que ree = {1/3 ; racine(2) ; 2,5}
-soit cpx une liste de complexes telle que cpx = {1 + 2i ; −i}
+soit ent une liste d'entiers telle que ent = (1, −4, 12)
+soit dec une liste de décimaux telle que dec = (12,5 ; 0,25 ; 15)
+soit ree une liste de réels telle que ree = (1/3 ; racine(2) ; 2,5)
+soit cpx une liste de complexes telle que cpx = (1 + 2i, −i)
 
 Entiers : #ent — décimaux : #dec — réels : #ree — complexes : #cpx. Le second complexe vaut #cpx[1], dont la partie réelle est nulle.
 
@@ -371,11 +508,11 @@ Une liste de décimaux ne peut pas contenir un tiers : le cas fautif, volontaire
 
 Le type déclaré est vérifié à la déclaration comme à la réaffectation. Une liste d'entiers contenant 2,5 serait refusée ; ce cas reste vérifié par les tests historiques.
 
-<page suivante h1algo>Mesurer, chercher, ranger
+<h1algo>Mesurer, chercher, ranger
 
-Un conteneur ne se contente pas de se remplir : il se mesure, se parcourt, se range. Le vocabulaire suit une règle simple — un nom pour ce qui produit une valeur, un verbe pour ce qui répond par oui ou non.
+Un conteneur ne se contente pas de se remplir : il se mesure, se parcourt, se range. Le vocabulaire suit une règle simple — un nom pour la grandeur qu'on lit, un verbe à l'infinitif pour la transformation qu'on applique, et la notation du tableau pour la question posée par oui ou non.
 
-soit notes une liste d'entiers telle que notes = {12 ; 15 ; 9 ; 18 ; 11}
+soit notes une liste d'entiers telle que notes = (12, 15, 9, 18, 11)
 
 <Dresser>un tableau {
 	<mg>	<mc>
@@ -386,15 +523,15 @@ soit notes une liste d'entiers telle que notes = {12 ; 15 ; 9 ; 18 ; 11}
 	[max(notes)]	[#{max(notes)}]
 	[trier(notes)]	[#{trier(notes)}]
 	[inverser(notes)]	[#{inverser(notes)}]
-	[notes contient(15)]	[#{notes contient(15)}]
-	[dans notes indice de(15)]	[#{dans notes indice de(15)}]
-	[dans notes insérer(0 ; 20)]	[#{dans notes insérer(0 ; 20)}]
-	[dans notes supprimer(2)]	[#{dans notes supprimer(2)}]
-	[dans notes ajouter(7)]	[#{dans notes ajouter(7)}]
+	[15 ∈ notes]	[#{15 ∈ notes}]
+	[indice de(15, notes)]	[#{indice de(15, notes)}]
+	[insérer(notes, 1, 20)]	[#{insérer(notes, 1, 20)}]
+	[supprimer(notes, 3)]	[#{supprimer(notes, 3)}]
+	[ajouter(notes, 7)]	[#{ajouter(notes, 7)}]
 	[notes]	[#notes]
 }
 
-Trois écritures pour une même opération, selon ce qui se lit le mieux : la forme fonctionnelle insérer(notes ; 0 ; 20), la forme prépositionnelle dans notes insérer(0 ; 20), et pour les questions par oui ou non la forme directe notes contient(15). C'est la phrase qui commande, non la machine.
+Une seule écriture par opération : la forme fonctionnelle, le conteneur parmi les arguments — insérer(notes, 1, 20). La question par oui ou non s'écrit comme au tableau, 15 ∈ notes, ou en toutes lettres, 15 appartient à notes.
 
 <h2algo>La division euclidienne
 
@@ -408,17 +545,17 @@ Le quotient et le reste se disent comme au collège, avec leurs prépositions :
 	[quotient de longueur(notes) par 2]	[#{quotient de longueur(notes) par 2}]
 }
 
-La forme brève quotient(17 ; 5) reste admise, mais la phrase dit lequel des deux nombres est le dividende.
+La forme brève quotient(17, 5) reste admise, mais la phrase dit lequel des deux nombres est le dividende.
 
 Chacune de ces écritures rend une <gras>nouvelle liste : la série de départ n'est jamais modifiée. La primitive longueur mesure aussi bien un dictionnaire, une matrice ou une chaîne de caractères.
 
-Le conteneur peut aussi précéder la primitive, ce qui se lit comme une phrase : notes contient(15) rend #{notes contient(15)}, et notes indice de(15) rend #{notes indice de(15)}. Les deux écritures sont admises.
+La forme en toutes lettres se lit comme une phrase : 15 appartient à notes rend #{15 appartient à notes}, et 4 n'appartient pas à notes rend #{4 n'appartient pas à notes}.
 
 <h2algo>La chaîne de caractères
 Une chaîne se déclare comme un nombre — les guillemets délimitent la valeur sans lui appartenir.
 soit devise une chaîne de caractères telle que devise = "liberté égalité fraternité"
 
-#devise compte #{longueur(devise)} lettres, dont les huit premières sont #{devise[0 à 7]}. La première est #{devise[0]} — une lettre est une chaîne d'un seul caractère, docdg n'a pas de type distinct.
+#devise compte #{longueur(devise)} lettres, dont les huit premières sont #{devise[0 à 7]}. La première est #{devise[0]} — une lettre est une chaîne d'un seul caractère : docdg n'a pas de type distinct pour la lettre, et seule une saisie peut exiger une réponse d'un seul caractère.
 
 La chaîne se parcourt lettre à lettre. Les crochets ne servent qu'à rendre chaque tour visible : sans eux, sept lettres sur sept lignes consécutives ne feraient qu'un seul paragraphe, et se reliraient comme le mot de départ.
 
@@ -429,13 +566,13 @@ pour c ∈ "exact" {
 <h2algo>Écrire une suite sur une ligne
 Une boucle qui affiche met chaque tour sur sa ligne. Pour aligner une suite sur une seule ligne, avec le séparateur qu'on veut, on la compacte pour enlever les espaces, puis on la joint :
 
-#{joindre(compacter("un code") ; ", ")}
+#{joindre(compacter("un code"), ", ")}
 
-soit v une liste d'entiers telle que v = {12 ; 15 ; 9}
+soit v une liste d'entiers telle que v = (12, 15, 9)
 
-#{joindre(v ; ", ")} — et avec un autre séparateur : #{joindre(v ; " — ")}.
+#{joindre(v, ", ")} — et avec un autre séparateur : #{joindre(v, " — ")}.
 
-Le chemin inverse découpe une ligne en ses morceaux : #{découper("un code" ; " ")}. Avec un séparateur vide, ce sont les lettres : #{découper("code" ; "")}.
+Le chemin inverse découpe une ligne en ses morceaux : #{découper("un code", " ")}. Avec un séparateur vide, ce sont les lettres : #{découper("code", "")}.
 
 Une chaîne écrite sur place se met entre guillemets. Sans eux, docdg refuse plutôt que de faire un tour unique sur la phrase entière.
 
@@ -447,9 +584,9 @@ Une chaîne écrite sur place se met entre guillemets. Sans eux, docdg refuse pl
 	[sans accents("élève")]	[#{sans accents("élève")}]
 	[élaguer("  bonjour  ")]	[[#{élaguer("  bonjour  ")}]]
 	[compacter("un code")]	[#{compacter("un code")}]
-	[remplacer("bonjour" ; "o" ; "ou")]	[#{remplacer("bonjour" ; "o" ; "ou")}]
-	[inverser(devise)]	[#{inverser("liberté")}]
-	[devise contient("égalité")]	[#{devise contient("égalité")}]
+	[remplacer("bonjour", "o", "ou")]	[#{remplacer("bonjour", "o", "ou")}]
+	[inverser("liberté")]	[#{inverser("liberté")}]
+	["égalité" ∈ devise]	[#{"égalité" ∈ devise}]
 	[code("B")]	[#{code("B")}]
 	[caractère(97)]	[#{caractère(97)}]
 	[texte(42)]	[#{texte(42)}]
@@ -458,11 +595,11 @@ Une chaîne écrite sur place se met entre guillemets. Sans eux, docdg refuse pl
 
 majuscule accentue les capitales — ÉTÉ et non ETE, comme l'exige la typographie française. code et caractère font le va-et-vient entre une lettre et son rang Unicode : c'est ce qui permet d'écrire un chiffrement.
 
-Chercher un élément absent déclencherait une erreur explicite. Sur la liste existante, la position de 12 vaut #{indice de(12 ; notes)}.
+Sur la liste existante, la position de 12 vaut #{indice de(12, notes)} ; un élément absent donne #{indice de(20, notes)}, qui n'est jamais une position.
 
 <h2algo>La tranche
 
-Deux positions séparées par à désignent une portion, bornes incluses — comme pour n ∈ ⟦1 ; 5⟧ fait cinq tours.
+Deux positions séparées par à désignent une portion, bornes incluses — comme pour n ∈ ⟦1, 5⟧ fait cinq tours.
 
 Les trois premières notes : #{notes[0 à 2]}. La dernière seule : #{notes[4 à 4]}.
 
@@ -470,7 +607,7 @@ Une tranche dont la borne de gauche dépasse celle de droite est simplement vide
 
 <h2algo>Le classement des chaînes
 
-soit mots une liste de chaînes de caractères telle que mots = {"Zoé" ; "école" ; "avion" ; "èdre"}
+soit mots une liste de chaînes de caractères telle que mots = ("Zoé", "école", "avion", "èdre")
 
 #{trier(mots)}
 
@@ -480,50 +617,50 @@ L'accent ne retourne pas le mot à la fin de l'alphabet : la comparaison porte d
 
 docdg distingue la fonction mathématique — objet d'étude qu'on dérive, qu'on trace, dont on cherche les limites — et la fonction algorithmique, calcul nommé qu'on réutilise. Les chevrons marquent la première, le soit nu la seconde, exactement comme ils distinguent déjà la matrice de l'algèbre du conteneur de l'algorithmique.
 
-Une fonction algorithmique déclare son ensemble de départ et son ensemble d'arrivée, comme une application : ℤ² → ℤ, ou une liste de réels → ℝ. Elle s'appelle ensuite par son nom, arguments séparés par le point-virgule comme toute donnée.
+Une fonction algorithmique déclare son ensemble de départ et son ensemble d'arrivée, comme une application : ℤ² → ℤ, ou une liste de réels → ℝ. Elle s'appelle ensuite par son nom, arguments séparés par la virgule comme toute donnée.
 
 <h1algo>La forme la plus simple
 
 soit addition : ℤ² → ℤ, (a, b) ↦ a + b
 
-L'appel se fait dans un calcul : #{addition(3 ; 7)}, ou #{addition(12 ; 30)}.
+L'appel se fait dans un calcul : #{addition(3, 7)}, ou #{addition(12, 30)}.
 
-Les types ne sont pas décoratifs : un décimal à la place d'un entier, ou un argument manquant, seraient refusés. Avec deux entiers, le calcul est valide : #{addition(2 ; 7)}.
+Les types ne sont pas décoratifs : un décimal à la place d'un entier, ou un argument manquant, seraient refusés. Avec deux entiers, le calcul est valide : #{addition(2, 7)}.
 
 <h1algo>Un corps entre accolades
 
 Quand le calcul tient en une expression, l'accolade est facultative :
 
-soit aire : ℝ² → ℝ, (L, l) ↦ { L × l }
+soit aire : ℝ² → ℝ, (L, l) ↦ { L l }
 
 L'aire d'un rectangle de 2,5 sur 4 vaut #{aire(2,5 ; 4)}.
 
 <h2algo>Plusieurs instructions
 
-Dès que le corps compte plusieurs lignes, la valeur produite doit être désignée par retourner — rien n'est implicite :
+Dès que le corps compte plusieurs lignes, la valeur produite doit être désignée par renvoyer — rien n'est implicite :
 
 soit hypoténuse : ℝ² → ℝ, (a, b) ↦ {
-	soit carrés ∈ ℝ tel que carrés = a×a + b×b
-	retourner racine(carrés)
+	soit carrés ∈ ℝ tel que carrés = a² + b²
+	renvoyer racine(carrés)
 }
 
-Le triangle de côtés 3 et 4 a pour hypoténuse #{hypoténuse(3 ; 4)}, celui de côtés 5 et 12 a pour hypoténuse #{hypoténuse(5 ; 12)}.
+Le triangle de côtés 3 et 4 a pour hypoténuse #{hypoténuse(3, 4)}, celui de côtés 5 et 12 a pour hypoténuse #{hypoténuse(5, 12)}.
 
-Une fonction dont le corps ne retourne rien serait refusée. Voici la forme correcte avec un retour explicite :
+Une fonction dont le corps ne renvoie rien serait refusée. Voici la forme correcte avec un retour explicite :
 
 soit identité : ℤ → ℤ, a ↦ {
-	retourner a
+	renvoyer a
 }
 
 Appel : #{identité(3)}.
 
-<h1algo>Fonctions et boucles
+<page suivante h1algo>Fonctions et boucles
 
 Une fonction s'appelle partout où un calcul est admis — dans le texte, dans une ligne de tableau, dans la condition d'une boucle, dans un accumulateur.
-soit carré : ℤ → ℤ, n ↦ n × n
-soit somme une liste d'entiers telle que somme = {}
-pour k ∈ ⟦1 ; 6⟧ {
-	somme ← somme + {carré(k)}
+soit carré : ℤ → ℤ, n ↦ n²
+soit somme une liste d'entiers telle que somme = ()
+pour k ∈ ⟦1, 6⟧ {
+	somme ← ajouter(somme, carré(k))
 }
 
 Les six premiers carrés, calculés par la fonction et rassemblés dans une liste : #somme.
@@ -534,60 +671,60 @@ soit divise : ℤ² → ℤ, (d, n) ↦ n % d
 <Dresser>un tableau {
 	<mc>	<mc>
 	Diviseur	de 60
-	pour d ∈ ⟦1 ; 60⟧ {
-		si divise(d ; 60) vaut 0 {
+	pour d ∈ ⟦1, 60⟧ {
+		si divise(d, 60) vaut 0 {
 			[#d]	[convient]
 		}
 	}
 }
 
 <h1algo>Recevoir et rendre un conteneur
-Un paramètre peut être une collection, un dictionnaire, une matrice ou un texte : son type s'écrit comme celui d'une variable.
+Un paramètre peut être une liste, un dictionnaire, une matrice ou une chaîne de caractères : son type s'écrit comme celui d'une variable.
 soit moyenne : une liste de réels → ℝ, v ↦ {
 	soit s ∈ ℝ tel que s = 0
 	pour x ∈ v {
 		s ← s + x
 	}
-	retourner s / longueur(v)
+	renvoyer s / longueur(v)
 }
-soit notes une liste de réels telle que notes = {12,5 ; 15 ; 9,5 ; 18 ; 11}
+soit notes une liste de réels telle que notes = (12,5 ; 15 ; 9,5 ; 18 ; 11)
 La moyenne de la série vaut #{moyenne(notes)}.
-La primitive longueur mesure un conteneur — collection, dictionnaire, matrice ou texte.
-Une collection d'entiers est acceptée là où une liste de réels est attendue : la fonction reçoit une copie, elle ne peut donc rien renvoyer dans la série de l'appelant.
-<h2algo>Rendre une collection
+La primitive longueur mesure un conteneur — liste, dictionnaire, matrice ou chaîne de caractères.
+Une liste d'entiers est acceptée là où une liste de réels est attendue : la fonction reçoit une copie, elle ne peut donc rien renvoyer dans la série de l'appelant.
+<h2algo>Rendre une liste
 soit doublée : une liste d'entiers → une liste d'entiers, v ↦ v + v
-La série {1 ; 2 ; 3} doublée donne #{doublée({1 ; 2 ; 3})}.
-<h2algo>Chercher dans une collection reçue
+La série (1, 2, 3) doublée donne #{doublée((1, 2, 3))}.
+<h2algo>Chercher dans une liste reçue
 soit recherche : une liste d'entiers × ℤ → ℤ, (v, x) ↦ {
 	soit trouvé ∈ ℤ tel que trouvé = −1
-	pour i ∈ ⟦0 ; longueur(v) − 1⟧ {
+	pour i ∈ ⟦0, longueur(v) − 1⟧ {
 		si v[i] vaut x {
 			trouvé ← i
 		}
 	}
-	retourner trouvé
+	renvoyer trouvé
 }
-15 occupe la position #{recherche({4 ; 8 ; 15 ; 16} ; 15)} ; 7 n'y figure pas : #{recherche({4 ; 8 ; 15 ; 16} ; 7)}.
+15 occupe la position #{recherche((4, 8, 15, 16), 15)} ; 7 n'y figure pas : #{recherche((4, 8, 15, 16), 7)}.
 <h2algo>Modifier une copie locale
 Un nom posé sur un conteneur reçu en désigne une copie : l'écriture indexée n'atteint jamais la série de l'appelant.
 soit modifie : une liste d'entiers → une liste d'entiers, v ↦ {
 	soit t une liste d'entiers telle que t = v
 	t[0] ← 100
-	retourner t
+	renvoyer t
 }
-soit série une liste d'entiers telle que série = {1 ; 2 ; 3}
+soit série une liste d'entiers telle que série = (1, 2, 3)
 Copie modifiée : #{modifie(série)} — série d'origine : #série.
 <h2algo>Les chaînes de caractères
 soit joint : une chaîne de caractères × une chaîne de caractères → une chaîne de caractères, (a, b) ↦ a + b
-#{joint("bon" ; "jour")}
-Les types restent vérifiés : passer un nombre seul à la place d'une liste serait refusé. Avec une véritable liste, la recherche de 3 renvoie #{recherche({1 ; 2 ; 3} ; 3)}.
+#{joint("bon", "jour")}
+Les types restent vérifiés : passer un nombre seul à la place d'une liste serait refusé. Avec une véritable liste, la recherche de 3 renvoie #{recherche((1, 2, 3), 3)}.
 <h1algo>Les primitives dans un corps
 Les primitives de conteneur — longueur, trier, inverser, somme, min, max, quotient, contient, indice de, insérer, supprimer, ajouter — s'emploient partout, y compris dans un corps de fonction :
 soit médiane : une liste de réels → ℝ, v ↦ {
 	soit t une liste de réels telle que t = trier(v)
-	retourner t[quotient de longueur(t) par 2]
+	renvoyer t[quotient de longueur(t) par 2]
 }
-La médiane de {7 ; 1 ; 5 ; 3 ; 9} vaut #{médiane({7 ; 1 ; 5 ; 3 ; 9})} — la série est d'abord triée, puis on lit la valeur du milieu. La formule vaut pour un nombre impair de valeurs.
+La médiane de (7, 1, 5, 3, 9) vaut #{médiane((7, 1, 5, 3, 9))} — la série est d'abord triée, puis on lit la valeur du milieu. La formule vaut pour un nombre impair de valeurs.
 
 Un nom de fonction tient en un seul mot : le nom composé est réservé aux mots du langage lui-même, comme indice de ou sans accents. Quand deux mots sont vraiment nécessaires — parce que l'algorithme porte ce nom, tel le tri par insertion — le trait bas les relie : tri_par_insertion. Partout ailleurs, un mot suffit et se lit mieux.
 
@@ -595,12 +732,15 @@ Un nom de fonction tient en un seul mot : le nom composé est réservé aux mots
 
 Pour classer un nouveau point, on regarde la classe de ses k plus proches voisins dans un jeu d'apprentissage, et l'on vote : c'est l'algorithme des k plus proches voisins, première méthode d'apprentissage automatique du programme. docdg cherche les voisins par un arbre k-d et affiche le vote.
 
-<Tracer>la classe du point (3 ; 3) par les 3 plus proches voisins parmi {(1;1) A, (2;1) A, (1;2) A, (6;6) B, (7;6) B, (6;7) B, (4;2) A}
+<Tracer>la classe du point (3, 3) par les 3 plus proches voisins parmi {(1, 1) A, (2, 1) A, (1, 2) A, (6, 6) B, (7, 6) B, (6, 7) B, (4, 2) A}
 
+<page suivante>
 Le choix de k compte. Pour le point (4,5 ; 4,5), le plus proche voisin est de classe B :
-<Tracer>la classe du point (4,5 ; 4,5) par le plus proche voisin parmi {(1;1) A, (2;1) A, (1;2) A, (6;6) B, (7;6) B, (6;7) B, (4;2) A}
+<Tracer>la classe du point (4,5 ; 4,5) par le plus proche voisin parmi {(1, 1) A, (2, 1) A, (1, 2) A, (6, 6) B, (7, 6) B, (6, 7) B, (4, 2) A}
+
+<page suivante>
 Avec k égal à la taille du jeu, le vote se réduit à la classe majoritaire, quel que soit le point : k trop grand noie l'information locale.
-<Tracer>la classe du point (4,5 ; 4,5) par les 7 plus proches voisins parmi {(1;1) A, (2;1) A, (1;2) A, (6;6) B, (7;6) B, (6;7) B, (4;2) A}
+<Tracer>la classe du point (4,5 ; 4,5) par les 7 plus proches voisins parmi {(1, 1) A, (2, 1) A, (1, 2) A, (6, 6) B, (7, 6) B, (6, 7) B, (4, 2) A}
 
 
 <page suivante h0>Enseignement supérieur
@@ -609,19 +749,19 @@ Avec k égal à la taille du jeu, le vote se réduit à la classe majoritaire, q
 
 Une fonction peut s'appeler elle-même. La condition d'arrêt s'écrit avec si … sinon, qui produit ici une valeur plutôt qu'un texte :
 
-soit factorielle : ℤ → ℤ, n ↦ si n vaut 0 { 1 } sinon { n × factorielle(n − 1) }
+soit factorielle : ℕ → ℕ, n ↦ si n vaut 0 { 1 } sinon { n factorielle(n − 1) }
 
 Les premières factorielles : #{factorielle(1)}, #{factorielle(2)}, #{factorielle(3)}, #{factorielle(4)}, #{factorielle(5)}, #{factorielle(6)}.
 
 La suite de Fibonacci se définit de la même façon, avec deux appels par tour :
 
-soit fib : ℤ → ℤ, n ↦ si n est inférieur à 2 { n } sinon { fib(n − 1) + fib(n − 2) }
+soit fib : ℤ → ℤ, n ↦ si n est strictement inférieur à 2 { n } sinon { fib(n − 1) + fib(n − 2) }
 
 Les douze premiers termes, dressés par une boucle qui appelle la fonction à chaque rang :
 <Dresser>un tableau {
 	<mc>	<md>
 	Rang	Terme
-	pour n ∈ ⟦0 ; 11⟧ {
+	pour n ∈ ⟦0, 11⟧ {
 		[#n]	[#{fib(n)}]
 	}
 }
@@ -630,61 +770,68 @@ Dans ce document, la profondeur de récursion est limitée à 500 appels imbriqu
 
 <h1algo>Les algorithmes classiques
 
-Les exercices du programme s'écrivent avec ce qui précède : une fonction, une boucle, une collection reçue en copie.
+Les exercices du programme s'écrivent avec ce qui précède : une fonction, une boucle, une liste reçue en copie.
 
 <h2algo>Chercher
 
 soit recherche : une liste d'entiers × ℤ → ℤ, (v, x) ↦ {
-	pour i ∈ ⟦0 ; longueur(v) − 1⟧ {
+	pour i ∈ ⟦0, longueur(v) − 1⟧ {
 		si v[i] vaut x {
-			retourner i
+			renvoyer i
 		}
 	}
-	retourner −1
+	renvoyer −1
 }
 
-Le « retourner » placé dans la boucle en sort sur-le-champ : c'est le geste que montre tout manuel. Dans une série triée, la dichotomie coupe l'intervalle en deux à chaque tour.
+Le « renvoyer » placé dans la boucle en sort sur-le-champ : c'est le geste que montre tout manuel. Une valeur absente rend −1, qui n'est jamais une position. Dans une série triée, la dichotomie coupe l'intervalle en deux à chaque tour.
 
 soit dichotomie : une liste d'entiers × ℤ → ℤ, (v, x) ↦ {
 	soit g ∈ ℕ tel que g = 0
-	soit d ∈ ℤ tel que d = longueur(v) − 1
-	tant que g est inférieur à d faire {
+	soit d ∈ ℤ tel que d = longueur(v)
+	tant que g est strictement inférieur à d {
 		soit m ∈ ℕ tel que m = quotient de g + d par 2
-		si v[m] est inférieur à x {
+		si v[m] est strictement inférieur à x {
 			g ← m + 1
 		} sinon {
 			d ← m
 		}
 	}
-	retourner g
+	soit position ∈ ℤ tel que position = −1
+	si g est strictement inférieur à longueur(v) {
+		si v[g] vaut x {
+			position ← g
+		}
+	}
+	renvoyer position
 }
 
-soit premiers une liste d'entiers telle que premiers = {2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19}
+soit premiers une liste d'entiers telle que premiers = (2, 3, 5, 7, 11, 13, 17, 19)
+soit aucun une liste d'entiers telle que aucun = ()
 
-11 occupe la position #{dichotomie(premiers ; 11)} ; recherche(premiers ; 4) ne le trouve pas : #{recherche(premiers ; 4)}.
+La recherche garde l'intervalle semi-ouvert [g, d[ des positions encore possibles, comme bisect en Python : 11 occupe la position #{dichotomie(premiers, 11)} ; 4 est absent : #{dichotomie(premiers, 4)}. Une liste vide donne aussi −1 : #{dichotomie(aucun, 4)}.
 
 <h2algo>Trier
 
 soit tri_par_insertion : une liste d'entiers → une liste d'entiers, v ↦ {
 	soit t une liste d'entiers telle que t = v
-	pour i ∈ ⟦1 ; longueur(t) − 1⟧ {
+	pour i ∈ ⟦1, longueur(t) − 1⟧ {
 		soit x ∈ ℤ tel que x = t[i]
 		soit j ∈ ℤ tel que j = i − 1
-		tant que j est supérieur ou égal à 0 et t[j] est supérieur à x faire {
+		tant que j est supérieur ou égal à 0 et t[j] est strictement supérieur à x {
 			t[j + 1] ← t[j]
 			j ← j − 1
 		}
 		t[j + 1] ← x
 	}
-	retourner t
+	renvoyer t
 }
 
 soit tri_par_sélection : une liste d'entiers → une liste d'entiers, v ↦ {
 	soit t une liste d'entiers telle que t = v
-	pour i ∈ ⟦0 ; longueur(t) − 2⟧ {
+	pour i ∈ ⟦0, longueur(t) − 2⟧ {
 		soit p ∈ ℕ tel que p = i
-		pour j ∈ ⟦i + 1 ; longueur(t) − 1⟧ {
-			si t[j] est inférieur à t[p] {
+		pour j ∈ ⟦i + 1, longueur(t) − 1⟧ {
+			si t[j] est strictement inférieur à t[p] {
 				p ← j
 			}
 		}
@@ -692,10 +839,10 @@ soit tri_par_sélection : une liste d'entiers → une liste d'entiers, v ↦ {
 		t[i] ← t[p]
 		t[p] ← x
 	}
-	retourner t
+	renvoyer t
 }
 
-soit désordre une liste d'entiers telle que désordre = {5 ; 2 ; 9 ; 1 ; 5 ; 6}
+soit désordre une liste d'entiers telle que désordre = (5, 2, 9, 1, 5, 6)
 
 <Dresser>un tableau {
 	<mg>	<mg>
@@ -710,22 +857,22 @@ La série de départ n'a pas bougé : une fonction rend une valeur, elle ne modi
 <h2algo>Fusionner deux listes triées
 
 soit fusion : une liste d'entiers × une liste d'entiers → une liste d'entiers, (a, b) ↦ {
-	soit r une liste d'entiers telle que r = {}
+	soit r une liste d'entiers telle que r = ()
 	soit i ∈ ℕ tel que i = 0
 	soit j ∈ ℕ tel que j = 0
-	tant que i est inférieur à longueur(a) et j est inférieur à longueur(b) faire {
+	tant que i est strictement inférieur à longueur(a) et j est strictement inférieur à longueur(b) {
 		si a[i] est inférieur ou égal à b[j] {
-			r ← ajouter(r ; a[i])
+			r ← ajouter(r, a[i])
 			i ← i + 1
 		} sinon {
-			r ← ajouter(r ; b[j])
+			r ← ajouter(r, b[j])
 			j ← j + 1
 		}
 	}
-	retourner r + a[i à longueur(a) − 1] + b[j à longueur(b) − 1]
+	renvoyer r + a[i à longueur(a) − 1] + b[j à longueur(b) − 1]
 }
 
-#{fusion({1 ; 4 ; 7 ; 9} ; {2 ; 3 ; 8})}
+#{fusion((1, 4, 7, 9), (2, 3, 8))}
 
 À la sortie de la boucle, l'une des deux tranches finales est toujours vide — une tranche dont la borne de gauche dépasse celle de droite n'est pas une faute. C'est ce qui permet de conclure en une ligne.
 
@@ -735,19 +882,19 @@ soit fusion : une liste d'entiers × une liste d'entiers → une liste d'entiers
 
 Sept lignes suffisent, et aucune n'est du moteur : la structure du programme de terminale se démontre au tableau au lieu d'être cachée dans le logiciel. On les nomme ici avec un suffixe, car une fonction qu'on écrit masque la primitive du même nom — c'est voulu, pour que l'élève puisse écrire la sienne, mais cela empêcherait d'employer les deux dans un même document.
 
-soit empile_liste : une liste d'entiers × ℤ → une liste d'entiers, (p, x) ↦ ajouter(p ; x)
+soit empile_liste : une liste d'entiers × ℤ → une liste d'entiers, (p, x) ↦ ajouter(p, x)
 soit sommet_liste : une liste d'entiers → ℤ, p ↦ p[longueur(p) − 1]
 soit dépile_liste : une liste d'entiers → une liste d'entiers, p ↦ p[0 à longueur(p) − 2]
 
-soit enfile_liste : une liste d'entiers × ℤ → une liste d'entiers, (f, x) ↦ ajouter(f ; x)
+soit enfile_liste : une liste d'entiers × ℤ → une liste d'entiers, (f, x) ↦ ajouter(f, x)
 soit tête_liste : une liste d'entiers → ℤ, f ↦ f[0]
 soit défile_liste : une liste d'entiers → une liste d'entiers, f ↦ f[1 à longueur(f) − 1]
 
-soit vide_liste : une liste d'entiers → 𝔹, c ↦ si longueur(c) vaut 0 { 1 } sinon { 0 }
+soit vide_liste : une liste d'entiers → 𝔹, c ↦ c est vide
 
-soit p une liste d'entiers telle que p = empile_liste(empile_liste(empile_liste({} ; 1) ; 2) ; 3)
+soit p une liste d'entiers telle que p = empile_liste(empile_liste(empile_liste((), 1), 2), 3)
 
-La pile #p a pour sommet #{sommet_liste(p)} ; après dépilement il reste #{dépile_liste(p)}. La file {1 ; 2 ; 3} a pour tête #{tête_liste({1 ; 2 ; 3})} et laisse #{défile_liste({1 ; 2 ; 3})}.
+La pile #p a pour sommet #{sommet_liste(p)} ; après dépilement il reste #{dépile_liste(p)}. Est-elle vide ? #{vide_liste(p)}. La file (1, 2, 3) a pour tête #{tête_liste((1, 2, 3))} et laisse #{défile_liste((1, 2, 3))}.
 
 Le type de p s'écrit comme partout ailleurs : une seule règle, sans exception pour les valeurs composées.
 
@@ -755,60 +902,67 @@ Le type de p s'écrit comme partout ailleurs : une seule règle, sans exception 
 
 Une fois l'exercice fait, le langage les fournit — avec leur discipline, qui est tout leur intérêt. Une file n'a pas de sommet, une pile n'a pas de tête, et aucune des deux ne s'indexe.
 
-soit q une pile d'entiers telle que q = {}
-q ← empiler(q ; 1)
-q ← empiler(q ; 2)
+soit q une pile d'entiers telle que q = ()
+q ← empiler(q, 1)
+q ← empiler(q, 2)
 
-La pile #q a pour sommet #{sommet(q)} ; dépilée, il reste #{dépiler(q)}. Elle est vide ? #{est vide(q)}
+La pile #q a pour sommet #{sommet(q)} ; dépilée, il reste #{dépiler(q)}. Elle est vide ? #{q est vide}
 
-soit r une file d'entiers telle que r = {1 ; 2 ; 3}
+soit r une file d'entiers telle que r = (1, 2, 3)
 
 La file #r a pour tête #{tête(r)} ; défilée, il reste #{défiler(r)}.
 
 <page suivante h2algo>Rendre plusieurs valeurs : le p-uplet
 
-Un p-uplet a une longueur fixe et des types qui peuvent différer, là où une collection est homogène et de longueur libre. Il s'écrit entre parenthèses, comme un point du plan.
+Un p-uplet a une longueur fixe et des types qui peuvent différer, là où une liste est homogène et de longueur libre. Il s'écrit entre parenthèses, comme un point du plan.
 
-soit divise : ℤ² → ℤ², (a, b) ↦ (quotient de a par b ; reste de a par b)
+soit divise : ℤ × ℤ → ℤ × ℤ, (a, b) ↦ (quotient de a par b, reste de a par b)
 
-soit q, r ∈ ℤ tels que (q ; r) = divise(17 ; 5)
+Le dividende et le diviseur jouent deux rôles distincts : la fonction reçoit un couple de ℤ × ℤ, que (a, b) délie. ℤ × ℤ et ℤ² sont le même ensemble : la signature ℤ² → ℤ² se lirait de même.
+
+soit q, r ∈ ℤ tels que (q, r) = divise(17, 5)
 
 17 = 5 × #q + #r — la déliaison pose les deux noms d'un coup.
 
 L'exercice qui justifie à lui seul le p-uplet : deux résultats, un seul parcours.
 
-soit extrema : une liste d'entiers → ℤ², v ↦ {
+soit extrema : une liste d'entiers → ℤ × ℤ, v ↦ {
 	soit petit ∈ ℤ tel que petit = v[0]
 	soit grand ∈ ℤ tel que grand = v[0]
 	pour x ∈ v {
-		si x est inférieur à petit { petit = x }
-		si x est supérieur à grand { grand = x }
+		si x < petit { petit ← x }
+		si x > grand { grand ← x }
 	}
-	retourner (petit ; grand)
+	renvoyer (petit, grand)
 }
 
-soit mini, maxi ∈ ℤ tels que (mini ; maxi) = extrema({12 ; 15 ; 9 ; 18})
+soit mini, maxi ∈ ℤ tels que (mini, maxi) = extrema((12, 15, 9, 18))
 
-La plus petite valeur est #mini, la plus grande #maxi.
+La plus petite valeur est #mini, la plus grande #maxi. Le motif nomme des variables, séparées par la virgule comme les noms d'une déclaration. La déliaison s'applique aussi à un vecteur :
+
+soit M ∈ ℤ² tel que M = (4, -1)
+soit x, y ∈ ℤ tels que (x, y) = M
+
+Le point M a pour abscisse #x et pour ordonnée #y.
 
 Les membres se lisent aussi par leur rang, et les types peuvent différer :
 
-soit c (un entier ; une chaîne de caractères) tel que c = (3 ; "trois")
+soit c (un entier, une chaîne de caractères) tel que c = (3, "trois")
 
-#c — dont le second membre est #{c[1]}.
+#c — dont le second membre, en position 1, est #{c[1]}.
 
 <h1algo>Tirer au hasard
 
-aléatoire(a ; b) rend un entier entre les deux bornes, comprises. La graine 41 fixée en tête du document reproduit la même suite de lancers à chaque compilation. Changez la graine pour comparer deux simulations.
+aléatoire(a, b) rend un entier entre les deux bornes, comprises. La graine 41 fixée en tête du document reproduit la même suite de lancers à chaque compilation. Changez la graine pour comparer deux simulations.
 
 soit lancers : ℤ → ℤ, n ↦ {
 	soit six ∈ ℕ tel que six = 0
-	pour k ∈ ⟦1 ; n⟧ {
-		si aléatoire(1 ; 6) vaut 6 {
+	pour k ∈ ⟦1, n⟧ {
+		si aléatoire(1, 6) vaut 6 {
 			six ← six + 1
 		}
 	}
-	retourner six
+	renvoyer six
 }
 
 Sur 60 lancers d'un dé, #{lancers(60)} six — pour une espérance de 10.
@@ -821,19 +975,19 @@ soit une classe Point {
 	abscisse ∈ ℝ
 	ordonnée ∈ ℝ
 
-	soit norme une fonction à valeurs dans ℝ définie par norme() = racine(abscisse × abscisse + ordonnée × ordonnée)
-	soit translaté : ℝ² → un Point, (dx, dy) ↦ Point(abscisse + dx ; ordonnée + dy)
+	soit norme une fonction à valeurs dans ℝ définie par norme() = racine(abscisse² + ordonnée²)
+	soit translaté : ℝ² → un Point, (dx, dy) ↦ Point(abscisse + dx, ordonnée + dy)
 }
 
-soit p un Point tel que p = Point(3 ; 4)
+soit p un Point tel que p = Point(3, 4)
 
-Le point #p a pour distance à l'origine #{p.norme()}. Translaté d'une unité dans chaque direction, il devient #{p.translaté(1 ; 1)}.
+Le point #p a pour distance à l'origine #{p.norme()}. Translaté d'une unité dans chaque direction, il devient #{p.translaté(1, 1)}.
 
 Le nom d'une classe commence par une majuscule : c'est ce qui le distingue d'un type du langage. Un attribut se lit avec un point, une méthode s'appelle de même. Dans le corps d'une méthode, les attributs sont visibles par leur nom, sans rien devant : la formule s'écrit comme au tableau.
 
 Un attribut se modifie sans soit, puisque rien n'est déclaré :
 
-soit q un Point tel que q = Point(1 ; 2)
+soit q un Point tel que q = Point(1, 2)
 q.abscisse ← 6
 
 Le point q vaut #q.
@@ -847,10 +1001,10 @@ soit une classe Compte {
 	privé solde ∈ ℝ
 
 	privé soit taux une fonction à valeurs dans ℝ définie par taux() = 0,02
-	soit intérêts une fonction à valeurs dans ℝ définie par intérêts() = solde × taux()
+	soit intérêts une fonction à valeurs dans ℝ définie par intérêts() = solde taux()
 }
 
-soit c un Compte tel que c = Compte("Léa" ; 250)
+soit c un Compte tel que c = Compte("Léa", 250)
 
 Le titulaire se lit du dehors : #{c.titulaire}. Les intérêts se calculent : #{c.intérêts()} — la méthode publique lit l'attribut privé et appelle la méthode privée, ce qui est tout l'objet de l'encapsulation.
 
@@ -877,7 +1031,7 @@ soit une classe Chat qui hérite de la classe Animal {
 	soit cri une fonction à valeurs dans une chaîne de caractères définie par cri() = "miaou"
 }
 
-soit rex un Chien tel que rex = Chien("Rex" ; "berger")
+soit rex un Chien tel que rex = Chien("Rex", "berger")
 
 Rex reçoit de sa classe mère la méthode carte, qui donne #{rex.carte()}, et redéfinit cri, qui donne #{rex.cri()}. L'animal, lui, garde le sien :
 
@@ -895,7 +1049,7 @@ soit fait : un Animal → une chaîne de caractères, x ↦ x.cri()
 
 Rangés ensemble, chacun garde le sien :
 
-soit z une liste d'Animal telle que z = {Chien("Rex" ; "berger") ; Chat("Mia")}
+soit z une liste d'Animal telle que z = (Chien("Rex", "berger"), Chat("Mia"))
 
 pour a ∈ z {
 	[#{a.cri()}]
@@ -915,19 +1069,19 @@ soit une classe abstraite Forme {
 soit une classe Carré qui hérite de la classe Forme {
 	côté ∈ ℝ
 
-	soit aire une fonction à valeurs dans ℝ définie par aire() = côté × côté
+	soit aire une fonction à valeurs dans ℝ définie par aire() = côté²
 }
 
 soit une classe Rectangle qui hérite de la classe Forme {
 	largeur ∈ ℝ
 	hauteur ∈ ℝ
 
-	soit aire une fonction à valeurs dans ℝ définie par aire() = largeur × hauteur
+	soit aire une fonction à valeurs dans ℝ définie par aire() = largeur hauteur
 }
 
 soit mesure : un Forme → ℝ, f ↦ f.aire()
 
-Un carré de 3 a pour aire #{mesure(Carré("c" ; 3))} ; un rectangle 2 sur 5 a pour aire #{mesure(Rectangle("r" ; 2 ; 5))}. La fonction mesure ne sait rien de l'une ni de l'autre : elle sait seulement qu'une forme a une aire.
+Un carré de 3 a pour aire #{mesure(Carré("c", 3))} ; un rectangle 2 sur 5 a pour aire #{mesure(Rectangle("r", 2, 5))}. La fonction mesure ne sait rien de l'une ni de l'autre : elle sait seulement qu'une forme a une aire.
 
 Une classe abstraite ne s'instancie pas : seules les classes concrètes Carré et Rectangle peuvent créer des objets. Le refus de l'instanciation directe reste testé séparément.
 
@@ -951,10 +1105,10 @@ soit une classe Nœud qui hérite de la classe Arbre {
 	droit un Arbre
 
 	soit taille une fonction à valeurs dans ℤ définie par taille() = 1 + gauche.taille() + droit.taille()
-	soit hauteur une fonction à valeurs dans ℤ définie par hauteur() = 1 + max(gauche.hauteur() ; droit.hauteur())
+	soit hauteur une fonction à valeurs dans ℤ définie par hauteur() = 1 + max(gauche.hauteur(), droit.hauteur())
 }
 
-soit t un Nœud tel que t = Nœud(1 ; Nœud(2 ; Vide() ; Vide()) ; Nœud(3 ; Vide() ; Vide()))
+soit t un Nœud tel que t = Nœud(1, Nœud(2, Vide(), Vide()), Nœud(3, Vide(), Vide()))
 
 Cet arbre compte #{t.taille()} nœuds et sa hauteur vaut #{t.hauteur()}.
 
@@ -964,7 +1118,7 @@ Un attribut peut donc contenir un objet : c'est ce qui permet à une structure d
 
 Un graphe se donne par sa liste d'adjacence : un dictionnaire dont chaque clé est un sommet et chaque valeur la liste de ses voisins.
 
-soit g un dictionnaire de chaînes de caractères et de listes de chaînes de caractères tel que g = {"A": {"B" ; "C"} ; "B": {"D"} ; "C": {"D"} ; "D": {}}
+soit g un dictionnaire de chaînes de caractères et de listes de chaînes de caractères tel que g = {"A": ("B", "C"), "B": ("D"), "C": ("D"), "D": ()}
 
 Le graphe compte #{longueur(g)} sommets ; les voisins de A sont #{g["A"]}.
 
@@ -972,75 +1126,99 @@ Les deux parcours diffèrent par une seule chose : la file donne le parcours en 
 
 soit largeur : un dictionnaire de chaînes de caractères et de listes de chaînes de caractères × une chaîne de caractères → une chaîne de caractères, (g, départ) ↦ {
 	soit vus une chaîne de caractères telle que vus = ""
-	soit f une file de chaînes de caractères telle que f = {}
-	f ← enfiler(f ; départ)
-	tant que est vide(f) vaut faux faire {
+	soit f une file de chaînes de caractères telle que f = ()
+	f ← enfiler(f, départ)
+	tant que f n'est pas vide {
 		soit s une chaîne de caractères telle que s = tête(f)
 		f ← défiler(f)
-		si vus contient(s) vaut faux {
+		si s ∉ vus {
 			vus ← vus + s
 			pour v ∈ g[s] {
-				f ← enfiler(f ; v)
+				f ← enfiler(f, v)
 			}
 		}
 	}
-	retourner vus
+	renvoyer vus
 }
 
 soit profondeur : un dictionnaire de chaînes de caractères et de listes de chaînes de caractères × une chaîne de caractères → une chaîne de caractères, (g, départ) ↦ {
 	soit vus une chaîne de caractères telle que vus = ""
-	soit p une pile de chaînes de caractères telle que p = {}
-	p ← empiler(p ; départ)
-	tant que est vide(p) vaut faux faire {
+	soit p une pile de chaînes de caractères telle que p = ()
+	p ← empiler(p, départ)
+	tant que p n'est pas vide {
 		soit s une chaîne de caractères telle que s = sommet(p)
 		p ← dépiler(p)
-		si vus contient(s) vaut faux {
+		si s ∉ vus {
 			vus ← vus + s
 			pour v ∈ g[s] {
-				p ← empiler(p ; v)
+				p ← empiler(p, v)
 			}
 		}
 	}
-	retourner vus
+	renvoyer vus
 }
 
-Depuis A, en largeur : #{largeur(g ; "A")}. En profondeur : #{profondeur(g ; "A")}.
+Depuis A, en largeur : #{largeur(g, "A")}. En profondeur : #{profondeur(g, "A")}.
 
 <h1algo>Écrire un résultat sur une ligne
 
 soit premiers : ℤ → une liste d'entiers, n ↦ {
-	soit p une liste d'entiers telle que p = {}
-	pour m ∈ ⟦2 ; n⟧ {
+	soit p une liste d'entiers telle que p = ()
+	pour m ∈ ⟦2, n⟧ {
 		soit d ∈ ℕ tel que d = 0
-		pour k ∈ ⟦2 ; m − 1⟧ {
+		pour k ∈ ⟦2, m − 1⟧ {
 			si reste de m par k vaut 0 {
 				d ← d + 1
 			}
 		}
 		si d vaut 0 {
-			p ← ajouter(p ; m)
+			p ← ajouter(p, m)
 		}
 	}
-	retourner p
+	renvoyer p
 }
 
-Les nombres premiers jusqu'à 50 : #{joindre(premiers(50) ; ", ")}.
+Les nombres premiers jusqu'à 50 : #{joindre(premiers(50), ", ")}.
 
 La primitive joindre évite l'accumulateur, qui laisse toujours un séparateur de trop à la fin.
 
-<page suivante h1algo>Géométrie algorithmique
+<h1algo>Calculer avec l'écriture des formules
+
+Ce qui s'écrit dans une formule se calcule avec la même écriture : la somme indexée, les quantificateurs, l'implication, la divisibilité, la partie entière, l'ensemble en compréhension. Le test de primalité tient alors en une ligne, celle du tableau : un entier est premier s'il dépasse 1 et si aucun d de ⟦2, n − 1⟧ ne le divise.
+
+soit est_premier : ℕ → 𝔹, n ↦ n ≥ 2 et ∀ d ∈ ⟦2, n − 1⟧, d ∤ n
+
+97 est premier : #{est_premier(97)} ; 91 l'est-il ? #{est_premier(91)}, puisque 7 divise 91 : #{7 ∣ 91}.
+
+Le crible s'écrit en compréhension, et son cardinal se lit aussitôt :
+
+soit P ⊂ ℕ tel que P = {p ∈ ⟦2, 60⟧ | est_premier(p)}
+
+Les nombres premiers jusqu'à 60 : #P, au nombre de #{cardinal de P}.
+
+La somme indexée remplace l'accumulateur quand il ne sert qu'à totaliser ; la partie entière donne le nombre de multiples d'un entier sous une borne.
+
+Somme des inverses des carrés jusqu'à 5 : #{∑(k = 1, 5) 1/k²}. Multiples de 7 entre 1 et 100 : #{⌊100/7⌋}, et la même chose en compréhension : #{cardinal de {k ∈ ⟦1, 100⟧ | 7 ∣ k}}.
+
+Un quantificateur ne parcourt qu'un domaine fini — un ensemble, une liste, un intervalle d'entiers ⟦a, b⟧. Sur ℝ, il ne se calcule pas, et le document le dit.
+
+soit carres ⊂ ℕ tel que carres = {k² pour k ∈ ⟦0, 9⟧}
+
+Tout carré se termine par 0, 1, 4, 5, 6 ou 9 : #{∀ c ∈ carres, c % 10 ∈ {0, 1, 4, 5, 6, 9}}. Le chiffre des unités 7 n'est atteint par aucun carré : #{non (∃ c ∈ carres, c % 10 = 7)}.
+
+<h1algo>Géométrie algorithmique
 
 Les algorithmes classiques de la géométrie algorithmique du plan : l'enveloppe convexe (le plus petit polygone convexe contenant les points, que l'on construit à la main par le parcours de Graham), la paire de points la plus proche, la triangulation de Delaunay et son dual, le diagramme de Voronoï.
 
 <h2algo>L'enveloppe convexe
-<Tracer>l'enveloppe convexe des points {(0;0) ; (4;0) ; (4;3) ; (0;3) ; (2;1) ; (1;2) ; (3;2) ; (5;1,5)}
+<Tracer>l'enveloppe convexe des points {(0 ; 0) ; (4 ; 0) ; (4 ; 3) ; (0 ; 3) ; (2 ; 1) ; (1 ; 2) ; (3 ; 2) ; (5 ; 1,5)}
 
 <h2algo>La paire la plus proche
 L'algorithme naïf compare toutes les paires, soit n(n − 1)/2 comparaisons ; la méthode « diviser pour régner » descend à n log n.
-<Calculer>les deux points les plus proches parmi les points {(0;0) ; (5;1) ; (2;4) ; (6;6) ; (2,5;4,5) ; (8;2)}
+<Calculer>les deux points les plus proches parmi les points {(0 ; 0) ; (5 ; 1) ; (2 ; 4) ; (6 ; 6) ; (2,5 ; 4,5) ; (8 ; 2)}
 
 <page suivante h2algo>Triangulation de Delaunay et diagramme de Voronoï
 Pour n points dont h forment l'enveloppe convexe, la triangulation de Delaunay compte exactement 2n − h − 2 triangles. Les sommets du diagramme de Voronoï sont les centres des cercles circonscrits de ses triangles.
-<Tracer>la triangulation de Delaunay des points {(0;0) ; (4;0) ; (4;3) ; (0;3) ; (2;1) ; (1;2) ; (3;2)}
-<Tracer>le diagramme de Voronoï des points {(0;0) ; (4;0) ; (4;3) ; (0;3) ; (2;1) ; (1;2) ; (3;2)}
+<Tracer>la triangulation de Delaunay des points {(0, 0), (4, 0), (4, 3), (0, 3), (2, 1), (1, 2), (3, 2)}
+<Tracer>le diagramme de Voronoï des points {(0, 0), (4, 0), (4, 3), (0, 3), (2, 1), (1, 2), (3, 2)}
 

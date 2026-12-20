@@ -1,6 +1,6 @@
 document {
     orientation: portrait;
-    marges: 15;
+    marges: 12;
     taille: 11;
     interligne: 1,4;
     niveau: quatrième;
@@ -41,8 +41,10 @@ Quatre parcours progressifs, avec un niveau de démonstration explicite pour cha
 <Énoncer>la réciproque du théorème de Pythagore <étiquette>{reciproque}
 <Démontrer>la réciproque du théorème de Pythagore
 
+<page suivante>
 <Énoncer>la contraposée du théorème de Pythagore
 	<remarque>La contraposée sert à montrer qu'un triangle n'est PAS rectangle, la réciproque qu'il l'est. Ce sont deux énoncés distincts : le renvoi <renvoi>{reciproque} ne pointe pas vers le même résultat que <renvoi>{pythagore}.
+
 <Démontrer>la contraposée du théorème de Pythagore
 
 <h2>Exercices types
@@ -57,7 +59,7 @@ Quatre parcours progressifs, avec un niveau de démonstration explicite pour cha
 	Le triangle $DEF$ vérifie $DE = 6$ cm, $DF = 8$ cm et $EF = 11$ cm.
 	Ce triangle est-il rectangle en $D$ ?
 }
-<correction>Correction. On calcule séparément les deux membres : $EF^2 = 11^2 = 121$ et $DE^2 + DF^2 = 6^2 + 8^2 = 100$. Comme $121 != 100$, la contraposée du théorème de Pythagore permet de conclure : le triangle $DEF$ n'est pas rectangle en $D$.
+<correction>Correction. On calcule séparément les deux membres : $EF^2 = 11^2 = 121$ et $DE^2 + DF^2 = 6^2 + 8^2 = 100$. Comme $121 ≠ 100$, la contraposée du théorème de Pythagore permet de conclure : le triangle $DEF$ n'est pas rectangle en $D$.
 	<remarque>C'est bien la contraposée qu'on emploie ici, et non la réciproque : on part d'une inégalité pour nier l'angle droit.
 
 <page suivante h2>Un résultat admis à ce niveau
@@ -79,16 +81,18 @@ Tout n'est pas démontré en quatrième. Le corpus le sait et le dit.
 
 <h2>Elle ne s'annule jamais, elle est strictement positive
 <Énoncer>l'exponentielle ne s'annule jamais <étiquette>{nonnul}
+
 <Démontrer>l'exponentielle ne s'annule jamais, au niveau terminale
 
 <Énoncer>la stricte positivité de l'exponentielle
 
-<page suivante>
 <Démontrer>la stricte positivité de l'exponentielle, au niveau terminale
+
 	<remarque>L'ordre compte : le lemme <renvoi>{nonnul} précède la relation fonctionnelle, qui précède la positivité. Cet enchaînement évite le théorème des valeurs intermédiaires, hors programme de première où l'exponentielle est introduite.
 
 <h2>La relation fonctionnelle
 <Énoncer>la relation fonctionnelle de l'exponentielle <étiquette>{relfonc}
+
 <Démontrer>la relation fonctionnelle de l'exponentielle, au niveau terminale
 
 <h2>Le logarithme
@@ -99,14 +103,10 @@ Tout n'est pas démontré en quatrième. Le corpus le sait et le dit.
 <Démontrer>la relation fonctionnelle du logarithme, au niveau terminale
 
 <Énoncer>la dérivée du logarithme
-
-<page suivante>
 <Démontrer>la dérivée du logarithme, au niveau terminale
 
 <h2>Croissances comparées
-
 <Énoncer>les croissances comparées
-
 <Démontrer>les croissances comparées, au niveau terminale
 
 <h2>Exercices types
@@ -122,7 +122,7 @@ Tout n'est pas démontré en quatrième. Le corpus le sait et le dit.
 }
 <correction>Correction. On factorise $e^x$ au numérateur et au dénominateur : $f(x) = (1 - x^3/e^x)/(1 + x/e^x)$. D'après les croissances comparées, $x^3/e^x$ et $x/e^x$ tendent vers $0$. La limite vaut donc $1$.
 
-<page suivante h2>Pour aller plus loin
+<h2>Pour aller plus loin
 	Le lien entre signe de la dérivée et variations est admis au lycée ; sa démonstration relève de la licence. docdg la sert et le signale.
 <Démontrer>le lien entre signe de la dérivée et variations, au niveau licence 1
 
@@ -165,16 +165,16 @@ Tout n'est pas démontré en quatrième. Le corpus le sait et le dit.
 <h2>Exercices types
 
 <Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice, des coins arrondis de 2 mm et un titre {Exercice 1 — une suite implicite} {
-	Pour $n$ entier supérieur ou égal à $1$, montrer que l'équation $x^n + x = 1$ admet une unique solution $u_n$ dans $[0;1]$, puis étudier la monotonie de la suite $(u_n)$.
+	Pour $n$ entier supérieur ou égal à $1$, montrer que l'équation $x^n + x = 1$ admet une unique solution $u_n$ dans $[0, 1]$, puis étudier la monotonie de la suite $(u_n)$.
 }
-<correction>Correction. La fonction $f_n(x) = x^n + x - 1$ est continue et strictement croissante sur $[0;1]$, avec $f_n(0) = -1$ et $f_n(1) = 1$. Le corollaire du théorème des valeurs intermédiaires donne l'existence et l'unicité de $u_n$.
-	Monotonie : $f_(n+1)(u_n) = u_n^(n+1) + u_n - 1 <= u_n^n + u_n - 1 = 0$ puisque $u_n$ appartient à $[0;1]$. Comme $f_(n+1)$ est croissante et s'annule en $u_(n+1)$, on en déduit $u_n <= u_(n+1)$ : la suite est croissante.
+<correction>Correction. La fonction $f_n(x) = x^n + x - 1$ est continue et strictement croissante sur $[0, 1]$, avec $f_n(0) = -1$ et $f_n(1) = 1$. Le corollaire du théorème des valeurs intermédiaires donne l'existence et l'unicité de $u_n$.
+	Monotonie : $f_(n+1)(u_n) = u_n^(n+1) + u_n - 1 <= u_n^n + u_n - 1 = 0$ puisque $u_n$ appartient à $[0, 1]$. Comme $f_(n+1)$ est croissante et s'annule en $u_(n+1)$, on en déduit $u_n <= u_(n+1)$ : la suite est croissante.
 	<remarque>Croissante et majorée par $1$, elle converge — par le théorème de la convergence monotone, lui-même conséquence de <renvoi>{bornesup}.
 
 <Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice, des coins arrondis de 2 mm et un titre {Exercice 2 — une inégalité par les accroissements finis} {
 	Montrer que pour tout $x$ strictement positif, $x/(1+x) < ln(1+x) < x$.
 }
-<correction>Correction. Appliquons le théorème des accroissements finis à la fonction $ln$ sur l'intervalle $[1; 1+x]$ : il existe $c$ dans $]1; 1+x[$ tel que $ln(1+x) - ln(1) = x/c$, soit $ln(1+x) = x/c$.
+<correction>Correction. Appliquons le théorème des accroissements finis à la fonction $ln$ sur l'intervalle $[1, 1+x]$ : il existe $c$ dans $]1, 1+x[$ tel que $ln(1+x) - ln(1) = x/c$, soit $ln(1+x) = x/c$.
 	Or $1 < c < 1+x$, donc $1/(1+x) < 1/c < 1$. En multipliant par $x$, strictement positif, l'ordre est conservé et l'on obtient l'encadrement annoncé.
 
 <h2>Un résultat de densité, en exercice
@@ -215,7 +215,7 @@ Tout n'est pas démontré en quatrième. Le corpus le sait et le dit.
 <Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice, des coins arrondis de 2 mm et un titre {Exercice 1 — un groupe d'ordre p au carré est abélien} {
 	Soit $p$ un nombre premier et $G$ un groupe d'ordre $p^2$. Montrer que $G$ est abélien.
 }
-<correction>Correction. L'équation aux classes appliquée à l'action de $G$ sur lui-même par conjugaison donne $|G| = |Z(G)| + somme(i=1;r) [G : Stab(x_i)]$, chaque terme de la somme étant un multiple de $p$ strictement supérieur à $1$. Donc $p$ divise $|Z(G)|$, et le centre n'est pas trivial.
+<correction>Correction. L'équation aux classes appliquée à l'action de $G$ sur lui-même par conjugaison donne $|G| = |Z(G)| + somme(i=1, r) [G : Stab(x_i)]$, chaque terme de la somme étant un multiple de $p$ strictement supérieur à $1$. Donc $p$ divise $|Z(G)|$, et le centre n'est pas trivial.
 	Si $|Z(G)| = p^2$, le groupe est abélien. Sinon $|Z(G)| = p$, et le quotient $G//Z(G)$ est d'ordre $p$, donc cyclique. Or si $G//Z(G)$ est cyclique, $G$ est abélien — et alors $Z(G) = G$, ce qui contredit $|Z(G)| = p$. Ce second cas est donc impossible.
 	<remarque>L'argument « $G//Z(G)$ cyclique entraîne $G$ abélien » mérite d'être su : c'est un classique de leçon, et il se démontre en trois lignes.
 

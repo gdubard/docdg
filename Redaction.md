@@ -16,7 +16,7 @@ où il est exigible, et l'état de sa démonstration.
 | Physique | 438 | 148 |
 | Chimie | 313 | 67 |
 | Sciences de l'ingénieur | 203 | 31 |
-| **Total** | **1674** | **608** |
+| **Total** | **1 674** | **608** |
 
 S'y ajoutent **234 grandeurs physiques** et **122 cadres d'hypothèses**, et une
 **bibliothèque de démonstrations classiques** servie par `<Montrer>`, décrite
@@ -43,7 +43,7 @@ en fin de document.
 | licence 3 | supérieur | 269 | 120 | 87 | 40 | 22 |
 | master 1 | supérieur | 212 | 74 | 69 | 49 | 20 |
 | master 2 | supérieur | 143 | 75 | 39 | 6 | 23 |
-| **Total** | | **1790** | | | | |
+| **Total** | | **1 790** | | | | |
 
 ---
 
@@ -3498,9 +3498,9 @@ rédigé par le moteur, sans passer par ici.
 
 | Raisonnement | Appel | Autres formulations reçues |
 |---|---|---|
-| direct | `<Montrer>le lemme de Gauss : si $a$ divise $bc$ et $\mathrm{pgcd}(a,b)=1$, alors $a$ divise $c$` | `lemme de gauss` · `si a divise bc et pgcd(a,b)=1 alors a divise c` |
-| direct | `<Montrer>le théorème de Bézout : si $a$ et $b$ sont non nuls, il existe $u,v\in\mathbb{Z}$ tels que $au+bv=\mathrm{pgcd}(a,b)$` | `theoreme de bezout` · `identite de bezout` · `pgcd combinaison lineaire` |
-| par récurrence | `<Montrer>le théorème des valeurs intermédiaires : si $f$ est continue sur $[a;b]$ et $k$ est entre $f(a)$ et $f(b)$, alors il existe $c\in[a;b]$ tel que $f(c)=k$` | `theoreme des valeurs intermediaires` · `tvi` · `si f continue et f(a)f(b)<0 alors il existe c avec f(c)=0` |
+| direct | `<Montrer>le lemme de Gauss : si $a$ divise $bc$ et $\mathrm{pgcd}(a, b)=1$, alors $a$ divise $c$` | `lemme de gauss` · `si a divise bc et pgcd(a,b)=1 alors a divise c` |
+| direct | `<Montrer>le théorème de Bézout : si $a$ et $b$ sont non nuls, il existe $u, v\in\mathbb{Z}$ tels que $au+bv=\mathrm{pgcd}(a, b)$` | `theoreme de bezout` · `identite de bezout` · `pgcd combinaison lineaire` |
+| par récurrence | `<Montrer>le théorème des valeurs intermédiaires : si $f$ est continue sur $[a, b]$ et $k$ est entre $f(a)$ et $f(b)$, alors il existe $c\in[a, b]$ tel que $f(c)=k$` | `theoreme des valeurs intermediaires` · `tvi` · `si f continue et f(a)f(b)<0 alors il existe c avec f(c)=0` |
 | direct | `<Montrer>l’inégalité arithmético-géométrique : pour $x_i\ge 0$, $\frac{x_1+\dots+x_n}{n}\ge\sqrt[n]{x_1\cdots x_n}$` | `inegalite de la moyenne` · `moyenne arithmetico-geometrique` · `AM-GM` |
 | par l'absurde | `<Montrer>qu'il existe une infinité de nombres premiers` | `il existe une infinite de nombres premiers` · `l'ensemble des nombres premiers est infini` · `les nombres premiers sont en nombre infini` |
 | par l'absurde | `<Montrer>qu'il n'existe pas de plus grand entier naturel` | `il n'existe pas de plus grand entier` · `l'ensemble des entiers n'a pas de maximum` |
@@ -3516,17 +3516,17 @@ rédigé par le moteur, sans passer par ici.
 
 | Raisonnement | Appel | Autres formulations reçues |
 |---|---|---|
-| direct | `<Montrer>l'inégalité de Cauchy-Schwarz : $(somme(k=1;n) a_k b_k)^2 <= (somme(k=1;n) a_k^2) * (somme(k=1;n) b_k^2)$` | `l'inegalite de cauchy-schwarz` · `l'inegalite de cauchy schwarz` · `le carre du produit scalaire est majore par le produit des carres des normes` |
+| direct | `<Montrer>l'inégalité de Cauchy-Schwarz : $(somme(k=1, n) a_k b_k)^2 <= (somme(k=1, n) a_k^2) * (somme(k=1, n) b_k^2)$` | `l'inegalite de cauchy-schwarz` · `l'inegalite de cauchy schwarz` · `le carre du produit scalaire est majore par le produit des carres des normes` |
 | direct | `<Montrer>la formule de Taylor-Lagrange : si $f$ est $n+1$ fois dérivable, alors il existe $c$ entre $a$ et $x$ tel que $f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$` | `formule de taylor-lagrange` · `reste de lagrange` |
 | direct | `<Montrer>le théorème de Darboux : si $f$ est dérivable sur un intervalle, alors $f'$ vérifie la propriété des valeurs intermédiaires (même si $f'$ n’est pas continue)` | `theoreme de darboux` · `la derivee verifie la propriete des valeurs intermediaires` |
-| direct | `<Montrer>le théorème de Rolle : si $f$ est continue sur $[a;b]$, dérivable sur $]a;b[$ et $f(a)=f(b)$, alors il existe $c\in]a;b[$ tel que $f'(c)=0$` | `theoreme de rolle` · `si f(a)=f(b) alors il existe c avec f'(c)=0` |
-| direct | `<Montrer>le théorème des accroissements finis : si $f$ est continue sur $[a;b]$ et dérivable sur $]a;b[$, alors il existe $c\in]a;b[$ tel que $f(b)-f(a)=(b-a)f'(c)$` | `theoreme des accroissements finis` · `il existe c tel que f(b)-f(a)=(b-a)f'(c)` |
+| direct | `<Montrer>le théorème de Rolle : si $f$ est continue sur $[a, b]$, dérivable sur $]a, b[$ et $f(a)=f(b)$, alors il existe $c\in]a, b[$ tel que $f'(c)=0$` | `theoreme de rolle` · `si f(a)=f(b) alors il existe c avec f'(c)=0` |
+| direct | `<Montrer>le théorème des accroissements finis : si $f$ est continue sur $[a, b]$ et dérivable sur $]a, b[$, alors il existe $c\in]a, b[$ tel que $f(b)-f(a)=(b-a)f'(c)$` | `theoreme des accroissements finis` · `il existe c tel que f(b)-f(a)=(b-a)f'(c)` |
 | direct | `<Montrer>le théorème fondamental de l’analyse : si $f$ est continue, alors $F(x)=\int_a^x f(t)\,dt$ est dérivable et $F'=f$` | `theoreme fondamental de l'analyse` · `derivee de la fonction integrale` |
 | par disjonction de cas | `<Montrer>qu'il existe deux irrationnels $a$ et $b$ tels que $a^b$ soit rationnel` | `il existe deux irrationnels dont la puissance est rationnelle` |
 | direct | `<Montrer>qu'une fonction dérivable de dérivée nulle sur un intervalle y est constante` | `une fonction de derivee nulle sur un intervalle est constante` |
 | direct | `<Montrer>qu'une fonction dérivable de dérivée positive sur un intervalle y est croissante` | `une fonction de derivee positive est croissante` · `le lien entre signe de la derivee et sens de variation` |
 | direct | `<Montrer>qu'une partie non vide $H$ d'un groupe $G$, stable par $x y^(-1)$, est un sous-groupe de $G$` | `la caracterisation d'un sous-groupe` · `une partie non vide stable par produit et inverse est un sous-groupe` |
-| par l'absurde | `<Montrer>que $\mathbb{R}$ (ou $[0;1]$) n’est pas dénombrable` | `argument diagonal de cantor` · `R non denombrable` · `non denombrabilite de R` |
+| par l'absurde | `<Montrer>que $\mathbb{R}$ (ou $[0, 1]$) n’est pas dénombrable` | `argument diagonal de cantor` · `R non denombrable` · `non denombrabilite de R` |
 | par double inclusion | `<Montrer>que $A inter (B union C) = (A inter B) union (A inter C)$` | `la distributivite de l'intersection sur la reunion` · `A inter (B union C) = (A inter B) union (A inter C)` |
 | direct | `<Montrer>que dans un groupe, l'inverse du produit $xy$ est $y^(-1) x^(-1)$` | `l'inverse d'un produit est le produit des inverses dans l'ordre inverse` |
 | direct | `<Montrer>que l'intersection de deux sous-groupes est un sous-groupe` | `l'intersection de deux sous-groupes est un sous-groupe` |
@@ -3551,7 +3551,7 @@ rédigé par le moteur, sans passer par ici.
 | Raisonnement | Appel | Autres formulations reçues |
 |---|---|---|
 | direct | `<Montrer>la formule de la dimension : $\dim(F+G)=\dim F+\dim G-\dim(F\cap G)$` | `formule de dimension` · `dim(F+G)=dim F + dim G - dim(F cap G)` |
-| direct | `<Montrer>le lemme de Steinitz : si $(v_1,\dots,v_n)$ engendre $E$ et $(u_1,\dots,u_p)$ est libre, alors $p\le n$ et on peut remplacer $p$ vecteurs de la famille génératrice par les $u_i$` | `lemme de steinitz` · `echange de steinitz` |
+| direct | `<Montrer>le lemme de Steinitz : si $(v_1, \dots, v_n)$ engendre $E$ et $(u_1, \dots, u_p)$ est libre, alors $p\le n$ et on peut remplacer $p$ vecteurs de la famille génératrice par les $u_i$` | `lemme de steinitz` · `echange de steinitz` |
 | direct | `<Montrer>le premier théorème de Weierstrass : toute fonction continue sur un segment est limite uniforme d’une suite de polynômes` | `theoreme de weierstrass` · `toute fonction continue sur un segment est limite uniforme de polynomes` |
 | par récurrence | `<Montrer>le procédé de Gram-Schmidt : toute famille libre admet une famille orthonormée ayant le même espace engendré` | `procede de gram-schmidt` · `orthogonalisation` |
 | par l'absurde | `<Montrer>le théorème de Cantor : il n'existe pas de surjection d'un ensemble $E$ sur l'ensemble de ses parties` | `il n'existe pas de surjection d'un ensemble sur l'ensemble de ses parties` · `le theoreme de cantor` |
@@ -3587,7 +3587,7 @@ rédigé par le moteur, sans passer par ici.
 | direct | `<Montrer>le théorème de Cesàro : si $(u_n)$ converge vers $\ell$, alors la suite des moyennes $\sigma_n=\frac{1}{n}\sum_{k=1}^n u_k$ converge aussi vers $\ell$` | `theoreme de cesaro` · `moyenne de cesaro` |
 | par double implication | `<Montrer>le théorème de Wilson : $p$ est premier si et seulement si $(p-1)!\equiv-1\pmod{p}$` | `theoreme de wilson` · `(p-1)! \equiv -1 mod p` |
 | direct | `<Montrer>le théorème des gendarmes : une suite encadrée par deux suites de même limite converge vers cette limite` | `le theoreme des gendarmes` · `le theoreme d'encadrement des suites` |
-| direct | `<Montrer>le théorème d’Euler : si $\mathrm{pgcd}(a,n)=1$, alors $a^{\varphi(n)}\equiv 1\pmod{n}$` | `theoreme d'euler` · `a^phi(n) equiv 1 mod n` |
+| direct | `<Montrer>le théorème d’Euler : si $\mathrm{pgcd}(a, n)=1$, alors $a^{\varphi(n)}\equiv 1\pmod{n}$` | `theoreme d'euler` · `a^phi(n) equiv 1 mod n` |
 | direct | `<Montrer>qu'entre deux rationnels distincts se trouve toujours un troisième rationnel` | `entre deux rationnels distincts il existe un rationnel` · `la densite des rationnels dans eux-memes` |
 | par récurrence | `<Montrer>qu'un ensemble à $n$ éléments admet exactement $2^n$ parties` | `un ensemble a n elements admet 2^n parties` · `le cardinal de l'ensemble des parties est 2^n` · `card(P(E)) = 2^n` |
 | direct | `<Montrer>que deux suites adjacentes convergent vers une même limite` | `deux suites adjacentes convergent vers la meme limite` · `le theoreme des suites adjacentes` · `suites adjacentes` |
@@ -3600,7 +3600,7 @@ rédigé par le moteur, sans passer par ici.
 | par l'absurde | `<Montrer>que tout entier supérieur ou égal à $2$ admet un diviseur premier` | `tout entier superieur ou egal a 2 admet un diviseur premier` · `existence d'un diviseur premier` |
 | par l'absurde | `<Montrer>que tout entier supérieur ou égal à $2$ s'écrit comme produit de nombres premiers` | `tout entier superieur ou egal a 2 est un produit de nombres premiers` · `l'existence de la decomposition en facteurs premiers` |
 | par analyse-synthèse | `<Montrer>que toute fonction $f$ de $RR$ dans $RR$ s'écrit de façon unique comme somme d'une fonction paire et d'une fonction impaire` | `toute fonction se decompose en somme d'une fonction paire et d'une fonction impaire` · `decomposition d'une fonction en partie paire et partie impaire` |
-| direct | `<Montrer>que toute fonction continue sur un segment $[a;b]$ est bornée et atteint ses bornes` | `theoreme des bornes atteintes` · `toute fonction continue sur un segment est bornee et atteint ses bornes` |
+| direct | `<Montrer>que toute fonction continue sur un segment $[a, b]$ est bornée et atteint ses bornes` | `theoreme des bornes atteintes` · `toute fonction continue sur un segment est bornee et atteint ses bornes` |
 | par l'absurde | `<Montrer>que toute fonction continue sur un segment est uniformément continue` | `toute fonction continue sur un segment est uniformement continue` · `theoreme de heine` · `heine` |
 | par récurrence | `<Montrer>que toute suite bornée de réels admet au moins une sous-suite convergente` | `toute suite bornee admet une sous-suite convergente` · `theoreme de bolzano-weierstrass` · `bolzano weierstrass` |
 | direct | `<Montrer>que toute suite croissante et majorée converge vers la borne supérieure de ses termes` | `toute suite croissante et majoree converge` · `le theoreme de la limite monotone` · `une suite croissante majoree converge vers sa borne superieure` |

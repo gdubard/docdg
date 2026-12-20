@@ -24,7 +24,7 @@ La seconde à la terminale : tronc commun, spécialité et enseignement scientif
 La convexité donne $f''$, son tableau de signes en intervalles, les points d'inflexion ; les asymptotes horizontales, obliques et verticales sont énoncées avec leurs équations ; les équations trigonométriques résolues sur $\mathbb{R}$ par les valeurs remarquables.
 
 ```docdg
-<Soit>u et v 2 vecteurs de coordonnées respectives (3 ; -2) et (4 ; 6)
+<Soit>u et v 2 vecteurs de coordonnées respectives (3, -2) et (4, 6)
 <Soit>P un plan d'équation 2x + y - z = 3
 
 <Calculer>le produit scalaire de u et v
@@ -32,7 +32,7 @@ La convexité donne $f''$, son tableau de signes en intervalles, les points d'in
 <Calculer>l'angle entre u et v
 <Étudier>la colinéarité de u et v
 <Donner>un vecteur normal de P
-<Calculer>la distance du point (1 ; 2 ; 0) au plan P
+<Calculer>la distance du point (1, 2, 0) au plan P
 ```
 
 Produit scalaire détaillé (orthogonalité signalée quand il est nul), normes exactes en $k\sqrt{m}$, angles remarquables exacts, colinéarité par déterminant (plan) ou produit vectoriel (espace).
@@ -46,10 +46,10 @@ Produit scalaire détaillé (orthogonalité signalée quand il est nul), normes 
 <Dresser>la matrice d'adjacence de G
 <Dénombrer>les chemins de longueur 3 de A à B dans G
 
-<Soit>M une matrice définie par {
+<Soit>M une matrice définie par (
 	0,5 ; 0,5
 	0,2 ; 0,8
-}
+)
 <Calculer>la puissance 3 de M
 <Calculer>l'état stable de M
 <Résoudre>l'équation diophantienne 12x + 20y = 8
@@ -102,7 +102,7 @@ solution et donne sa valeur au bout de l'intervalle. L'équation s'écrit
 comme elle sort du cours, sans isoler la dérivée :
 
 ```docdg
-<Résoudre>numériquement l'équation différentielle m v' = m g - k v^2, avec m = 80, g = 9,81, k = 0,25 et v(0) = 0, sur [0 ; 30]
+<Résoudre>numériquement l'équation différentielle m v' = m g - k v^2, avec m = 80, g = 9,81, k = 0,25 et v(0) = 0, sur [0, 30]
 ```
 
 Les paramètres se posent dans la phrase (`avec R = 1000, C = 10^(-6)`) et
@@ -120,7 +120,7 @@ une spline, la dérive et repère le volume équivalent au pic de la dérivée
 (`chimie.txt`, dernier chapitre) :
 
 ```docdg
-<Tracer>l'interpolation de pH en fonction de V des données {(0;3) ; (4;3,8) ; (8;4,7) ; (9,5;5,5) ; (10;7) ; (10,5;10,4) ; (12;11,3) ; (16;11,9)} par une spline cubique, avec sa dérivée
+<Tracer>l'interpolation de pH en fonction de V des données ((0 ; 3) ; (4 ; 3,8) ; (8 ; 4,7) ; (9,5 ; 5,5) ; (10 ; 7) ; (10,5 ; 10,4) ; (12 ; 11,3) ; (16 ; 11,9)) par une spline cubique, avec sa dérivée
 ```
 
 L'intervalle de confiance d'une proportion s'obtient en une phrase, avec
@@ -135,7 +135,7 @@ En NSI, l'algorithme des k plus proches voisins classe un point par le vote
 de ses voisins (`algo.txt`) :
 
 ```docdg
-<Tracer>la classe du point (3 ; 3) par les 3 plus proches voisins parmi {(1;1) A, (2;1) A, (1;2) A, (6;6) B, (7;6) B, (6;7) B, (4;2) A}
+<Tracer>la classe du point (3, 3) par les 3 plus proches voisins parmi {(1, 1) A, (2, 1) A, (1, 2) A, (6, 6) B, (7, 6) B, (6, 7) B, (4, 2) A}
 ```
 
 En sciences de l'ingénieur (`si.txt`), la réponse indicielle d'un moteur ou

@@ -1,0 +1,54 @@
+document {
+	format: diapositive;
+	script: Georgia;
+	césure: non;
+}
+soit h1 un style défini par <bleu nuit gras section>
+soit ouvrage un style défini par <bleu nuit gras 32 pt au centre>
+soit complement un style défini par <italique 22 pt au centre>
+soit mention un style défini par <18 pt au centre>
+
+<ouvrage>{Points fixes attractifs et vitesse de convergence}
+
+<complement>{Soutenance de thèse — étude locale des suites récurrentes du premier ordre}
+
+<Afficher>un filet de 0,35 mm et d'une largeur de 160 mm au centre
+
+<mention>{Théodore MARSAN — Université de Vaubertier — septembre 2026}
+
+<h1>La question posée
+	Une suite définie par $u_(n+1) = f(u_n)$ n'a pas de formule close. Deux questions restent : où s'installe-t-elle, et à quelle vitesse ?
+
+<Énoncer>la définition du point fixe {
+Un réel $a$ est un <italique>{point fixe} de $f$ lorsque $f(a) = a$. Une suite récurrente convergente ne peut converger que vers un point fixe.
+}
+
+<h1>Le théorème du point fixe attractif
+<Énoncer>le théorème {
+Soit $f$ de classe $C^1$ au voisinage d'un point fixe $a$. Si $|f'(a)| < 1$, le point fixe $a$ est attractif ; si $|f'(a)| > 1$, il est répulsif.
+}
+
+	Si de plus $f'(a) ≠ 0$, la convergence est linéaire : chaque itération ajoute à peu près le même nombre de décimales exactes.
+
+<h1>Le cosinus, un point fixe attractif
+<Soit>c : [0, 1] → ℝ, x ↦ cos(x)
+<Représenter>graphiquement la fonction c sur [0, 1] en abscisse et [0, 1] en ordonnée, avec le diagramme en escalier depuis 0,2 sur 10 termes
+
+<h1>La méthode de Newton
+	Pour chercher $racine(2)$, on itère la fonction $f$ définie par $f(x) = x/2 + 1/x$. Sa dérivée s'annule au point fixe : la convergence est d'ordre deux, et le nombre de décimales exactes double à chaque itération.
+
+<Soit>f : ]0, +∞[ → ℝ, x ↦ x/2 + 1/x
+
+<h1>L'escalier de Newton, depuis 2
+<Représenter>graphiquement la fonction f sur [1, 2] en abscisse et [1, 2] en ordonnée, avec le diagramme en escalier depuis 2 sur 4 termes
+
+<h1>Ce qui reste ouvert
+<Dresser>une liste à puces {
+	les systèmes de plusieurs variables, où le rayon spectral de la jacobienne remplace la valeur absolue
+	le zéro multiple, pour lequel la méthode de Newton redevient linéaire
+	le cas neutre, où $f'(a) = 1$ et où le signe des termes suivants décide seul
+}
+<page suivante>
+<ouvrage>{Merci de votre attention}
+
+<complement>{Questions du jury}

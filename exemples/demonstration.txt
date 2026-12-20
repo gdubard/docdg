@@ -135,7 +135,7 @@ existence{
 En retranchant $5$ à $17$ tant que le résultat reste positif, on obtient $17 = 5 * 3 + 2$, avec $0 <= 2 < 5$.
 }
 unicité{
-Si $17 = 5q + r = 5q' + r'$ avec deux restes dans $[0 ; 5[$, alors $5(q - q') = r' - r$. Le membre de droite est de valeur absolue strictement inférieure à $5$, et le gauche est un multiple de $5$ : tous deux sont nuls, donc $q = q'$ et $r = r'$.
+Si $17 = 5q + r = 5q' + r'$ avec deux restes dans $[0, 5[$, alors $5(q - q') = r' - r$. Le membre de droite est de valeur absolue strictement inférieure à $5$, et le gauche est un multiple de $5$ : tous deux sont nuls, donc $q = q'$ et $r = r'$.
 }
 }
 
@@ -229,12 +229,12 @@ Ces trois entiers s'écrivent $n$, $n + 1$ et $n + 2$. Leur somme vaut $3n + 3 =
 <h1>Ce que le calcul formel démontre
 	Une récurrence sans corps est vérifiée puis rédigée : le moteur teste l'initialisation, mène l'hérédité par le calcul symbolique et refuse la formule fausse. L'auteur n'a écrit que la formule.
 
-<Montrer>par récurrence que pour tout entier $n$, $somme(k=0;n) k = (n(n+1))/2$
+<Montrer>par récurrence que pour tout entier $n$, $somme(k=0, n) k = (n(n+1))/2$
 
-<Montrer>par récurrence que pour tout entier $n$, $somme(k=0;n) k^2 = (n(n+1)(2n+1))/6$
+<Montrer>par récurrence que pour tout entier $n$, $somme(k=0, n) k^2 = (n(n+1)(2n+1))/6$
 
 <page suivante>
-<Montrer>par récurrence que pour tout entier $n$, $somme(k=0;n) k^3 = (n^2(n+1)^2)/4$
+<Montrer>par récurrence que pour tout entier $n$, $somme(k=0, n) k^3 = (n^2(n+1)^2)/4$
 
 	Une propriété universelle se traite de même, par forme canonique :
 

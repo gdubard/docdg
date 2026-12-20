@@ -81,7 +81,7 @@ L'ordre est libre : **un renvoi peut précéder son étiquette**. Un renvoi sans
 
 ### Le corpus
 
-Nouveauté de docdg 2.8, étendu à la physique et à la chimie en 2.9, porté au master en 3.0, à l'école élémentaire en 3.4 puis aux sciences de l'ingénieur en 3.9 : **1674 énoncés et 608 démonstrations**, du CP à l'agrégation, embarqués dans le binaire. `<Énoncer>` **sans accolades** y puise ; avec accolades, il garde son comportement de la 2.7 — l'auteur écrit son énoncé lui-même.
+Nouveauté de docdg 2.8, étendu à la physique et à la chimie en 2.9, porté au master en 3.0, à l'école élémentaire en 3.4 puis aux sciences de l'ingénieur en 3.9 : **1 674 énoncés et 608 démonstrations**, du CP à l'agrégation, embarqués dans le binaire. `<Énoncer>` **sans accolades** y puise ; avec accolades, il garde son comportement de la 2.7 — l'auteur écrit son énoncé lui-même.
 
 ```docdg
 document { niveau: quatrième; }

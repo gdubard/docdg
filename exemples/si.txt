@@ -45,12 +45,12 @@ Une suspension de véhicule se modélise par un second ordre, de pulsation propr
 
 <h2>Le spectre d'un signal numérisé
 Un capteur délivre une composante utile à 50 Hz et un parasite à 150 Hz. Échantillonné à 1000 Hz, soit au-delà de deux fois la plus haute fréquence, le signal garde toute son information (théorème de Shannon).
-<Tracer>le spectre du signal s(t) = sin(2π·50t) + 0,3sin(2π·150t), échantillonné à 1000 Hz sur [0 ; 1], jusqu'à 300 Hz
+<Tracer>le spectre du signal s(t) = sin(2π·50t) + 0,3sin(2π·150t), échantillonné à 1000 Hz sur [0, 1], jusqu'à 300 Hz
 
 <page suivante h2>Lisser des mesures
 <Énoncer>la sensibilité d'un capteur
 Relevés d'un capteur de température toutes les minutes, entachés de bruit : une spline de lissage en dégage la tendance.
-<Tracer>l'interpolation de T en fonction de t des données {(0;20,1) ; (1;24,8) ; (2;28,2) ; (3;32,9) ; (4;35,1) ; (5;39,3) ; (6;41,0) ; (7;44,6) ; (8;45,8) ; (9;48,9) ; (10;49,7)} par une spline de lissage, en t = 5,5
+<Tracer>l'interpolation de T en fonction de t des données ((0 ; 20,1) ; (1 ; 24,8) ; (2 ; 28,2) ; (3 ; 32,9) ; (4 ; 35,1) ; (5 ; 39,3) ; (6 ; 41,0) ; (7 ; 44,6) ; (8 ; 45,8) ; (9 ; 48,9) ; (10 ; 49,7)) par une spline de lissage, en t = 5,5
 
 <page suivante h0>Classes préparatoires et supérieur
 
@@ -87,10 +87,10 @@ La fonction de transfert en boucle ouverte comporte une intégration et deux con
 
 <h2>L'oscillateur mécanique amorti
 Une masse m suspendue à un ressort de raideur k, freinée par un amortisseur de coefficient c :
-<Résoudre>numériquement l'équation différentielle m x'' + c x' + k x = 0, avec m = 1, c = 0,8, k = 16, x(0) = 0,05 et x'(0) = 0, sur [0 ; 10], le portrait de phase
+<Résoudre>numériquement l'équation différentielle m x'' + c x' + k x = 0, avec m = 1, c = 0,8, k = 16, x(0) = 0,05 et x'(0) = 0, sur [0, 10], le portrait de phase
 
 <h2>Filtrer la mesure d'un capteur
-<Tracer>le filtrage du signal s(t) = sin(2π·2t) + 0,3sin(2π·60t), échantillonné à 1000 Hz sur [0 ; 1], par un passe-bas de Butterworth d'ordre 4 à 10 Hz, avec un bruit d'écart-type 0,1
+<Tracer>le filtrage du signal s(t) = sin(2π·2t) + 0,3sin(2π·60t), échantillonné à 1000 Hz sur [0, 1], par un passe-bas de Butterworth d'ordre 4 à 10 Hz, avec un bruit d'écart-type 0,1
 
 <page suivante h0>Approfondissements en sciences de l’ingénieur
 
@@ -99,10 +99,10 @@ Une masse m suspendue à un ressort de raideur k, freinée par un amortisseur de
 <h2>Les modes propres d'un système à deux degrés de liberté
 <Énoncer>les modes propres d'un système à plusieurs degrés de liberté
 Deux masses égales m reliées par trois ressorts de raideur k : les pulsations propres au carré sont, en unités de k/m, les valeurs propres de la matrice de raideur réduite.
-<Soit>D une matrice définie par {
-	2 ; -1
-	-1 ; 2
-}
+<Soit>D une matrice définie par (
+	2, -1
+	-1, 2
+)
 <Déterminer>numériquement les valeurs propres de D
 	<remarque>ω₁² = k/m pour le mode en phase, ω₂² = 3k/m pour le mode en opposition de phase.
 
@@ -113,7 +113,7 @@ Deux masses égales m reliées par trois ressorts de raideur k : les pulsations 
 	<remarque>La charge critique se contrôle comme toute relation du corpus : docdg nomme la dimension commune aux deux membres, et refuserait un carré oublié.
 
 Une poutre encastrée en x = 0, libre en x = L = 1, sous une charge répartie uniforme : l'équation d'Euler-Bernoulli EI y'''' = q est du quatrième ordre, avec deux conditions à chaque extrémité (encastrement : y = y' = 0 ; bord libre : moment et effort tranchant nuls, y'' = y''' = 0).
-<Résoudre>numériquement l'équation différentielle y'''' = q/EI, d'inconnue y(x), avec q = 1, EI = 1, y(0) = 0, y'(0) = 0, y''(1) = 0 et y'''(1) = 0, sur [0 ; 1]
+<Résoudre>numériquement l'équation différentielle y'''' = q/EI, d'inconnue y(x), avec q = 1, EI = 1, y(0) = 0, y'(0) = 0, y''(1) = 0 et y'''(1) = 0, sur [0, 1]
 	<remarque>La théorie donne la flèche au bout qL⁴/(8EI) = 0,125 et la rotation qL³/(6EI) ≈ 0,1667.
 
 <h1>Électronique
@@ -128,12 +128,12 @@ Réglé en Butterworth du second ordre, soit ξ = √2/2, il ne présente aucune
 <Tracer>le spectre du signal u(t) = (1 + m cos(2π fm t)) cos(2π fp t), échantillonné à 10 kHz sur [0 ; 0,5], avec m = 0,5, fm = 100, fp = 1000, jusqu'à 1500 Hz
 
 <h2>Un signal carré et ses harmoniques
-<Tracer>le spectre du signal s(t) = 4/π (sin(2π f t) + sin(6π f t)/3 + sin(10π f t)/5 + sin(14π f t)/7), échantillonné à 2 kHz sur [0 ; 1], avec f = 50, jusqu'à 500 Hz
+<Tracer>le spectre du signal s(t) = 4/π (sin(2π f t) + sin(6π f t)/3 + sin(10π f t)/5 + sin(14π f t)/7), échantillonné à 2 kHz sur [0, 1], avec f = 50, jusqu'à 500 Hz
 
 <h1>Vibrations d'une membrane circulaire
 
 Une membrane circulaire de rayon a, tendue et fixée sur son bord, vibre selon des modes dont le profil radial est une fonction de Bessel. Les pulsations des modes à symétrie de révolution sont proportionnelles aux zéros de J₀ : ω = c j₀,ₙ / a.
-<Tracer>les fonctions de Bessel J_0, J_1 et J_2 sur [0 ; 20]
+<Tracer>les fonctions de Bessel J_0, J_1 et J_2 sur [0, 20]
 <Calculer>les 5 premiers zéros de la fonction de Bessel J_0
 	<remarque>Les zéros ne sont pas équidistants : les harmoniques d'un tambour ne sont pas multiples du fondamental, d'où un son sans hauteur bien définie, à la différence d'une corde vibrante.
 

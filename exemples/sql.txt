@@ -25,20 +25,20 @@ Les deux bases de données sont fictives. La première sort du script « outils/
 <h1>Une base de données DuckDB
 La base de données « magasin.duckdb » tient dans un fichier, posé à côté du document. Une de ses tables se lit par son nom.
 soit liste_clients une table telle que liste_clients = <Lire>la table "clients" de la base de données "DONNEES/magasin.duckdb"
-<Dresser>un tableau avec les données liste_clients
+<Dresser>un tableau de liste_clients
 
 soit liste_produits une table telle que liste_produits = <Lire>la table "produits" de la base de données "DONNEES/magasin.duckdb"
-<Dresser>un tableau avec les données liste_produits
+<Dresser>un tableau de liste_produits
 
 soit liste_commandes une table telle que liste_commandes = <Lire>la table "commandes" de la base de données "DONNEES/magasin.duckdb"
-<Dresser>un tableau avec les données liste_commandes
+<Dresser>un tableau de liste_commandes
 
 Une commande désigne son client et son produit par leur numéro : ce sont les clés étrangères, que les jointures suivront.
 
 <page suivante h1>Une base de données SQLite
 Une base de données SQLite se lit de la même façon, sans être modifiée. La base de données « scolarite.sqlite » compte neuf tables ; voici celle des formations.
 soit formations une table telle que formations = <Lire>la table "formation" de la base de données "DONNEES/scolarite.sqlite"
-<Dresser>un tableau avec les données formations
+<Dresser>un tableau de formations
 
 SQLite ne type pas ses colonnes aussi strictement que DuckDB. Chaque colonne reçoit ici le type que montrent ses valeurs : une date écrite année, mois, jour devient une date, une colonne de zéros et de uns déclarée booléenne devient un booléen.
 
@@ -53,7 +53,7 @@ soit plan_des_cours une table telle que plan_des_cours = <Interroger>plan {
 	avec colonne, type, obligatoire et clé
 	où table = "cours"
 }
-<Dresser>un tableau avec les données plan_des_cours
+<Dresser>un tableau de plan_des_cours
 
 Une table se lit par le nom de la base de données, et une requête s'écrit sous ce même nom.
 soit salles une table telle que salles = <Lire>la table "salle" de la base de données universite
@@ -65,7 +65,7 @@ soit amphis une table telle que amphis = <Interroger>universite {
 	ORDER BY batiment
 }
 L'université compte #{longueur(salles)} salles ; celles d'au moins soixante places, par bâtiment :
-<Dresser>un tableau avec les données amphis
+<Dresser>un tableau d'amphis
 
 <page suivante h1>Une base de données définie par son script
 Un énoncé de travaux pratiques donne souvent la base de données par son script : les tables, puis leurs lignes. Ce script s'écrit dans le document, entre les accolades de la déclaration. La base de données est bâtie à chaque composition, sans fichier ni serveur : le document se suffit.
@@ -86,7 +86,7 @@ soit assiduite une table telle que assiduite = <Interroger>club {
 	ORDER BY minutes DESC
 }
 Le club compte #{longueur(adherents)} adhérents ; leur assiduité :
-<Dresser>un tableau avec les données assiduite
+<Dresser>un tableau d'assiduite
 
 Une base de données définie par son script se modifie aussi : un bloc d'instructions s'y exécute, et la suite du document lit la base de données ainsi changée. Rien n'en reste d'une composition à l'autre.
 <Exécuter>sur la base de données club {
@@ -100,7 +100,7 @@ soit bilan une table telle que bilan = <Interroger>club {
 	GROUP BY a.ville
 }
 Noël a déménagé, Léa est revenue, la séance trop courte est retirée :
-<Dresser>un tableau avec les données bilan
+<Dresser>un tableau de bilan
 
 Le script peut être celui d'un autre système : MySQL, MariaDB, PostgreSQL, SQL Server, Oracle ou SQLite. Il est traduit, puis exécuté comme le précédent ; les requêtes s'écrivent alors dans le langage du script.
 soit papeterie une base de données telle que papeterie = <Connecter>la base de données MySQL {
@@ -117,7 +117,7 @@ soit plus_chers une table telle que plus_chers = <Interroger>papeterie {
 	SELECT `id`, `libelle`, `prix`, `rayon` FROM `article` ORDER BY `prix` DESC LIMIT 0, 2
 }
 Les deux articles les plus chers ; la base de données a numéroté les articles et rangé chacun au rayon par défaut :
-<Dresser>un tableau avec les données plus_chers
+<Dresser>un tableau de plus_chers
 
 <h1>Une base de données sur un serveur
 PostgreSQL, MySQL et MariaDB se déclarent de la même façon, à une différence près : le document ne nomme plus le fichier d'une base de données mais un fichier de connexion, qui porte seul l'adresse du serveur. Le dossier DONNEES en contient un modèle, « modele.connexion », à recopier et à remplir. Le document reste ainsi sans adresse ni mot de passe : il peut s'envoyer tel quel.
@@ -136,7 +136,7 @@ soit chers une table telle que chers = <Interroger>la base de données "DONNEES/
 	ORDER BY prix DESC
 }
 Les #{longueur(chers)} produits qui coûtent au moins #plancher euros :
-<Dresser>un tableau avec les données chers
+<Dresser>un tableau de chers
 
 <h1>Les valeurs manquantes
 Une ville inconnue n'est ni vide ni égale à quoi que ce soit : elle est manquante, et se cherche par IS NULL.
@@ -145,14 +145,14 @@ soit sans_ville une table telle que sans_ville = <Interroger>la base de données
 	FROM clients
 	WHERE ville IS NULL
 }
-<Dresser>un tableau avec les données sans_ville
+<Dresser>un tableau de sans_ville
 
 Les agrégats l'ignorent. Le premier compte ci-dessous porte sur les lignes, le deuxième sur les villes connues, le troisième sur les villes distinctes.
 soit comptes une table telle que comptes = <Interroger>la base de données "DONNEES/magasin.duckdb" {
 	SELECT COUNT(*) AS lignes, COUNT(ville) AS villes_connues, COUNT(DISTINCT ville) AS villes_distinctes
 	FROM clients
 }
-<Dresser>un tableau avec les données comptes
+<Dresser>un tableau de comptes
 
 <h1>Des cas
 CASE range chaque ligne dans la première classe dont elle vérifie la condition.
@@ -162,7 +162,7 @@ soit gammes une table telle que gammes = <Interroger>la base de données "DONNEE
 	FROM produits
 	ORDER BY prix
 }
-<Dresser>un tableau avec les données gammes
+<Dresser>un tableau de gammes
 
 <page suivante h0>Joindre
 
@@ -176,7 +176,7 @@ soit detail une table telle que detail = <Interroger>la base de données "DONNEE
 	JOIN produits ON produits.id = commandes.produit
 	ORDER BY commandes.jour, commandes.id
 }
-<Dresser>un tableau avec les données detail
+<Dresser>un tableau de detail
 
 <h1>La jointure externe
 Une jointure ordinaire oublie le client qui n'a rien commandé. LEFT JOIN le garde, avec des valeurs manquantes à la place de ses commandes : le compte de ses commandes vaut alors zéro.
@@ -187,7 +187,7 @@ soit fidelite une table telle que fidelite = <Interroger>la base de données "DO
 	GROUP BY clients.nom
 	ORDER BY achats DESC, clients.nom
 }
-<Dresser>un tableau avec les données fidelite
+<Dresser>un tableau de fidelite
 
 <page suivante h1>Une table jointe à elle-même
 Dans la base de données de l'université, chaque enseignant désigne son responsable, qui est lui-même un enseignant. La table se joint à elle-même sous deux noms, r pour le responsable et p pour la personne encadrée.
@@ -199,7 +199,7 @@ soit encadrement une table telle que encadrement = <Interroger>la base de donné
 	GROUP BY r.id, r.prenom, r.nom, d.nom
 	ORDER BY r.id
 }
-<Dresser>un tableau avec les données encadrement
+<Dresser>un tableau d'encadrement
 
 <h0>Regrouper
 
@@ -212,7 +212,7 @@ soit ventes une table telle que ventes = <Interroger>la base de données "DONNEE
 	GROUP BY rayon
 	ORDER BY total DESC
 }
-<Dresser>un tableau avec les données ventes
+<Dresser>un tableau de ventes
 
 <Représenter>graphiquement une statistique en barres avec les données ventes
 
@@ -227,7 +227,7 @@ soit bons_clients une table telle que bons_clients = <Interroger>la base de donn
 	HAVING SUM(quantite * prix) >= 30
 	ORDER BY total DESC
 }
-<Dresser>un tableau avec les données bons_clients
+<Dresser>un tableau de bons_clients
 
 <h1>Les effectifs d'une université
 La même jointure externe, sur la base de données SQLite : chaque formation et le nombre de ses étudiants.
@@ -238,7 +238,7 @@ soit effectifs une table telle que effectifs = <Interroger>la base de données "
 	GROUP BY f.code, f.niveau
 	ORDER BY f.code
 }
-<Dresser>un tableau avec les données effectifs
+<Dresser>un tableau d'effectifs
 
 Un étudiant absent à un examen a une note manquante. AVG ne la compte pas : la moyenne porte sur les copies rendues.
 soit moyennes une table telle que moyennes = <Interroger>la base de données "DONNEES/scolarite.sqlite" {
@@ -261,7 +261,7 @@ soit au_dessus une table telle que au_dessus = <Interroger>la base de données "
 	WHERE prix > (SELECT AVG(prix) FROM produits)
 	ORDER BY prix
 }
-<Dresser>un tableau avec les données au_dessus
+<Dresser>un tableau d'au_dessus
 
 NOT EXISTS garde les lignes pour lesquelles la sous-requête ne trouve rien : le client sans commande, retrouvé autrement.
 soit sans_commande une table telle que sans_commande = <Interroger>la base de données "DONNEES/magasin.duckdb" {
@@ -269,7 +269,7 @@ soit sans_commande une table telle que sans_commande = <Interroger>la base de do
 	FROM clients
 	WHERE NOT EXISTS (SELECT 1 FROM commandes WHERE commandes.client = clients.id)
 }
-<Dresser>un tableau avec les données sans_commande
+<Dresser>un tableau de sans_commande
 
 <h1>Une division
 Quels étudiants ont obtenu la moyenne à tous leurs cours, à l'une ou l'autre session ? La question se retourne : ceux pour qui il n'existe aucune inscription sans note au moins égale à dix. Deux NOT EXISTS s'emboîtent.
@@ -284,14 +284,14 @@ soit reussites une table telle que reussites = <Interroger>la base de données "
 	GROUP BY e.formation_code
 	ORDER BY e.formation_code
 }
-<Dresser>un tableau avec les données reussites
+<Dresser>un tableau de reussites
 
 <h1>Une vue
 Une vue est une requête que la base de données a nommée ; elle se lit comme une table. La papeterie garde celle de ses clients lyonnais.
 soit clients_de_lyon une table telle que clients_de_lyon = <Interroger>la base de données "DONNEES/magasin.duckdb" {
 	SELECT nom FROM lyonnais ORDER BY nom
 }
-<Dresser>un tableau avec les données clients_de_lyon
+<Dresser>un tableau de clients_de_lyon
 
 <page suivante h1>Une table nommée le temps d'une requête
 WITH nomme un résultat intermédiaire. La dépense de chaque client d'abord, puis la dépense moyenne par ville.
@@ -308,7 +308,7 @@ soit paniers une table telle que paniers = <Interroger>la base de données "DONN
 	GROUP BY clients.ville
 	ORDER BY panier_moyen DESC
 }
-<Dresser>un tableau avec les données paniers
+<Dresser>un tableau de paniers
 
 <h0>Calculer par fenêtres
 
@@ -322,7 +322,7 @@ soit cumul_mensuel une table telle que cumul_mensuel = <Interroger>la base de do
 	GROUP BY month(jour)
 	ORDER BY mois
 }
-<Dresser>un tableau avec les données cumul_mensuel
+<Dresser>un tableau de cumul_mensuel
 
 <h1>Un rang
 RANK numérote les lignes de chaque groupe ; deux notes égales partagent leur rang. Les trois premiers rangs de chaque cours d'une formation, à la première session :
@@ -340,7 +340,7 @@ soit podium une table telle que podium = <Interroger>la base de données "DONNEE
 	WHERE t.rang <= 3
 	ORDER BY t.cours, t.rang, t.nom, t.prenom
 }
-<Dresser>un tableau avec les données podium
+<Dresser>un tableau de podium
 
 <h0>Du SQL aux statistiques
 

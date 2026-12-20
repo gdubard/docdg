@@ -3,7 +3,7 @@ document {
     marges: 10;
     espacements: 2;
     taille: 11;
-    interligne: 1,5;
+    interligne: 1,6;
 }
 
 soit volume un style défini par <bleu marine gras 19 pt au centre>
@@ -74,9 +74,11 @@ soit correction un style défini par <fond gris clair>
 <Calculer>la masse molaire de H2SO4
 	<remarque>La masse molaire est calculée à partir de la formule, jamais saisie. Écrire à la main qu'un hydrate comporte neuf atomes d'oxygène, c'est se tromper un jour sans qu'aucune machine puisse le voir.
 
-<page suivante h2>Les concentrations
+<h2>Les concentrations
 <Énoncer>la concentration en quantité de matière <étiquette>{concentration}
+
 <Énoncer>le lien entre les deux concentrations
+
 <Démontrer>le lien entre les deux concentrations
 	<remarque>La démonstration élimine la quantité de matière entre deux définitions. Sa dernière ligne invoque l'homogénéité comme contrôle, ce qui est aussi ce que fait le compilateur.
 
@@ -110,7 +112,7 @@ soit correction un style défini par <fond gris clair>
 <Équilibrer>MnO4^- + Fe^2+ + H^+ -> Mn^2+ + Fe^3+ + H2O
 	<remarque>Les nombres ci-dessus sont calculés. La ligne de charge de la matrice garantit qu'ils conservent aussi l'électroneutralité, ce qu'un ajustement à la main oublie régulièrement.
 
-<page suivante h2>Le titrage
+<h2>Le titrage
 <Énoncer>le titrage
 <Énoncer>l'équivalence d'un titrage <étiquette>{equivalence}
 <Énoncer>la relation à l'équivalence <étiquette>{relation}
@@ -125,13 +127,13 @@ soit correction un style défini par <fond gris clair>
 <correction>Correction. L'équation montre qu'un ion permanganate réagit avec cinq ions fer (II). La relation <renvoi>{relation} donne alors $C_(Fe) * V_(Fe) = 5 * C_(Mn) * V_(Mn)$, d'où $C_(Fe) = 6,3 * 10^-2$ mol/L.
 	<remarque>Le repérage de l'équivalence est colorimétrique : la première goutte en excès colore la solution en rose. C'est le changement de réactif limitant qui se voit, non la fin d'une réaction.
 
-<h1>Cinétique : suivre une concentration pas à pas
+<page suivante h1>Cinétique : suivre une concentration pas à pas
 
 La loi de vitesse d'une réaction est une équation différentielle. Pour l'ordre 1, la solution est une exponentielle ; pour l'ordre 2, la décroissance est plus lente. docdg l'intègre numériquement par une méthode de Runge-Kutta adaptative.
 
 <h2>Cinétique d'ordre 2
 Pour une réaction d'ordre 2, la concentration du réactif vérifie a' = -k a².
-<Résoudre>numériquement l'équation différentielle a' = -k a^2, avec k = 0,5 et a(0) = 0,1, sur [0 ; 200]
+<Résoudre>numériquement l'équation différentielle a' = -k a^2, avec k = 0,5 et a(0) = 0,1, sur [0, 200]
 	<remarque>Contrairement à l'ordre 1, la décroissance ralentit fortement : le temps de demi-réaction 1/(k a(0)) = 20 s double à chaque fois que la concentration de départ est divisée par deux.
 
 <page suivante h1>Exploiter des mesures : le titrage pH-métrique
@@ -139,12 +141,12 @@ Pour une réaction d'ordre 2, la concentration du réactif vérifie a' = -k a².
 On verse une solution de soude dans une solution d'acide et l'on relève le pH à chaque ajout. L'équivalence se lit au point d'inflexion de la courbe, là où le pH varie le plus vite : docdg interpole les mesures par une spline, la dérive et en repère le maximum.
 
 <h2>Repérer l'équivalence par la dérivée
-<Tracer>l'interpolation de pH en fonction de V des données {(0;3) ; (2;3,4) ; (4;3,8) ; (6;4,2) ; (8;4,7) ; (9;5,1) ; (9,5;5,5) ; (10;7) ; (10,5;10,4) ; (11;10,9) ; (12;11,3) ; (14;11,7) ; (16;11,9)} par une spline cubique, avec sa dérivée
+<Tracer>l'interpolation de pH en fonction de V des données ((0 ; 3) ; (2 ; 3,4) ; (4 ; 3,8) ; (6 ; 4,2) ; (8 ; 4,7) ; (9 ; 5,1) ; (9,5 ; 5,5) ; (10 ; 7) ; (10,5 ; 10,4) ; (11 ; 10,9) ; (12 ; 11,3) ; (14 ; 11,7) ; (16 ; 11,9)) par une spline cubique, avec sa dérivée
 	<remarque>Le volume équivalent se lit au pic de la dérivée. Juste après le saut, la spline cubique oscille légèrement : elle impose une courbure continue, que les mesures ne justifient pas.
 
 <page suivante h2>Une interpolation sans dépassement
 L'interpolation monotone PCHIP ne crée aucune oscillation entre deux mesures : la courbe reste croissante là où les mesures le sont.
-<Tracer>l'interpolation de pH en fonction de V des données {(0;3) ; (2;3,4) ; (4;3,8) ; (6;4,2) ; (8;4,7) ; (9;5,1) ; (9,5;5,5) ; (10;7) ; (10,5;10,4) ; (11;10,9) ; (12;11,3) ; (14;11,7) ; (16;11,9)} par une interpolation monotone, avec sa dérivée
+<Tracer>l'interpolation de pH en fonction de V des données ((0 ; 3) ; (2 ; 3,4) ; (4 ; 3,8) ; (6 ; 4,2) ; (8 ; 4,7) ; (9 ; 5,1) ; (9,5 ; 5,5) ; (10 ; 7) ; (10,5 ; 10,4) ; (11 ; 10,9) ; (12 ; 11,3) ; (14 ; 11,7) ; (16 ; 11,9)) par une interpolation monotone, avec sa dérivée
 	<remarque>Les deux méthodes s'accordent sur le volume équivalent à un vingtième de millilitre près, bien en deçà de la précision de la burette.
 
 <page suivante h0>Enseignement supérieur
@@ -198,7 +200,7 @@ Dès que plusieurs réactions s'enchaînent, les lois de vitesse forment un syst
 
 <h2vert>Réactions successives A → B → C
 Pour deux réactions d'ordre 1 de constantes k1 et k2, l'intermédiaire B passe par un maximum.
-<Résoudre>numériquement le système différentiel, avec k1 = 1, k2 = 0,5, a(0) = 0,01, b(0) = 0 et c(0) = 0, sur [0 ; 10] {
+<Résoudre>numériquement le système différentiel, avec k1 = 1, k2 = 0,5, a(0) = 0,01, b(0) = 0 et c(0) = 0, sur [0, 10] {
 	a' = -k1 a
 	b' = k1 a - k2 b
 	c' = k2 b
@@ -207,7 +209,7 @@ Pour deux réactions d'ordre 1 de constantes k1 et k2, l'intermédiaire B passe 
 
 <page suivante h2vert>Une cinétique raide : le problème de Robertson
 Trois constantes de vitesse s'étalent sur neuf ordres de grandeur : les méthodes explicites y épuisent leur pas. Une méthode implicite, celle de Radau, traverse le problème en quelques dizaines de pas.
-<Résoudre>numériquement le système différentiel, avec a(0) = 1, b(0) = 0 et c(0) = 0, sur [0 ; 40], par la méthode de Radau, avec une tolérance relative de 10^(-6) et une tolérance absolue de 10^(-10) {
+<Résoudre>numériquement le système différentiel, avec a(0) = 1, b(0) = 0 et c(0) = 0, sur [0, 40], par la méthode de Radau, avec une tolérance relative de 10^(-6) et une tolérance absolue de 10^(-10) {
 	a' = -0,04a + 10^4 b c
 	b' = 0,04a - 10^4 b c - 3 × 10^7 b^2
 	c' = 3 × 10^7 b^2
@@ -234,9 +236,11 @@ Trois constantes de vitesse s'étalent sur neuf ordres de grandeur : les méthod
 	<remarque>L'équation <renvoi>{eyring} scinde la barrière en enthalpie et entropie d'activation. Une entropie nettement négative signale un état de transition plus ordonné que les réactifs : la cinétique renseigne sur la géométrie d'une espèce qu'on ne peut pas observer.
 
 <Énoncer>le postulat de Hammond
+
+<page suivante>
 <Énoncer>la relation de Hammett
 
-<page suivante h2vert>De la barrière à la sélectivité
+<h2vert>De la barrière à la sélectivité
 <Énoncer>l'effet isotopique cinétique
 	<remarque>Un rapport voisin de sept désigne la rupture de la liaison à l'étape déterminante ; un rapport très supérieur trahit un effet tunnel, que la théorie de l'état de transition ne prévoit pas.
 <Énoncer>la catalyse asymétrique et l'induction chirale
@@ -245,11 +249,12 @@ Trois constantes de vitesse s'étalent sur neuf ordres de grandeur : les méthod
 <h2vert>Une démonstration attendue est une démonstration rédigée
 	Ces trois résultats sont ancrés « démontré » : leur démonstration, attendue à ce niveau, est rédigée dans le corpus, et « <<Démontrer>> » la compose comme toutes les autres. Aucun ancrage « démontré » ne reste sans preuve.
 
-<h2vert>La photochimie, où le même appareil resert
+<page suivante h2vert>La photochimie, où le même appareil resert
 <Énoncer>le rendement quantique photochimique
 
 <Démontrer>le rendement quantique photochimique
 	<remarque>Un état excité est une espèce chimique de plus : l'état quasi stationnaire s'y applique tel quel, et le rendement n'est qu'un partage de flux entre voies concurrentes.
+
 
 <Énoncer>la relation de Stern-Volmer
 <Démontrer>la relation de Stern-Volmer
@@ -258,7 +263,7 @@ Trois constantes de vitesse s'étalent sur neuf ordres de grandeur : les méthod
 <Rappeler>le contrôle cinétique et le contrôle thermodynamique
 <Rappeler>l'étape cinétiquement déterminante
 
-<h2vert>Une même forme algébrique, trois systèmes
+<page suivante h2vert>Une même forme algébrique, trois systèmes
 <Énoncer>l'isotherme de Langmuir
 <Démontrer>l'isotherme de Langmuir
 	<remarque>La même expression décrit la saturation d'une surface, celle d'une enzyme par son substrat et celle d'un récepteur par son ligand. Ce n'est pas une analogie : c'est la structure d'un équilibre de fixation à un site unique.

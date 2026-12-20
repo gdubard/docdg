@@ -32,7 +32,7 @@ De même, il est nécessaire de doubler le caractère $$ pour qu'un dollar isol�
 
 <h1>Produits, comparaisons
 <Afficher>un cadre avec un fond bleu Alice, une bordure bleu marine et des coins arrondis de 3 mm {
-    $a * b$, $x +- y$, $a <= b$, $c >= d$, $e != f$
+    $a * b$, $x +- y$, $a <= b$, $c >= d$, $e ≠ f$
 }
 
 <h1>Fractions, puissances et indices
@@ -46,10 +46,10 @@ De même, il est nécessaire de doubler le caractère $$ pour qu'un dollar isol�
 
 <h1>Racines et lettres grecques
 <Afficher>un cadre avec un fond bleu Alice, une bordure bleu marine et des coins arrondis de 3 mm {
-    $racine(2)$, $racine(x^2 + y^2)$, $alpha + beta != gamma$, $pi >= 3$
+    $racine(2)$, $racine(x^2 + y^2)$, $alpha + beta ≠ gamma$, $pi >= 3$
 }
 
-<page suivante h1>Calculs et interpolation
+<h1>Calculs et interpolation
 Un calcul s'écrit entre ##{{ et }} — la frontière est exacte, une lettre collée à la valeur n'est jamais avalée :
 soit n ∈ ℕ tel que n = 7
 <Afficher>un cadre avec un fond vert menthe, une bordure bleu canard et des coins arrondis de 3 mm {
@@ -59,15 +59,15 @@ soit n ∈ ℕ tel que n = 7
     
     La moitié de deux façons : $1/2 = #{1/2}$, à côté du littéral $0,5$.
     
-    Arrondis : #{arrondi(5/3; 2)}, défaut #{défaut(3,7)}, excès #{excès(3,2)}.
+    Arrondis : #{arrondi(5/3, 2)}, défaut #{défaut(3,7)}, excès #{excès(3,2)}.
 }
 <h1>Variables, boucles et conditions
 soit tva ∈ 𝔻 tel que tva = 0,2
 soit prix ∈ ℤ tel que prix = 150
-Le prix TTC est #{prix × (1 + tva)} euros.
+Le prix TTC est #{prix(1 + tva)} euros.
 
-pour k ∈ ⟦1 ; 3⟧ {
-    Ligne #k : le carré de #k vaut #{k×k}.
+pour k ∈ ⟦1, 3⟧ {
+    Ligne #k : le carré de #k vaut #{k²}.
 }
 
 soit note ∈ ℤ tel que note = 12
@@ -77,8 +77,8 @@ si note est supérieur ou égal à 10 {
     Ajourné.
 }
 
-pour k ∈ [0 ; 2] par pas de 0,25 {
-    Terme #{défaut(4×k)+1} : #k.
+pour k ∈ [0, 2] par pas de 0,25 {
+    Terme #{défaut(4k)+1} : #k.
 }
 
 <h1>Styles et couleurs en ligne
@@ -88,7 +88,7 @@ pour k ∈ [0 ; 2] par pas de 0,25 {
 Des tailles : <8 pt>{tout petit}, <10 pt>{petit}, normal,
 <14 pt>{moyen}, <20 pt>{grand}.
 
-<page suivante h1>Alignements, tabulations et sauts
+<h1>Alignements, tabulations et sauts
 <à gauche>Contre la marge de gauche.
 <au centre>Centré.
 <à droite>Contre la marge de droite.
@@ -112,19 +112,36 @@ numérotées : numérotée, alphabétique, alphabétique majuscule, en chiffres 
 }
 
 <h1>Un tableau simple
-	Une ligne de données s'écrit entre crochets, les cellules séparées par un point-virgule. Les colonnes se déclarent dans la balise, un code par colonne : la première lettre est verticale (h/m/b), la seconde horizontale (g/c/d) — et le langage naturel fait aussi bien : en haut, à gauche vaut hg.
+	Chaque cellule s'écrit entre crochets, et les cellules d'une ligne se séparent par une tabulation. Une ligne facultative de pistes peut préciser le placement de chaque colonne : la première lettre est verticale (h/m/b), la seconde horizontale (g/c/d). Sans cette ligne, le placement découle du rôle et du contenu de la cellule.
 <Dresser>un tableau {
 	<mg>	<mc>	<md>
     [Pomme]	[Poire]	[Prune]
     [Chat]	[Chien]	[Cheval]
 }
-	Rien ici hors des crochets : le tableau n'a donc aucune entête, ce n'est qu'un jeu de colonnes alignées.
-	bordures trace les filets. Tout ce qui s'écrit hors des crochets est une entête : la ligne du haut le devient sans qu'on ait à le dire.
+	Rien ici hors des crochets : le tableau n'a donc aucun entête, ce n'est qu'un jeu de colonnes alignées.
+	Les filets se tracent automatiquement. Tout ce qui s'écrit hors des crochets est un entête : la ligne du haut le devient sans qu'on ait à le dire.
 <Dresser>un tableau {
 	<mc>	<mg>	<md>
     Figure	Formule	Valeur
     [carré]	[$1/2 + 1/3$]	[$5/6$]
     [cercle]	[$racine(2)$]	[$1,41$]
+}
+
+<h2>Le placement automatique et la liberté de placement
+Sans code, les entêtes de colonnes sont centrés et les entêtes de lignes alignés à gauche. Les textes se placent à gauche, les nombres à droite (sur la virgule pour les décimaux), les booléens au centre.
+<Dresser>un tableau {
+	Mois	Effectif	Mesure	Validé
+	Janvier :	[12]	[1,5]	[vrai]
+	Février :	[7]	[−2,375]	[faux]
+	Mars :	[125]	[12]	[vrai]
+}
+Le même tableau, avec des placements et une largeur choisis par l'auteur. Une piste <<auto>> laisse le moteur décider ; une largeur seule ne fixe pas le placement.
+<Dresser>un tableau {
+	<mg>	<md>	<35 mm>	<mc>
+	Mois	Effectif	Mesure	Validé
+	Janvier :	[12]	[1,5]	[vrai]
+	Février :	[7]	[−2,375]	[faux]
+	Mars :	[125]	[12]	[vrai]
 }
 
 <h1>Un cadre simple
@@ -202,7 +219,7 @@ soit h3canard un style défini par <bleu canard italique sous-sous-section>
 <Afficher>un cadre avec un fond vieille dentelle, une bordure orange foncé, des coins arrondis de 3 mm et un titre {Quatre lectures d'une barre} {
 	Conjugué : $conjugué(z) = a - i*b$ quand $z = a + i*b$.
 
-	Moyenne : $moyenne(x) = 1/n somme(k=1; n) x_k$.
+	Moyenne : $moyenne(x) = 1/n somme(k=1, n) x_k$.
 
 	Adhérence : $adhérence(A)$ est le plus petit fermé contenant $A$.
 
@@ -211,7 +228,7 @@ soit h3canard un style défini par <bleu canard italique sous-sous-section>
 
 <h1>Arithmétique et ensembles
 <Afficher>un cadre avec un fond rose brumeux, une bordure cramoisie, des coins arrondis de 3 mm et un titre {Une notation qui énonce} {
-	$parties de(A)$ est l'ensemble des parties, $intervalle entier(1; n)$ l'intervalle
+	$parties de(A)$ est l'ensemble des parties, $intervalle entier(1, n)$ l'intervalle
 	entier, $cardinal(A)$ le cardinal, $signe(x)$ le signe et
 	$a congru à b modulo n$ une congruence ; la factorielle $factorielle(5)$.
 }
@@ -221,7 +238,7 @@ soit h3canard un style défini par <bleu canard italique sous-sous-section>
 un <cle>{mot ou groupe de mots français en minuscules} est un style ou un alignement (gras, au centre) ; une <cle>{couleur} se nomme en français, composés compris (bleu marine, vert forêt) ; une
 <cle>{taille} s'écrit Npt.
 
-<page suivante h1>Échappements
+<h1>Échappements
 	Une poignée de caractères pilote le langage ; pour les afficher, on les double — c'est toute la règle.
 <Afficher>un cadre avec un fond lavande, une bordure pourpre, des coins arrondis de 3 mm et un titre {Doubler rend littéral} {
 	Chevrons littéraux : << et >>. Accolades : {{ et }}. Dièse : ##. Dollar : $$.
@@ -250,7 +267,7 @@ un <cle>{mot ou groupe de mots français en minuscules} est un style ou un align
 <h3canard>Un titre de troisième niveau
 	Un cran plus profond encore, avec son propre compteur.
 
-<page suivante h1>Le cadre, la citation, le filet
+<h1>Le cadre, la citation, le filet
 	Trois objets, une seule famille d'adjectifs : la couleur d'un trait, son dessin — en tirets, en pointillés, double, sans bordure — et son épaisseur. Le cadre prend une largeur ; sans largeur déclarée, un objet occupe toute la colonne.
 
 <Afficher>un filet bleu marine de 0,4 mm, de largeur 90 mm au centre
@@ -276,7 +293,7 @@ un <cle>{mot ou groupe de mots français en minuscules} est un style ou un align
 	Un passage plus haut qu'une page se poursuit sur la suivante, en colonnes de même, sans qu'on ait rien à déclarer.
 }
 
-<h1>Listes imbriquées
+<page suivante h1>Listes imbriquées
 	Une liste écrite sous un élément devient sa sous-liste :
 
 <Dresser>une liste à puces{
@@ -305,7 +322,7 @@ un <cle>{mot ou groupe de mots français en minuscules} est un style ou un align
 
 <h1>Tableaux avancés
 <h2>Fusions déduites de la forme
-	Aucune fusion ne se déclare. Une ligne plus courte que le tableau étend sa dernière cellule jusqu'au bord droit : le titre, seul sur sa ligne, couvre les quatre colonnes. Une entête suivie de plusieurs lignes de données descend sur autant de lignes : Lundi porte deux crochets, il couvre deux lignes.
+	Aucune fusion ne se déclare. Une ligne plus courte que le tableau étend sa dernière cellule jusqu'au bord droit : le titre, seul sur sa ligne, couvre les quatre colonnes. Un entête suivi de plusieurs lignes de données descend sur autant de lignes : Lundi porte deux crochets, il couvre deux lignes.
 
 <Dresser>un tableau {
 	<mc>	<mg>	<mc>	<mc>
@@ -317,8 +334,8 @@ un <cle>{mot ou groupe de mots français en minuscules} est un style ou un align
 	Moyenne :	[13,7]
 }
 
-<h2>Entêtes emboîtées
-	Les entêtes verticales se collent aux données : la dernière touche le crochet, celle d'avant la précède, et ainsi de suite. Les tabulations ne servent plus qu'à aligner la source à l'œil — le tableau a la forme qu'on lui voit.
+<h2>Entêtes emboîtés
+	Les entêtes verticaux se collent aux données : le dernier touche le crochet, celui d'avant le précède, et ainsi de suite. Les tabulations ne servent plus qu'à aligner la source à l'œil — le tableau a la forme qu'on lui voit.
 <Dresser>un tableau {
 	<mc>	<mc>	<mg>	<md>
 	Semaine	Jour	Matière	Note
@@ -328,8 +345,8 @@ un <cle>{mot ou groupe de mots français en minuscules} est un style ou un align
 	S2 :	Lundi :	[Maths]	[18]
 }
 
-<h2>Entêtes fusionnées sur plusieurs colonnes
-	Un tiret après une entête la fait couvrir une colonne de plus, deux tirets deux colonnes. L'espacement autour du tiret ne compte pas : « Identité - », « Identité-» ou un tiret seul dans sa colonne disent la même chose. Un nom composé ne risque rien, le tiret de fusion n'étant jamais suivi d'une lettre.
+<page suivante h2>Entêtes fusionnés sur plusieurs colonnes
+	Un tiret après un entête le fait couvrir une colonne de plus, deux tirets deux colonnes. L'espacement autour du tiret ne compte pas : « Identité - », « Identité-» ou un tiret seul dans sa colonne disent la même chose. Un nom composé ne risque rien, le tiret de fusion n'étant jamais suivi d'une lettre.
 <Dresser>un tableau {
 	<mc>	<mc>	<mc>	<mc>
 	Identité -	Coordonnées -
@@ -346,7 +363,7 @@ un <cle>{mot ou groupe de mots français en minuscules} est un style ou un align
 	[12]	[15]	[9]	[14]
 }
 
-<page suivante h2>Une image dans une cellule
+<h2>Une image dans une cellule
 	Une cellule de tableau accueille une formule ou une image, pas seulement du texte — chaque colonne garde son placement propre.
 <Dresser>un tableau {
 	<mc>	<hg>	<bd>
@@ -357,7 +374,7 @@ un <cle>{mot ou groupe de mots français en minuscules} est un style ou un align
 
 <h2>Couleurs du tableau
 	fond colore le corps, la bordure prend sa couleur, l'entête les siennes — sans cadre autour. Les couleurs d'entête habillent toutes les cellules d'entête, la ligne du haut comme la colonne de gauche.
-<Dresser>un tableau avec un écart de 3 mm, un fond bleu Alice, une bordure bleu marine et une entête en blanc sur fond bleu {
+<Dresser>un tableau avec un écart de 3 mm, un fond bleu Alice, une bordure bleu marine et un entête en blanc sur fond bleu {
 	<mc>	<mg>	<mc>
 	Jour	Matière	Note
 	Lundi :	[Maths]	[15]
@@ -367,13 +384,14 @@ un <cle>{mot ou groupe de mots français en minuscules} est un style ou un align
 <h2>Lignes dynamiques
 	Le nombre de colonnes est vérifié à chaque ligne, donc boucles et interpolation vivent dans un tableau.
 <Dresser>un tableau {
-	<mc>	<mg>	<mc>
+	<mc>			<mg>	<mc>
 	Table des carrés
-	n	Légende	Carré
-	pour n ∈ ⟦1 ; 3⟧ {
+	n			Légende	Carré
+	pour n ∈ ⟦1, 3⟧ {
 		[ligne #n]	[#n]	[$#n^2$]
 	}
 }
+
 <h2>Cellules multilignes
 	La balise <<nouvelle ligne>> empile un contenu dans une seule cellule.
 <Dresser>un tableau {
@@ -385,7 +403,7 @@ un <cle>{mot ou groupe de mots français en minuscules} est un style ou un align
 				[Ville et code postal :]
 }
 
-<page suivante h1>Cadres avancés
+<h1>Cadres avancés
 <h2>Énoncé et solution
 	Une ligne ne portant que --- coupe le cadre en deux parties.
 <Afficher>un cadre de largeur 15 cm au centre avec un fond blanc fumé, une bordure gris anthracite, des coins arrondis de 2 mm et un titre {Problème} {
@@ -415,7 +433,7 @@ un <cle>{mot ou groupe de mots français en minuscules} est un style ou un align
 
 <h2>Un composant réutilisable
 soit carte{n} = <Afficher un cadre avec un titre {Exercice #n} et une bordure grise>
-pour n ∈ ⟦1 ; 2⟧ {
+pour n ∈ ⟦1, 2⟧ {
 	<carte #n>{
 		Calcule $#n^2 + #n$ et écris le résultat ci-dessous.
 	}
@@ -582,7 +600,7 @@ pour n ∈ ⟦1 ; 2⟧ {
 	un trait <rose gras>{rose}, des traits <roses gras>{roses}
 }
 
-<h2>La couleur composée est invariable
+<page suivante h2>La couleur composée est invariable
 	Un adjectif de couleur composé ne s'accorde jamais — ni en genre, ni en
 	nombre. docdg ne l'accepte pas : il le dit, et rappelle la règle.
 <Afficher>un cadre avec un fond rose brumeux, une bordure cramoisie et des coins arrondis de 2 mm {
@@ -608,15 +626,143 @@ pour n ∈ ⟦1 ; 2⟧ {
 	<<rouge grenat>>{{rouge grenat}}
 }
 
-<page suivante h0>Atelier interactif — à ouvrir en dernier
+<page suivante h0>Bases : la ponctuation des nombres
+
+docdg adopte la virgule décimale et le groupement des chiffres par trois des conventions typographiques scientifiques. Pour qu'une liste, les arguments d'une fonction ou un intervalle se lisent sans ambiguïté, il impose ensuite un séparateur : la virgule suivie d'une espace entre des nombres qui ne portent pas de virgule décimale, le point-virgule dès que l'un d'eux en porte une. Cette règle est une convention de désambiguïsation propre au langage. Le point-virgule entre des entiers, [0 ; 5], reste intelligible et courant en français : c'est une variante que docdg ne retient pas, et dont il propose la forme corrigée. Un nombre écrit 1/2 est décimal au sens mathématique sans porter de virgule décimale : il prend la virgule.
+
+<h1>La virgule entre des entiers
+
+soit notes une liste d'entiers telle que notes = (12, 15, 9, 14)
+soit A ∈ ℤ × ℕ tel que A = (−2, 3)
+soit E ⊂ ℤ tel que E = {1, 3, 5}
+
+La liste #notes, le couple #A et l'ensemble #E prennent la virgule : aucun de leurs éléments n'est décimal.
+
+<Soit>B(4, -1) un point
+
+Le plus grand diviseur commun de 84 et 60 vaut #{pgcd(84, 60)}.
+
+<Calculer>la moyenne de la série (12, 15, 9, 14)
+
+<h1>Le point-virgule dès qu'un nombre est décimal
+
+soit mesures une liste de décimaux telle que mesures = (12,5 ; 15 ; 9,25)
+
+Un seul décimal suffit : #mesures prend le point-virgule entre tous ses éléments, y compris entre les entiers. La décision porte sur l'écriture entière, et non élément par élément.
+
+<Calculer>la moyenne de la série (12,3 ; 11,9 ; 12,6 ; 12,1)
+<Calculer>la probabilité que X ⩽ 3 pour la loi binomiale(20 ; 0,05)
+
+<page suivante h1>Les intervalles
+
+Un intervalle d'entiers et un intervalle réel à bornes entières prennent la virgule ; une borne décimale appelle le point-virgule.
+<Soit>f une fonction définie par f(x) = x^2 - 2
+<Représenter>graphiquement la fonction f sur [-2, 2] en abscisse et [-3, 3] en ordonnée
+<Résoudre>numériquement l'équation x^2/(0,1 - x) = 0,0018 sur [0 ; 0,09]
+
+soit total ∈ ℕ tel que total = 0
+pour k ∈ ⟦1, 10⟧ {
+	total ← total + k
+}
+
+La somme des dix premiers entiers vaut #total.
+
+<h1>Une famille s'écrit entre ses délimiteurs
+
+Dans une phrase, une série se donne entre parenthèses ; des valeurs et leurs effectifs forment deux familles.
+
+<Calculer>la médiane de la série de valeurs (8, 12, 15) et d'effectifs (2, 5, 3)
+<Calculer>la covariance des séries (1, 2, 3) et (2, 4, 7)
+
+<h1>Les matrices
+
+Le choix vaut pour la matrice entière : une seule ligne décimale, et toutes les lignes prennent le point-virgule.
+
+<Soit>M une matrice définie par (
+	2, 1
+	1, 3
+)
+<Soit>P une matrice définie par (
+	0,75 ; 0,25
+	0,5 ; 0,5
+)
+<Calculer>le déterminant de M
+
+<h1>Les tables
+
+Une insertion décide sur son bloc entier, comme une matrice.
+
+soit élèves une table définie par {
+	id un entier, clé primaire
+	nom une chaîne de caractères, obligatoire
+	note un décimal, à valeurs dans [0, 20]
+}
+
+<Insérer>dans élèves avec id, nom et note {
+	1 ; "Léa" ; 15,5
+	2 ; "Hugo" ; 12
+	3 ; "Zoé" ; 17
+}
+
+soit bilan une table telle que bilan = <Interroger>élèves {
+	avec nom et arrondie = arrondi(note, 1)
+	où id ∈ {1, 3}
+}
+
+<Dresser>un tableau de bilan
+
+<h2>Nommer les axes d'une table
+
+soit coordonnees ∈ ℳ₂,₃(ℤ) telle que coordonnees = [
+    1, 2, 3
+    4, 5, 6
+]
+
+soit coord une table telle que coord = table(coordonnees) avec les colonnes ("x", "y", "z") et les lignes ("$vecteur(u)$", "$vecteur(v)$")
+
+<Dresser>un tableau de coord
+
+Les vecteurs peuvent aussi être présentés en colonnes, avec leurs coordonnées en lignes.
+
+soit coord_col la table transposée de coord
+
+<Dresser>un tableau de coord_col
 
 
-<italique>{Cette partie utilise volontairement des saisies bloquantes. Elle est placée à la fin du recueil pour ne pas interrompre la lecture des autres exemples.}
+Une table dont les colonnes sont de natures différentes se transpose de même : les types viennent de la déclaration, et chaque colonne de la transposée réunit des valeurs écrites telles quelles, alignées à gauche.
+
+soit villes une liste de chaînes de caractères telle que villes = ("Lyon", "Paris")
+soit effectifs une liste d'entiers telle que effectifs = (12, 35)
+soit releve une table telle que releve = table(villes, effectifs) avec les colonnes ("Ville", "Effectif") et les lignes ("a", "b")
+soit releve_col la table transposée de releve
+<Dresser>un tableau de releve_col
 
 
-<titre>docdg — les bases, niveau 2 : les saisies interactives
+<page suivante h1>Le groupement des chiffres
+
+Les chiffres se groupent par trois à partir de la virgule, selon la recommandation du BIPM : de droite à gauche pour la partie entière, de gauche à droite pour la partie décimale. Chaque partie s'écrit ainsi groupée ou d'un bloc : 12345 et 12 345 désignent le même nombre, 3,14159 et 3,141 59 aussi. La partie entière et la partie décimale se groupent dès quatre chiffres, sauf les années calendaires pour la partie entière : 0,8901 se compose 0,890 1.
+
+soit habitants ∈ ℕ tel que habitants = 7654
+soit année ∈ ℕ tel que année = 2026
+
+La commune comptait #habitants habitants en #année.
+Écrits dans la prose, les nombres se groupent de même au rendu : la commune s'étend sur 1234,5678 hectares et son budget atteint 2345678 €, voté le 14/12/2026 pour l'année 2027.
+
+soit grand ∈ ℕ tel que grand = 12345
+soit pi ∈ 𝔻 tel que pi = 3,14159
+
+Écrits 12345 et 3,14159 dans la source, les nombres se composent #grand et #pi.
+
+Dans une énumération en toutes lettres, la virgule sépare des entiers et le point-virgule des décimaux, comme dans une famille : de côtés 3, 4 et 5, mais de côtés 1,5 ; 2 et 2,5.
+
+soit population ∈ ℕ tel que population = 2 175 601
+
+La population vaut #population habitants.
+
+<h0>Atelier interactif
+
 <h1>La fiche de l'enseignant
-	Un document docdg peut poser des questions au lecteur. Chaque question bloque la suite du document tant que la réponse ne correspond pas au type attendu : un entier s'écrit sans virgule, un décimal avec une virgule, un booléen se dit vrai ou faux.
+	DocDG compose le document dès l’ouverture grâce à des valeurs provisoires affichées en gris. Dans les trois modes, le premier champ sans réponse reçoit le focus. Entrée valide la réponse et ouvre le champ suivant, même sur une autre page. Si vous changez de mode, vous retrouvez la même page et votre saisie en cours. Échap ne valide aucune valeur provisoire. Une réponse vide ou incorrecte laisse le champ ouvert. Le motif du refus apparaît en rouge sous le champ.
 
 soit prénom une chaîne de caractères telle que prénom = <Saisir>{Quel est le prénom de l'élève ?}
 soit nom une chaîne de caractères telle que nom = <Saisir>{Quel est le nom de l'élève ?}
@@ -625,14 +771,14 @@ soit taille ∈ 𝔻 tel que taille = <Saisir>{Quelle est sa taille, en mètres 
 soit marié ∈ 𝔹 tel que marié = <Saisir>{Est-il marié ?}
 soit initiale un caractère tel que initiale = <Saisir>{Quelle est sa lettre préférée ?}
 soit statut une chaîne de caractères telle que statut = si marié { "marié" } sinon { "célibataire" }
-soit tarif ∈ ℤ tel que tarif = si âge est inférieur à 18 { 5 } sinon { 9 }
+soit tarif ∈ ℤ tel que tarif = si âge est strictement inférieur à 18 { 5 } sinon { 9 }
 
 <h1>Le portrait, composé à partir des réponses
 	#prénom #nom a #âge ans.
 	Il est #statut.
-	Il mesure #taille m, soit #{taille × 100} cm.
+	Il mesure #taille m, soit #{100 taille} cm.
 	Sa lettre préférée est "#initiale".
-	Son entrée au musée coûte #tarif euros, soit #{tarif × 2} euros pour deux.
+	Son entrée au musée coûte #tarif euros, soit #{2 tarif} euros pour deux.
 
 <h1>Les réponses se calculent
 	Les valeurs saisies sont des valeurs comme les autres : dans dix ans, #prénom aura #{âge + 10} ans ; s'il grandit de 12 cm, il mesurera #{taille + 0,12} m.
@@ -640,4 +786,21 @@ soit tarif ∈ ℤ tel que tarif = si âge est inférieur à 18 { 5 } sinon { 9 
 <Afficher>un cadre avec un fond bleu Alice, une bordure bleu marine et des coins arrondis de 3 mm {
 	$#taille  m = #{taille × 100}  cm = #{taille × 1000}  mm$
 }
-	Pour répondre à nouveau à une question, il suffit de cliquer sur la valeur affichée en bleu : le document se replie jusqu'à cette question et se déroule de nouveau.
+	Une fois tous les champs remplis, pour changer une réponse, il suffit de cliquer sur la valeur affichée : un champ s'ouvre à sa place, la nouvelle réponse validée par Entrée met à jour tout ce qui en dépend, et le reste du document demeure affiché. Échap referme le champ sans rien changer.
+
+<h1>Les domaines réels
+	Une variable réelle se déclare dans ℝ privé de quelques points, dans un intervalle borné ou non, ou dans une réunion d'intervalles. Le domaine suit la variable toute sa vie : il est vérifié à la déclaration, à chaque saisie et à chaque réaffectation.
+
+soit xExclu ∈ ℝ ∖ {1} tel que xExclu = 2
+soit yNonBorné ∈ ]−∞, −5[ tel que yNonBorné = −6
+soit zRéunion ∈ ]−3, −2[ ∪ ]2, 3[ tel que zRéunion = 2,5
+xExclu ← 3
+	Après la réaffectation, xExclu vaut #xExclu ; yNonBorné vaut #yNonBorné et zRéunion vaut #zRéunion. Écrire « xExclu ← 1 » serait refusé à sa ligne, puisque 1 n'appartient pas à ℝ ∖ {1}.
+
+	Les mêmes écritures valent pour une saisie simple. Chaque champ part d'une valeur provisoire prise dans son domaine :
+
+soit uExclu ∈ ℝ ∖ {1} tel que uExclu = <Saisir>{Un réel différent de 1 ?}
+soit vNonBorné ∈ ]−∞, −5[ tel que vNonBorné = <Saisir>{Un réel strictement inférieur à −5 ?}
+soit wRéunion ∈ ]−3, −2[ ∪ ]2, 3[ tel que wRéunion = <Saisir>{Un réel de la réunion ?}
+soit angle ∈ ]0, π[ tel que angle = <Saisir>{Un angle strictement compris entre 0 et π ?}
+	Les valeurs retenues sont #uExclu, #vNonBorné, #wRéunion et #angle ; le sinus de l'angle vaut environ #{arrondi(sin(angle), 3)}.

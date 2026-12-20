@@ -1,6 +1,6 @@
 document {
 	orientation: portrait;
-	marges: {25;25;25;15};
+	marges: {25, 25, 25, 15};
 	espacements: 0;
 	script: Georgia;
 	taille: 12;

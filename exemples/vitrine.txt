@@ -1,100 +1,138 @@
 document {
-	orientation: portrait;
-	marges: 8;
-	espacements: {0;0;0;5};
-	taille: 11;
-	interligne: 1,4;
-}
-soit h1 un style défini par <rouge gras italique 19 pt au centre>
-soit h2 un style défini par <rouge 11 pt section num>
-soit h3 un style défini par <bleu italique sous-section sans numéro>
-
-<h1>La réglure Seyès
-
-
-<Écrire>en réglure Seyès{
-	<h2>Le carré et le cube.
-	On écrit $x^2$ pour le carré de $x$, et $x^3$ pour son cube.
-	Pour $x = 3$ : $3^2 = 9$ et $3^3 = 27$.
-
-	<h2>Une fraction.
-	La moitié de $x$ s'écrit $x/2$
-	$3/2 + 4/3 = 17/6$
-	$2/5 + 4 = 22/5$
-	$3 + 1/2 = 7/2 $
-	Recopie et complète :
-	la moitié de 8 est 
-	la moitié de 14 est 
+	orientation: paysage;
+	marges: 13;
+	espacements: {0, 0, 0, 5};
+	taille: 13;
+	interligne: 1,3;
+	césure: non;
 }
 
-<Écrire>en réglure Seyès{
-Au <TIMES NEW ROMAN italique 24 pt>{XXI}<exposant>{e} siècle, il y a 2,2 millions d'habitants et plus de 130 musées.
-	On dit souvent : « Mieux vaut tard que jamais. »
-		Mon frère a 8 ans — il aime les trains, les robots et les étoiles.
-	L'île d'Ouessant est à 20 km des côtes du Finistère.
-Noël arrive : achète 6 bûches, 4 oranges et du chocolat noir.
+soit h1 un style défini par <bleu marine gras 14 pt>
+soit h2 un style défini par <bleu marine gras 23 pt>
+soit h3 un style défini par <bleu canard gras 14 pt>
+soit chiffre un style défini par <bleu marine gras 21 pt au centre>
+soit légende un style défini par <gris foncé 11 pt au centre>
+
+<h1>DocDG     /     Carnet de bord     /     01
+<bleu marine gras 34 pt>Cap sur la bouée
+
+Un bateau autonome doit livrer une sonde en 30 minutes au plus. On suppose d’abord que les 150 Wh de sa batterie sont utilisables pour l’aller. La route directe est libre aujourd’hui. Demain, une régate pourrait imposer un détour par le phare.
+
+<h3>À vous la barre     /     Dans DocDG, cliquez sur les valeurs en bleu
+soit route ∈ {"Direct", "Par le phare"} tel que route = <Saisir>avec des boutons d'option {Trajet ?}
+soit vitesse ∈ ⟦8, 16⟧ tel que vitesse = <Saisir>avec un curseur {Vitesse en km/h ?}
+soit trajet ∈ ℕ tel que trajet = si route vaut "Direct" { 5 } sinon { 7 }
+soit budget ∈ ℕ tel que budget = 150
+soit délai ∈ ℕ tel que délai = 30
+<Afficher>une grille avec un écart de 3 mm {
+	<max>	<max>	<max>
+	<min>	distance	temps	énergie
+
+	distance : au centre, avec un fond bleu Alice {
+		<chiffre>{#trajet km}
+		<légende>{distance à parcourir}
+	}
+	temps : au centre, avec un fond bleu Alice {
+		<chiffre>{#{arrondi(60 × trajet ÷ vitesse, 1)} min}
+		<légende>{durée de la traversée}
+	}
+	énergie : au centre, avec un fond bleu Alice {
+		<chiffre>{#{arrondi(trajet × (100 + vitesse × vitesse) ÷ vitesse, 1)} Wh}
+		<légende>{énergie consommée}
+	}
 }
 
-
-<page suivante h1>Le mini-langage mathématique
-
-La notation mathématique de docdg s'écrit entre deux signes dollar. Voici un aperçu de ses écritures, du collège à l'enseignement supérieur. Le recueil mathlang.txt présente les notations par catégories.
-
-<h3>Calcul et analyse
-	Fractions : $1/2 + 1/3$ ; racines : $racine(2)$ et $racine[3](8)$.
-	Exposants et indices : $x^(a+b)$ et $u_(n-1)$.
-	Sommes : $somme(k=1;n) k^2$ ; produits : $produit(k=1;n) k$.
-	Limites : $lim(x->0) sin(x)/x = 1$.
-	Intégrales : $intégrale(x=a;b) f(x)$ ; dérivées partielles : $partielle(f)/partielle(x)$.
-
-<h3>Fonctions et algèbre
-	Trigonométrie : $sin(x)$, $arcsin(x)$, $arctan(x)$.
-	Fonctions hyperboliques : $sinh(x)$, $cosh(x)$, $argsh(x)$.
-	Matrices : $déterminant(A)$ ; vecteurs : $produit scalaire(u; v)$.
-
-<h3>Ensembles, logique et probabilités
-	Appartenance : $x appartient à NN$ ; inclusion : $NN inclus dans ZZ$.
-	Quantificateurs :
-
-	$pour tout x appartenant à RR$
-
-	$il existe x appartenant à RR$
-
-	Opérations ensemblistes : $A union B$ ; $A inter B$.
-	Probabilité : $PP(A)$ ; conditionnelle : $PP(A sachant B)$.
-	Statistiques : $EE(X)$, $variance(X)$ et $écart-type(X)$.
-
-<page suivante h1>La grammaire vectorielle
-
-Le type porte la forme, la valeur porte le contenu. Le cardinal et les dimensions se disent une fois, à gauche du signe égal ; le membre de droite ne dit plus que ce que les cases valent. Le vecteur nul et la matrice identité n'ont donc pas à redire leur taille — elle est déjà écrite. Le corollaire vaut contrôle : un vecteur déclaré de quatre qui en reçoit cinq est refusé, et c'est l'inversion de dimensions, la faute la plus banale de l'algèbre linéaire, qui se trouve attrapée avant l'impression.
-
-soit u un vecteur de 4 rationnels tel que u = {2 ; 2 ; 2 ; 2}
-soit v un vecteur de 4 rationnels tel que v = {1 ; 2 ; 3 ; 4}
-soit moy ∈ ℚ tel que moy = la moyenne de v
-soit ps ∈ ℚ tel que ps = le produit scalaire de u et v
-soit nv ∈ ℝ tel que nv = la norme de v
-
-<h2>Les grandeurs se disent en prose, et restent exactes
-
-<Dresser>un tableau {
-	<mg>	<mc>
-	Écriture	Résultat
-	[la moyenne de v]	[#moy]
-	[le produit scalaire de u et v]	[#ps]
-	[la norme de v]	[#nv]
+si 60 × trajet > délai × vitesse {
+	<h3>Hors délai. Le bateau arriverait trop tard.
+} sinon si trajet × (100 + vitesse × vitesse) > budget × vitesse {
+	<h3>Énergie insuffisante. Le bateau ne pourrait pas finir la traversée.
+} sinon {
+	<h3>Traversée possible. Le temps et l’énergie disponibles suffisent.
 }
 
-La moyenne d'entiers est une fraction, jamais un flottant arrondi ; la norme garde son radical tant qu'elle n'est pas rationnelle. C'est le type déclaré qui décide de l'écriture.
+<Afficher>un cadre avec un fond bleu Alice, une bordure bleu marine et des coins arrondis de 2 mm {
+	Essayez 10 km/h en direct, puis passez par le phare. Quel réglage sauve la mission ? Et si vous accélériez encore ?
+}
 
-soit A une matrice 2×2 de rationnels telle que A = {{2 ; 1} ; {1 ; 3}}
-soit B une matrice 2×2 de rationnels telle que B = {{1 ; 0} ; {2 ; 1}}
-soit c un vecteur de 2 rationnels tel que c = {5 ; 6}
+<h3>Trois escales au choix
+Didactique et mesures dès la page 2   •   Énergie et optimisation dès la page 8   •   Données et décision dès la page 15
+
+<page suivante>
+<h1>La réglure Seyès     /     02
+<h2>Deux chemins, deux raisonnements
+
+Du quai B à la bouée C, par le phare A ou en direct. Sur le plan, 1 cm représente 1 km. Comparez les deux raisonnements.
+
+<Tracer>le triangle ABC rectangle en A, de côté AB 3 cm et de côté AC 4 cm, avec les marques
+
+<Afficher>une grille avec un écart de 4 mm {
+	<max>	<max>
+	<min>	phare	direct
+
+	phare : en haut, à gauche {
+		<Composer>sur 2 colonnes {
+			<Écrire>en réglure Seyès{
+			<gras>Par le phare
+			Je parcours 3 km puis 4 km.
+			Je calcule 3 + 4 = 7.
+			Le trajet mesure 7 km.
+			}
+		}
+	}
+	direct : en haut, à gauche {
+		<Composer>sur 2 colonnes {
+			<Écrire>en réglure Seyès{
+			<gras>En ligne droite
+			Je mesure 5 cm sur le plan.
+			Chaque centimètre vaut 1 km.
+			Le trajet mesure 5 km.
+			}
+		}
+	}
+}
+
+soit réponse ∈ {"Je cherche", "2 km", "5 km", "7 km"} tel que réponse = <Saisir>avec des boutons d'option {Combien de kilomètres gagnes-tu en allant tout droit ?}
+si réponse vaut "2 km" {
+	Bravo ! Tu as trouvé la différence entre les deux longueurs.
+} sinon si réponse vaut "5 km" {
+	Tu as trouvé la longueur du trajet direct. Compare-la à celle du trajet par le phare.
+} sinon si réponse vaut "7 km" {
+	C’est la longueur du trajet par le phare. Combien faut-il lui enlever pour obtenir le trajet direct ?
+} sinon {
+	Suis chaque chemin avec ton doigt. Lequel est le plus court ? Compare leurs longueurs.
+}
+
+<page suivante h1>Le mini-langage mathématique     /     03
+<h2>Comment retrouver la distance sans règle ?
+
+<Énoncer>le théorème de Pythagore <étiquette>{pythagore}
+
+<h3>Du plan à la carte marine
+Le triangle ABC est rectangle en A. Le théorème <renvoi>{pythagore} donne, en prenant le kilomètre pour unité,
+<au centre 19 pt>$BC^2 = AB^2 + AC^2 = 3^2 + 4^2 = 25$
+<au centre 19 pt>$BC = racine(25) = 5$
+
+<h3>Et si l’angle droit avait disparu de la carte ?
+Un relevé indépendant donne AB = 3 km, AC = 4 km et BC = 5 km. Peut-on en déduire que les droites (AB) et (AC) sont perpendiculaires ?
+
+<Énoncer>la réciproque du théorème de Pythagore <étiquette>{reciproque}
+
+<h3>À bord, une autre racine
+La sonde contient un réservoir cubique de 8 litres. Son arête mesure $racine[3](8)$ dm, soit 2 dm.
+
+<page suivante h1>La grammaire vectorielle     /     04
+<h2>Ce que mesurent les deux capteurs
+
+Deux capteurs combinent les composantes du courant. Pour retrouver le vecteur vitesse $x$ en km/h, on résout $A x = c$. Le laboratoire fournit une seconde transformation $B$.
+
+soit A une matrice 2×2 de rationnels telle que A = ((2, 1), (1, 3))
+soit B une matrice 2×2 de rationnels telle que B = ((1, 0), (2, 1))
+soit c un vecteur de 2 rationnels tel que c = (5, 6)
 soit det ∈ ℚ tel que det = le déterminant de A
 soit iA une matrice 2×2 de rationnels telle que iA = l'inverse de A
-soit AB une matrice 2×2 de rationnels telle que AB = A × B
-soit x un vecteur de 2 rationnels tel que x = la solution de l'équation A × x = c
-
-<h2>Les matrices et les systèmes s'écrivent comme au tableau
+soit AB une matrice 2×2 de rationnels telle que AB = A B
+soit x un vecteur de 2 rationnels tel que x = la solution de l'équation A x = c
+A = #A     B = #B     c = #c
 
 <Dresser>un tableau {
 	<mg>	<mc>
@@ -105,368 +143,200 @@ soit x un vecteur de 2 rationnels tel que x = la solution de l'équation A × x 
 	[la solution de A × x = c]	[#x]
 }
 
-L'inverse est exact, et le produit vérifie les dimensions avant de se faire : une matrice 2×3 multipliée par une 2×2 ne donne pas un résultat approché, elle donne une phrase qui dit pourquoi c'est impossible. Quand le système n'a pas de solution unique, docdg ne se tait pas davantage : il nomme les moindres carrés.
+<h3>Et si l’on inversait les deux transformations ?
+Le produit $A B$ correspond à l’application de $B$ puis de $A$. Calculez $B A$. Obtenez-vous le même résultat ?
 
-<page suivante h1>Les sciences de l'ingénieur
+<page suivante h1>Les sciences de l'ingénieur     /     05
+<h2>Pourquoi le bateau dépasse-t-il le cap demandé ?
 
-Un asservissement se décrit par sa fonction de transfert, et rien d'autre. docdg intègre, mesure et trace : le dépassement, le temps de montée et le temps de réponse à 5 % sortent du calcul, et non d'un commentaire ajouté à la main.
+On applique un échelon unitaire de consigne au pilote automatique. On observe le cap pour un amortissement faible.
 
 <Tracer>la réponse indicielle de H(p) = 1/(1 + 2ξp/ω0 + p^2/ω0^2), avec ξ = 0,2 et ω0 = 10
 
-La consigne est celle du cours de PTSI, écrite telle qu'on l'énonce au tableau. Changer le seul amortissement ξ fait passer la même phrase du régime oscillant au régime apériodique, et l'élève lit sur la courbe ce que la valeur numérique annonçait.
+<h3>Expérience dans la source
+Remplacez 0,2 par 1 dans la commande de tracé. Comparez le dépassement et le temps de réponse à 5 %.
 
-<page suivante h1>Algèbre
+<page suivante h1>Algèbre     /     06
+<h2>Retrouver le courant à la main
 
-<h3>Systèmes d'équations
-	Un système s'aligne tout seul sur le premier opérateur relationnel, égalités et inégalités mêlées, une équation par ligne :
+Les deux capteurs donnent 5 et 6. Les coefficients de la matrice $A$ indiquent comment chaque mesure combine les composantes $x$ et $y$ du courant.
 
 <Soit>s un système défini par {
-	2x + 3y = 7
-	x - y = 1
+	2x + y = 5
+	x + 3y = 6
 }
 <Résoudre>le système s
 
-<h3>Déterminant et inverse
-<Soit>M une matrice définie par {
-	2 ; 1
-	1 ; 1
-}
-<Calculer>le déterminant de M
-<Calculer>l'inverse de M
+<h3>Contrôle indépendant
+La première mesure doit redonner $2 × 9/5 + 7/5 = 5$ et la seconde $9/5 + 3 × 7/5 = 6$. Les deux composantes sont donc compatibles avec les relevés.
 
-<h3>Nombres complexes
-<Écrire>le complexe z = 1 + i sous ses trois formes
+<page suivante h1>De la matrice à la table     /     07
+<h2>Deux capteurs, trois instants, six mesures
 
-<h3>Graphes
-<Construire>le graphe G {
-	A -> B
-	B -> C
-	C -> A
-	A -> C
-}
+On relève les signaux de deux capteurs à trois instants successifs. Chaque ligne représente un capteur, chaque colonne un instant. Les valeurs sont exprimées en millivolts.
 
-<page suivante h1>Analyse
+soit A ∈ ℳ₂,₃(ℤ) telle que A = [
+	1, 2, 3
+	4, 5, 6
+]
+<au centre 18 pt>$A ∈ ℳ₂,₃(ℤ)$     et     A = #A
 
-<Soit>q : ]−1/3 ; 1] → ℝ, x ↦ |x|racine((1-x)/(1+3x))
-<Calculer>la dérivée de q
-<Calculer>la dérivée seconde de q
-<Déterminer>les zéros de q
+soit mesures une table telle que mesures = table(A) avec les colonnes ("Départ", "Phare", "Bouée") et les lignes ("Capteur 1", "Capteur 2")
+<Dresser>un tableau de mesures
 
-<Dresser>le tableau de signes de q
+<h3>Et si l’on voulait une observation par ligne ?
+soit observations la table transposée de mesures
+<Dresser>un tableau d'observations
 
-<Dresser>le tableau de variations de q sur [-1 ; 1]
+<h3>Retrouver une mesure
+La mesure du second capteur au phare vaut #{A[2, 2]} mV. Repérez la valeur #{A[2, 3]} mV avant et après transposition. Quels indices ont changé de rôle ?
 
-<Représenter>graphiquement la fonction q sur [-2 ; 2] en abscisse et [-2 ; 2] en ordonnée, en bleu, avec 200 échantillons
-<page suivante h1>Géométrie
+<page suivante h1>Physique     /     08
+<h2>Que paie-t-on pendant la traversée ?
 
-<h3>Les figures se disent, elles ne se dessinent pas
-	Une phrase décrit la figure, docdg la construit à l'échelle, code les côtés égaux et pose les mesures.
+Le pilote et les instruments absorbent 100 W, même à l’arrêt. Pour notre bateau fictif, la puissance de propulsion en watts est égale au carré de la vitesse exprimée en km/h. On néglige ici le vent et le courant.
 
-<Tracer>le triangle ABC rectangle en A, de côté AB 3 cm et de côté AC 4 cm, avec les marques
+<h3>Avant de calculer, vérifions les unités
+Une proposition figure dans le carnet du constructeur. Repérez l’erreur avant de lire le diagnostic.
 
-<h3>Une construction sans repère, comme au tableau
-	Médiatrice, bissectrice et marque d'angle se posent à partir des sommets, sans coordonnées.
+<Vérifier>l'homogénéité de E = P / t avec E énergie, P puissance, t durée
+<Vérifier>l'homogénéité de E = P t avec E énergie, P puissance, t durée
 
-<Tracer>{
-	le triangle ABC équilatéral, de côté 5 cm
-	la médiatrice de [AB]
-	la bissectrice de l'angle BAC
+<h3>Un essai d’une demi-heure à 10 km/h
+Les instruments consomment 50 Wh et le moteur autant. Le bateau a parcouru 5 km pour 100 Wh.
+
+<Convertir>100 Wh en J
+
+<Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice et des coins arrondis de 2 mm {
+	En allant moins vite, le moteur consomme moins à chaque instant. Mais les instruments restent allumés plus longtemps. Quel effet l’emporte ?
 }
 
-<h3>Le solide, en perspective
-<Tracer>le pavé droit de longueur 4 cm, de largeur 2 cm et de hauteur 3 cm
+<page suivante h1>Analyse     /     09
+<h2>À quelle vitesse économise-t-on la batterie ?
 
-<page suivante h1>Algorithmique
+À vitesse constante $v$, le bateau met $1/v$ heure pour parcourir un kilomètre. La consommation par kilomètre, exprimée en Wh/km, se décompose en deux termes.
+<Soit>g : ]0, +∞[ → ℝ, v ↦ v + 100/v
+<Calculer>la dérivée de g
+<Représenter>graphiquement la fonction g sur [5, 20] en abscisse et [18, 26] en ordonnée, en bleu, avec 200 échantillons
 
-<h3>Une fonction, son type, sa récursion
-	Depuis la 3.8, le type se déclare à la première apparition d'un nom : le document dit ce qu'il manipule.
+<h3>Une preuve sans dérivée
+Pour tout $v > 0$, on a $g(v) - 20 = (v - 10)^2/v$. Le minimum vaut donc 20 Wh/km. Il est atteint uniquement à 10 km/h.
 
-soit factorielle : ℤ → ℤ, n ↦ si n vaut 0 { 1 } sinon { n × factorielle(n − 1) }
+<page suivante h1>Algorithmique     /     10
+<h2>Neuf vitesses, combien de solutions ?
 
-	Les six premières factorielles : #{factorielle(1)}, #{factorielle(2)}, #{factorielle(3)}, #{factorielle(4)}, #{factorielle(5)}, #{factorielle(6)}.
+Pour le trajet choisi en ouverture, le bateau parcourt #trajet km. La boucle essaie toutes les vitesses entières autorisées. Les comparaisons précèdent les arrondis d’affichage.
 
-<h3>Une boucle qui remplit un tableau
 <Dresser>un tableau {
-	<mc>	<md>	<md>
-	Rang	Carré	Cube
-	pour n ∈ ⟦1 ; 6⟧ {
-		[#n]	[#{n × n}]	[#{n × n × n}]
-	}
-}
-
-<h3>Répéter, à la façon de Logo
-répéter 4 fois {
-	Un côté, puis un quart de tour.
-}
-
-<h3>Chercher dans une série
-soit recherche : une liste d'entiers × ℤ → ℤ, (v, x) ↦ {
-	pour i ∈ ⟦0 ; longueur(v) − 1⟧ {
-		si v[i] vaut x {
-			retourner i
+	<md>	<md>	<md>	<mg>
+	Vitesse (km/h)	Durée (min)	Énergie (Wh)	Verdict
+	pour k ∈ ⟦8, 16⟧ {
+		si 60 × trajet > délai × k {
+			[#k]	[#{arrondi(60 × trajet ÷ k, 1)}]	[#{arrondi(trajet × (100 + k × k) ÷ k, 1)}]	[Hors délai]
+		} sinon si trajet × (100 + k × k) > budget × k {
+			[#k]	[#{arrondi(60 × trajet ÷ k, 1)}]	[#{arrondi(trajet × (100 + k × k) ÷ k, 1)}]	[Batterie insuffisante]
+		} sinon {
+			[#k]	[#{arrondi(60 × trajet ÷ k, 1)}]	[#{arrondi(trajet × (100 + k × k) ÷ k, 1)}]	[Possible]
 		}
 	}
-	retourner −1
 }
 
-soit serie une liste d'entiers telle que serie = {5 ; 3 ; 8 ; 1 ; 9 ; 2}
-	La série #serie contient #{longueur(serie)} termes ; le 8 s'y trouve au rang #{recherche(serie ; 8)}, et une fois triée elle devient #{trier(serie)}.
-
-<h3>Une boucle à condition
-soit terme ∈ ℤ tel que terme = 1
-tant que terme est inférieur à 200 {
-	Le terme vaut #terme.
-	terme ← terme × 3
+<h3>Comparez les deux itinéraires
+si trajet vaut 5 {
+	À 10 km/h, la route directe respecte exactement le délai et minimise la consommation. Sélectionnez maintenant le détour en page 1.
+} sinon {
+	Une seule vitesse convient. À 13 km/h on arrive trop tard, à 15 km/h il manque de l’énergie. À 14 km/h les deux contraintes sont satisfaites.
 }
 
-<page suivante h1>Nombres et calcul
+<page suivante h1>Domaines de définition     /     11
+<h2>Quand une valeur doit-elle être refusée ?
 
-<h3>Le corpus parle, le document ne recopie rien
-	Chaque énoncé est tiré du corpus embarqué : 1 674 énoncés et 608 démonstrations, du CP à l'agrégation. On le nomme, il s'écrit.
+Un capteur amplifie un signal d’un facteur $1+x$. Pour retrouver le signal initial à partir de la mesure $y$, on calcule $y/(1+x)$. La valeur $x = −1$ efface toute information sur l’entrée.
 
-<Énoncer>les priorités opératoires
+<h3>Une valeur interdite au milieu de la droite réelle
+soit gain ∈ ℝ ∖ {−1} tel que gain = <Saisir>{Écart de gain x ∈ ℝ ∖ {−1} ?}
+Pour une mesure de 6 mV, le signal reconstitué vaut #{arrondi(6 ÷ (1 + gain), 3)} mV.
 
-<Énoncer>l'écriture fractionnaire
-
-<h3>Le calcul se fait dans la phrase
-	Les fractions s'additionnent sans quitter le texte : $3/2 + 4/3 = 17/6$, et le calcul vaut exactement #{3/2 + 4/3}, avec un développement décimal illimité.
-
-<Calculer>le PGCD de 252 et 198
-
-<Dresser>la décomposition en facteurs premiers de 2520
-
-<h3>Les conversions gardent leurs unités
-<Convertir>3,5 km en m
-
-<Convertir>90 km/h en m/s
-
-<Convertir>2500 cm^2 en m^2
-
-<h3>Une droite graduée
-<Représenter>graphiquement la droite graduée sur [-3 ; 4], d'intervalle {[-2 ; 3[} et de points {1}, en rouge
-
-<page suivante h1>Statistiques et probabilités
-
-<h3>Une série, ses indicateurs
-	La série ${7 ; 1 ; 5 ; 3 ; 9}$ totalise #{somme({7 ; 1 ; 5 ; 3 ; 9})} pour #{longueur({7 ; 1 ; 5 ; 3 ; 9})} valeurs, soit une moyenne de #{somme({7 ; 1 ; 5 ; 3 ; 9}) / longueur({7 ; 1 ; 5 ; 3 ; 9})}.
-
-<h3>Les lois, calculées et non tabulées
-<Calculer>la probabilité que X = 0 pour la loi binomiale de paramètres 20 et 0,05
-
-<Calculer>l'espérance de la loi binomiale de paramètres 20 et 0,05
-
-<Calculer>la probabilité que X >= 1 pour la loi exponentielle de paramètre 2
-
-<Déterminer>le quantile d'ordre 0,975 de la loi normale d'espérance 0 et d'écart-type 1
-
-<Déterminer>le quantile d'ordre 0,975 de la loi de Student à 9 degrés de liberté
-
-<Étudier>la loi de densité f(x) = 3x^2 sur [0 ; 1]
-
-<h3>La densité, tracée
-<Tracer>la densité de la loi normale d'espérance 0 et d'écart-type 1
-
-<h3>La loi des grands nombres, montrée par une boucle
-pour n ∈ {100 ; 400 ; 1600 ; 6400} {
-	Pour #n lancers, l'écart-type de la fréquence vaut #{arrondi(1/(2×racine(n)) ; 4)}.
+<Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice et des coins arrondis de 2 mm {
+	Essayez −2, puis −1 et enfin 0,5. Une amplification négative inverse le signe. Quelle différence observez-vous entre une inversion et une perte du signal ?
 }
 
+<h3>Un intervalle avec une borne exclue
+Une batterie de 150 Wh ne restitue qu’une fraction de son énergie. Son rendement appartient à $]0, 1]$. La borne 1 correspond au modèle idéal.
+soit rendement ∈ ]0, 1] tel que rendement = <Saisir>{Rendement de la batterie ?}
+La batterie fournit #{arrondi(budget × rendement, 2)} Wh. Le journal de mission en page 19 tient compte de ce rendement.
+Comparez les valeurs 0 puis 0,8 puis 1. Lequel des deux cas limites le modèle autorise-t-il ?
 
-<h1>Physique
+<page suivante h1>Probabilités     /     12
+<h2>Recevra-t-on la confirmation de la bouée ?
 
-<h3>L'énoncé vient du corpus, la démonstration aussi
-<Énoncer>la loi de la gravitation universelle <étiquette>{gravitation}
+Le modem attend (1), reçoit une confirmation (2) ou tombe en panne (3). On part de l’état 1.
 
-<Énoncer>le poids et le champ de pesanteur
+<Soit>T une matrice définie par (
+	1/2, 1/4, 1/4
+	0, 1, 0
+	0, 0, 1
+)
+<Tracer>le graphe pondéré de la chaîne de Markov de matrice de transition T
 
-<h3>Le rappel reprend la formulation du niveau où la notion fut introduite
-<Rappeler>l'interaction gravitationnelle
+<h3>Une chance sur quatre au premier essai. Et si l’on persiste ?
 
-<h3>L'homogénéité se vérifie, elle ne se suppose pas
-<Vérifier>l'homogénéité de E = m c avec E énergie, m masse, c célérité
+<page suivante h1>Chaînes de Markov     /     13
+<h2>Combien d’essais faudra-t-il attendre ?
 
-<Vérifier>l'homogénéité de div(E) = ρ / ε_0 avec E champ électrostatique, ρ densité volumique de charge, ε_0 permittivité du vide
+<Étudier>l'atteinte de l'état 2 dans la chaîne de Markov de matrice de transition T
 
-	La première relation est fausse d'une puissance de célérité, et docdg le dit avant l'impression. C'est le même contrôle qui valide le corpus à la compilation.
+<h3>Pourquoi une espérance infinie ?
+Depuis l’état 1, on finit par quitter l’attente presque sûrement. Mais si la panne survient, on n’atteint jamais l’état 2. Le temps d’atteinte de cet état vaut alors l’infini.
 
-<h3>Les unités se convertissent avec leur dimension
-<Convertir>13,6 eV en J
+<h3>Changeons la question
+Soient $A$ l’événement « confirmation au premier essai » et $B$ l’événement « sortie de l’attente au premier essai ». Puisque $A$ est inclus dans $B$, on divise la probabilité de $A$ par celle de $B$.
+<au centre 18 pt>$PP(A sachant B)$ vaut $1/4 ÷ 1/2 = 1/2$.
 
-<Convertir>25 °C en K
-
-<page suivante h1>Chimie
-
-<h3>Une équation se pose, docdg l'ajuste
-<Équilibrer>CH4 + O2 -> CO2 + H2O
-
-<Équilibrer>MnO4^- + Fe^2+ + H^+ -> Mn^2+ + Fe^3+ + H2O
-
-<h3>Les masses molaires se lisent dans la formule
-<Calculer>la masse molaire de H2SO4
-
-<Calculer>la masse molaire de CaCO3
-
-<h3>Ce que le corpus sait de la matière
-<Énoncer>la conservation des atomes
-
-<Énoncer>l'équation de réaction
-
-<Énoncer>la relation de Nernst
-
-<page suivante h1>La démonstration
-
-<h3>Ce qu'il faut savoir avant
-	docdg tient le graphe des dépendances du corpus : il sait de quoi un résultat dépend, et le dit.
-
-<Dresser>les prérequis du théorème de Pythagore
-
-<h3>L'énoncé, puis sa preuve
-<Énoncer>le théorème de Pythagore <étiquette>{pythagore}
-
-<Énoncer>la réciproque du théorème de Pythagore <étiquette>{reciproque}
-
-<Démontrer>la réciproque du théorème de Pythagore
-
-	La preuve ci-dessus s'appuie sur le théorème <renvoi>{pythagore} : le renvoi porte le numéro que la composition lui a donné, et suit l'énoncé s'il change de page.
-
-<h3>Un énoncé écrit à la main, numéroté comme les autres
-<Énoncer>le théorème <étiquette>{carre-impair} {
-	Si $n$ est un entier impair, alors $n^2$ est impair.
+<Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice et des coins arrondis de 2 mm {
+	La probabilité de quitter l’attente à chaque essai vaut 1/2. Il faut donc en moyenne deux essais pour en sortir. La symétrie des deux issues donne une chance sur deux de recevoir finalement la confirmation.
 }
 
+<page suivante h1>Raisonnement bayésien     /     14
+<h2>Une alerte signifie-t-elle une panne ?
 
-<page suivante h1>Histoire
+Avant le départ, un diagnostic détecte 90 % des batteries défectueuses. Il déclenche aussi une fausse alerte pour 5 % des batteries saines. On examine 10 000 batteries fictives.
 
-<h3>La frise se déclare, elle s'ordonne d'elle-même
-	Une ligne par événement : la date, deux-points, le titre. L'ordre de saisie n'a pas d'importance — c'est la frise qui range.
-
-<Construire>la frise chronologique {
-	1789 : Prise de la Bastille (14 juillet)
-	1792 : Proclamation de la République
-	1804 : Sacre de Napoléon
-	1799 : Coup d'État du 18 Brumaire
-	1791 : Première Constitution
-}
-
-<h3>Les longues durées gardent une échelle lisible
-<Construire>la frise chronologique {
-	-3000 : Naissance de l'écriture
-	-800 : Cité grecque
-	476 : Chute de Rome
-	1492 : Voyage de Colomb
-	1789 : Révolution française
-	2026 : Aujourd'hui
-}
-
-<page suivante h1>Tableaux et grilles
-
-<h3>Le tableau : une piste par colonne, une donnée par crochets
+soit fréquence ∈ ⟦1, 20⟧ telle que fréquence = <Saisir>avec un curseur {Pourcentage de batteries défectueuses ?}
+soit vrais ∈ ℕ tel que vrais = 90 × fréquence
+soit fauxPositifs ∈ ℕ tel que fauxPositifs = 5(100 − fréquence)
 <Dresser>un tableau {
-	<25 mm en mg>	<mc>	<mc>	<md>
-	Classe	Effectif	Moyenne	Absences
-	[CE1 A]	[24]	[14,2]	[3]
-	[CE1 B]	[26]	[13,8]	[5]
-	[CE2 A]	[25]	[15,1]	[2]
+	<mg>	<md>	<md>	<md>
+	État réel	Alerte	Aucune alerte	Total
+	[Défectueuse]	[#vrais]	[#{10 × fréquence}]	[#{100 × fréquence}]
+	[Saine]	[#fauxPositifs]	[#{95(100 − fréquence)}]	[#{100(100 − fréquence)}]
+	[Ensemble]	[#{vrais + fauxPositifs}]	[#{10000 − vrais − fauxPositifs}]	[10 000]
 }
 
-<h3>Les fusions se lisent dans l'entête
-<Dresser>un tableau {
-	<mc>	<mc>	<mc>
-	Trimestre	Écrit -	
-	[Premier]	[12]	[14]
-	[Deuxième]	[13]	[15]
+<h3>Parmi les batteries qui déclenchent une alerte
+<chiffre>#{arrondi(100 × vrais ÷ (vrais + fauxPositifs), 1)} % sont réellement défectueuses.
+
+<Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice et des coins arrondis de 2 mm {
+	Faites passer la fréquence de 1 % à 10 %. Le test conserve la même sensibilité. Pourquoi la proportion de pannes parmi les alertes change-t-elle autant ?
 }
 
-	La ligne de pistes ouvre le tableau : un code de placement à deux lettres par colonne, une largeur si elle doit être imposée. Le reste se partage à parts égales.
+<page suivante h1>Interroger une table en SQL et en français     /     15
+<bleu marine gras 23 pt>La moyenne suffit-elle pour décider du départ ?
 
-<h3>La grille : un plan dessiné, puis ses zones
-	La grille ne range pas des données mais des blocs : le plan se lit à l'œil, chaque case porte le nom de sa zone, et une zone qui s'étend répète son nom.
-
-<Afficher>une grille avec un écart de 3 mm {
-	<28 mm>	<max>	<24 mm>
-	<min>	titre	titre	date
-	<28 mm>	consigne	corps	corps
-
-	titre : en haut à gauche, avec un fond bleu Alice et une bordure bleu marine {
-		<bleu marine gras 14 pt>Contrôle de mathématiques
-	}
-	date : en haut à droite {
-		Le 12 mai
-	}
-	consigne : au centre, avec une bordure bleue et un fond gris perle {
-		Calculatrice autorisée.
-	}
-	corps : au centre {
-		Résoudre $x^2 - 5x + 6 = 0$ et vérifier les deux solutions.
-	}
-}
-
-<page suivante h1>Publication
-
-<h3>La citation, la note, le gris du texte
-<Afficher>une citation bleu nuit avec un fond bleu clair en tirets de 1,8 mm{
-	Le gris d'un texte est ce qui reste quand on cesse de lire : une teinte uniforme, où ni les blancs ni les noirs ne se remarquent.
-}
-
-	La césure et la justification travaillent ensemble<note>{La césure suit les motifs français ; elle s'active dans le bloc document.} : c'est ce qui donne au pavé sa teinte régulière, sans rivière ni lézarde.
-
-<h3>Les styles se composent, les couleurs se nomment
-	Un mot <rouge gras>{rouge et gras}, un autre <vert foncé italique>{vert foncé et italique}, un troisième <bleu marine souligné>{souligné}, et une <gris foncé 14 pt>{taille choisie}.
-
-	Les indices et les exposants suivent la prose : H<indice>{2}O, le XXI<exposant>{e} siècle, $10^(-3)$ en mathématiques.
-
-<h3>Deux colonnes, quand le sujet s'y prête
-<Composer>sur 2 colonnes avec un filet gris clair {
-	Le texte coule d'une colonne à l'autre sans que rien ne soit découpé à la main : c'est la composition qui répartit, et l'espacement se règle une fois pour toutes dans le bloc document.
-	Une balise absente vaut une colonne unique : en l'absence de <<Composer>>, tout le document est comme enfermé dans une colonne qui occupe la justification.
-}
-
-<h3>Ce que la page sait faire d'elle-même
-	Les marges, l'interligne, les espacements de colonne, les orphelines et les veuves se règlent une fois dans le bloc document, en tête de fichier. Le reste du document n'en parle plus jamais.
-
-<Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice, des coins arrondis de 2 mm et un titre {Ce que vous venez de voir} {
-	Un seul fichier de prose, aucune balise de mise en forme dans le texte, et un rendu identique à l'écran, à l'impression et dans le PDF.
-	Le corpus embarqué a fourni les énoncés et les démonstrations ; le moteur a fait le reste.
-}
-
-<page suivante h1>Interroger une table en SQL et en français
-
-Deux stations, Cap et Port, mesurent la vitesse du vent à trois instants successifs. Les six relevés sont fictifs. Chaque ligne de la table vents contient le nom de la station et une vitesse en km/h.
-soit sites une liste de chaînes de caractères telle que sites = {"Cap" ; "Port" ; "Cap" ; "Port" ; "Cap" ; "Port"}
-soit vitesses une liste d'entiers telle que vitesses = {20 ; 12 ; 36 ; 18 ; 40 ; 30}
-soit vents une table telle que vents = table(sites ; vitesses) avec les entêtes "station" et "vitesse"
+Deux stations, Cap et Port, mesurent la vitesse du vent à trois instants successifs. Les six relevés sont fictifs. Chaque ligne donne la station, l’heure et la vitesse du vent en km/h.
+soit sites une liste de chaînes de caractères telle que sites = ("Cap", "Port", "Cap", "Port", "Cap", "Port")
+soit vitesses une liste d'entiers telle que vitesses = (20, 12, 36, 18, 40, 30)
+soit heures une liste de chaînes de caractères telle que heures = ("08 h", "08 h", "09 h", "09 h", "10 h", "10 h")
+soit vents une table telle que vents = table(sites, heures, vitesses) avec les colonnes ("station", "heure", "vitesse")
 
 <Dresser>un tableau {
 	<mg>	<md>	<md>	<md>
 	Station	Premier relevé	Deuxième relevé	Troisième relevé
-	[Cap]	[#{vents["vitesse" ; 0]}]	[#{vents["vitesse" ; 2]}]	[#{vents["vitesse" ; 4]}]
-	[Port]	[#{vents["vitesse" ; 1]}]	[#{vents["vitesse" ; 3]}]	[#{vents["vitesse" ; 5]}]
+	[Cap]	[#{vents["vitesse", 1]}]	[#{vents["vitesse", 3]}]	[#{vents["vitesse", 5]}]
+	[Port]	[#{vents["vitesse", 2]}]	[#{vents["vitesse", 4]}]	[#{vents["vitesse", 6]}]
 }
 
-En SQL, <<Interroger>>les tables ouvre la requête et FROM désigne la table. En français, on nomme la table dès le début avec <<Interroger>>vents.
-
-<h3>Quelles vitesses a-t-on mesurées au Cap, de la plus forte à la plus faible ?
-soit cap_sql une table telle que cap_sql = <Interroger>les tables {
-	SELECT vitesse FROM vents
-	WHERE station = 'Cap'
-	ORDER BY vitesse DESC
-}
-soit cap_fr une table telle que cap_fr = <Interroger>vents {
-	avec vitesse
-	où station = "Cap"
-	trier par vitesse décroissante
-}
-<Dresser>un tableau {
-	<mg>	<mg>
-	SQL	Requête en français
-	[SELECT vitesse FROM vents]	[avec vitesse]
-	[WHERE station = 'Cap']	[où station = "Cap"]
-	[ORDER BY vitesse DESC]	[trier par vitesse décroissante]
-	[#{cap_sql["vitesse" ; 0]}, #{cap_sql["vitesse" ; 1]} et #{cap_sql["vitesse" ; 2]} km/h]	[#{cap_fr["vitesse" ; 0]}, #{cap_fr["vitesse" ; 1]} et #{cap_fr["vitesse" ; 2]} km/h]
-}
-
-<h3>Quelle est la vitesse moyenne du vent à chaque station ?
-Les six relevés forment deux groupes de trois. Chaque station occupe une seule ligne dans le résultat.
+<bleu canard gras 14 pt>La même question dans les deux langages
 soit bilan_sql une table telle que bilan_sql = <Interroger>les tables {
 	SELECT station, AVG(vitesse) AS moyenne
 	FROM vents GROUP BY station
@@ -483,6 +353,130 @@ soit bilan_fr une table telle que bilan_fr = <Interroger>vents {
 	[SELECT station, AVG(vitesse) AS moyenne]	[avec station et moyenne = moyenne(vitesse)]
 	[FROM vents GROUP BY station]	[regrouper par station]
 	[ORDER BY moyenne DESC]	[trier par moyenne décroissante]
-	[#{bilan_sql["station" ; 0]} : #{bilan_sql["moyenne" ; 0]} km/h]	[#{bilan_fr["station" ; 0]} : #{bilan_fr["moyenne" ; 0]} km/h]
-	[#{bilan_sql["station" ; 1]} : #{bilan_sql["moyenne" ; 1]} km/h]	[#{bilan_fr["station" ; 1]} : #{bilan_fr["moyenne" ; 1]} km/h]
+	[#{bilan_sql["station", 1]} : #{bilan_sql["moyenne", 1]} km/h]	[#{bilan_fr["station", 1]} : #{bilan_fr["moyenne", 1]} km/h]
+	[#{bilan_sql["station", 2]} : #{bilan_sql["moyenne", 2]} km/h]	[#{bilan_fr["station", 2]} : #{bilan_fr["moyenne", 2]} km/h]
 }
+
+<bleu canard gras 14 pt>Le piège du bulletin météo
+Pour cet exercice, le départ est suspendu dès qu’un relevé dépasse 35 km/h à la station de référence. Les deux moyennes sont sous le seuil. Regardez maintenant les trois relevés du Cap.
+
+<page suivante h1>Explorer les relevés     /     16
+<h2>À quelle heure fallait-il suspendre les départs ?
+
+La moyenne au Cap est de 32 km/h. Un seul relevé au-dessus de 35 km/h suffit pourtant à suspendre les départs. Retrouvez le premier dépassement et la vitesse maximale.
+
+<Dresser>un tableau de vents avec 2 lignes par page, tri et filtre {
+	"vitesse" sans décimale et l'unité "km/h"
+	"vitesse" en rouge au-dessus de 35
+}
+
+<h3>À essayer dans le Rendu de DocDG
+<gras>{1. Feuilletez.} Parcourez les trois pages du tableau. À quelle heure les deux stations divergent-elles le plus ?
+<gras>{2. Filtrez.} Dans l’entête « station », cliquez sur la loupe et saisissez « Cap ». Combien de relevés restent visibles sur la dernière page ?
+<gras>{3. Triez.} Classez les vitesses par ordre décroissant. Le premier dépassement est-il aussi le maximum ?
+
+<Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice et des coins arrondis de 2 mm {
+	Le PDF reprend toutes les lignes retenues dans l’ordre choisi. Effacez le filtre pour retrouver les deux stations. La table d’origine reste disponible pour la suite.
+}
+
+<page suivante h1>Données interactives     /     17
+<h2>Le choix de la station change-t-il le verdict ?
+
+soit station_choisie ∈ {"Port", "Cap"} tel que station_choisie = <Saisir>avec une liste déroulante {Station de référence ?}
+soit plafond ∈ ⟦35, 45⟧ tel que plafond = <Saisir>avec un curseur {Seuil de vent en km/h ?}
+soit relevés une table telle que relevés = <Interroger>vents {
+	avec station et vitesse
+	où station = #station_choisie
+	trier par vitesse décroissante
+}
+soit pointe ∈ ℕ telle que pointe = relevés["vitesse", 1]
+soit rangs une liste de chaînes de caractères telle que rangs = ("Maximum", "Médiane", "Minimum")
+soit valeurs une liste d'entiers telle que valeurs = (pointe, relevés["vitesse", 2], relevés["vitesse", 3])
+soit série une table telle que série = table(rangs, valeurs) avec les colonnes ("Indicateur", "Vent")
+soit écart ∈ ℤ tel que écart = plafond − pointe
+<Afficher>une grille avec un écart de 3 mm {
+	<max>	<max>	<max>
+	<min>	barres	barres	vent
+	<min>	barres	barres	différence
+
+	barres : en haut, au centre, avec une bordure gris clair {
+		<bleu canard gras 14 pt au centre>{#station_choisie · vent en km/h}
+		<Représenter>graphiquement une statistique en barres avec les données série
+	}
+	vent : au centre, avec un fond bleu Alice {
+		<chiffre>{#pointe km/h}
+		<légende>{maximum observé}
+	}
+	différence : au centre, avec un fond bleu Alice {
+		<chiffre>{#écart km/h}
+		<légende>{seuil moins maximum}
+	}
+}
+
+si pointe > plafond {
+	<h3>Départ suspendu. Le maximum de #pointe km/h dépasse le seuil de #plafond km/h.
+} sinon {
+	<h3>Feu vert météo. Aucun relevé ne dépasse #plafond km/h.
+}
+À 35 km/h, changez de station. Puis, au Cap, portez le seuil à 40 km/h. Le départ est-il autorisé en cas d’égalité ?
+
+<page suivante h1>Sciences sociales et décision     /     18
+<h2>Quel équipage choisiriez-vous ?
+
+Deux équipages ont assuré des livraisons par temps calme et par gros temps. Les trajets difficiles ont été confiés plus souvent à l’équipage A. Le taux de livraison à l’heure suffit-il à les classer ?
+
+<Dresser>un tableau {
+	<mg>	<mc>	<mc>	<mc>
+	Équipage	Temps calme	Gros temps	Ensemble
+	[A]	[9 sur 10]	[54 sur 90]	[63 sur 100]
+	[B]	[72 sur 90]	[5 sur 10]	[77 sur 100]
+}
+
+<h3>Confions-leur la même répartition de missions
+soit part ∈ ⟦0, 100⟧ telle que part = <Saisir>avec un curseur {Part de missions par gros temps, en pourcentage ?}
+<Afficher>une grille avec un écart de 3 mm {
+	<max>	<max>
+	<min>	gauche	droite
+
+	gauche : au centre, avec un fond bleu Alice {
+		<chiffre>{#{arrondi(90 − 0,3 × part ; 1)} %}
+		<légende>{équipage A}
+	}
+	droite : au centre, avec un fond bleu Alice {
+		<chiffre>{#{arrondi(80 − 0,3 × part ; 1)} %}
+		<légende>{équipage B}
+	}
+}
+
+<h3>Le paradoxe de Simpson
+À météo identique, A devance B de dix points. Le classement global s’inverse parce que les équipages n’ont pas rencontré les mêmes conditions. Quelle information demanderiez-vous avant d’attribuer cet écart à leur savoir-faire ?
+
+<page suivante h1>Journal de mission     /     19
+<h2>Partir ou rester à quai ?
+
+Le bilan reprend vos choix de trajet et de vitesse (p. 1), le rendement de la batterie (p. 11) et les relevés de vent de la station choisie (p. 17).
+
+<Dresser>un tableau {
+	<mg>	<md>	<md>
+	Contrôle	Valeur calculée	Limite
+	[Durée du trajet]	[#{arrondi(60 × trajet ÷ vitesse, 1)} min]	[#délai min]
+	[Énergie nécessaire]	[#{arrondi(trajet × (100 + vitesse × vitesse) ÷ vitesse, 1)} Wh]	[#{arrondi(budget × rendement, 2)} Wh]
+	[Vent maximal à la station #station_choisie]	[#pointe km/h]	[#plafond km/h]
+}
+
+si pointe > plafond {
+	<h3>Restez à quai. Le vent interdit le départ.
+} sinon si 60 × trajet > délai × vitesse {
+	<h3>Révisez la vitesse. La sonde arriverait trop tard.
+} sinon si trajet × (100 + vitesse × vitesse) > budget × rendement × vitesse {
+	<h3>Départ refusé. L’énergie disponible ne suffit pas pour ce trajet à cette vitesse.
+} sinon {
+	<h3>Départ autorisé dans le modèle. Les trois conditions sont remplies.
+}
+
+<Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice et des coins arrondis de 2 mm et un titre {Le défi du phare} {
+	Choisissez le Port, un seuil de 35 km/h et le détour à 14 km/h. Essayez un rendement de 1, puis de 0,98. Quel rendement minimal garantit la traversée ?
+}
+
+<h3>La limite du modèle
+Le calcul suppose une vitesse constante et ne prévoit aucune réserve pour le retour. Le vent sert ici uniquement à autoriser ou à suspendre le départ. Ces données fictives ne constituent pas une consigne de navigation.

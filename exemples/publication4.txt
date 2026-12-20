@@ -76,7 +76,7 @@ Un point fixe $a$ de $f$ est dit <italique>{attractif} lorsqu'il existe un voisi
 }
 
 <Énoncer>l'exemple {
-La fonction cosinus applique l'intervalle $[0 ; 1]$ dans lui-même et y admet un unique point fixe, voisin de $0,739$. La dérivée y vaut environ $-0,674$, de valeur absolue strictement inférieure à $1$ : le théorème <renvoi>{thm-attractif} en fera un point fixe attractif.
+La fonction cosinus applique l'intervalle $[0, 1]$ dans lui-même et y admet un unique point fixe, voisin de $0,739$. La dérivée y vaut environ $-0,674$, de valeur absolue strictement inférieure à $1$ : le théorème <renvoi>{thm-attractif} en fera un point fixe attractif.
 }
 
 <page suivante h0>Le théorème du point fixe attractif
@@ -92,7 +92,7 @@ Posons $k$ un réel strictement compris entre $|f'(a)|$ et $1$. La continuité d
 }
 
 <Énoncer>le corollaire <étiquette>{cor-vitesse} {
-Sous les hypothèses du théorème <renvoi>{thm-attractif}, si de plus $f'(a) != 0$, la convergence est <italique>{linéaire} : le rapport des écarts successifs tend vers $|f'(a)|$, et le nombre de décimales exactes croît d'une quantité constante à chaque itération.
+Sous les hypothèses du théorème <renvoi>{thm-attractif}, si de plus $f'(a) ≠ 0$, la convergence est <italique>{linéaire} : le rapport des écarts successifs tend vers $|f'(a)|$, et le nombre de décimales exactes croît d'une quantité constante à chaque itération.
 }
 
 <h1>Le cas où la dérivée s'annule
@@ -113,7 +113,7 @@ Soit $f$ de classe $C^p$ au voisinage d'un point fixe $a$, avec $p$ supérieur o
 Soit $g$ de classe $C^2$ au voisinage d'un zéro simple $a$. La méthode de Newton converge localement vers $a$, et sa convergence est d'ordre au moins $2$.
 
 démonstration {
-Le zéro étant simple, $g(a) = 0$ et $g'(a) != 0$ : la formule ci-dessus donne $f'(a) = 0$. Le théorème <renvoi>{thm-attractif} s'applique et fournit la convergence locale ; la proposition <renvoi>{prop-ordre}, appliquée avec $p = 2$, donne l'ordre.
+Le zéro étant simple, $g(a) = 0$ et $g'(a) ≠ 0$ : la formule ci-dessus donne $f'(a) = 0$. Le théorème <renvoi>{thm-attractif} s'applique et fournit la convergence locale ; la proposition <renvoi>{prop-ordre}, appliquée avec $p = 2$, donne l'ordre.
 }
 }
 

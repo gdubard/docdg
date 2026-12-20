@@ -22,4 +22,4 @@ soit h1 un style défini par <bleu marine gras section num>
 <Déterminer>les zéros de f, g et h
 
 <page suivante>
-<Représenter>graphiquement les fonctions f, g et h pour x dans [-5 ; 5] et y dans [-5 ; 5], avec 200 échantillons
+<Représenter>graphiquement les fonctions f, g et h pour x dans [-5, 5] et y dans [-5, 5], avec 200 échantillons

@@ -24,27 +24,27 @@ Chaque chapitre correspond à un niveau ou à une étape. Choisissez son titre d
 
 <h1>Moyenne, médiane, étendue, quartiles
 
-<Calculer>la moyenne de la série 12 ; 15 ; 9 ; 14
+<Calculer>la moyenne de la série (12, 15, 9, 14)
 
-<Calculer>la moyenne de la série de valeurs 8 ; 12 ; 15 et d'effectifs 2 ; 5 ; 3
+<Calculer>la moyenne de la série de valeurs (8, 12, 15) et d'effectifs (2, 5, 3)
 
-<Calculer>la médiane de la série 9 ; 15 ; 12 ; 14
+<Calculer>la médiane de la série (9, 15, 12, 14)
 
-<Calculer>la médiane de la série 7 ; 3 ; 9 ; 5 ; 11
+<Calculer>la médiane de la série (7, 3, 9, 5, 11)
 
-<Calculer>l'étendue de la série 12 ; 15 ; 9 ; 14
+<Calculer>l'étendue de la série (12, 15, 9, 14)
 
-<Calculer>les quartiles de la série 2 ; 4 ; 5 ; 7 ; 8 ; 10 ; 12 ; 15
+<Calculer>les quartiles de la série (2, 4, 5, 7, 8, 10, 12, 15)
 
 Sur une série pondérée, la médiane et les quartiles se lisent sur les effectifs cumulés croissants :
 
-<Calculer>la médiane de la série de valeurs 8 ; 12 ; 15 et d'effectifs 2 ; 5 ; 3
+<Calculer>la médiane de la série de valeurs (8, 12, 15) et d'effectifs (2, 5, 3)
 
-<Calculer>les quartiles de la série de valeurs 8 ; 12 ; 15 et d'effectifs 2 ; 5 ; 3
+<Calculer>les quartiles de la série de valeurs (8, 12, 15) et d'effectifs (2, 5, 3)
 
 Une liste déclarée se nomme à la place de ses valeurs :
 
-soit releve une liste de décimaux telle que releve = {12 ; 15,5 ; 9 ; 14}
+soit releve une liste de décimaux telle que releve = (12 ; 15,5 ; 9 ; 14)
 
 <Calculer>la moyenne de la série releve
 
@@ -55,18 +55,18 @@ soit releve une liste de décimaux telle que releve = {12 ; 15,5 ; 9 ; 14}
 <Calculer>la quatrième proportionnelle de 3, 5 et 12
 
 <Vérifier>si le tableau est de proportionnalité {
-	2 ; 3 ; 5
-	6 ; 9 ; 15
+	2, 3, 5
+	6, 9, 15
 }
 
 <Vérifier>si le tableau est de proportionnalité {
-	2 ; 3 ; 5
-	6 ; 9 ; 14
+	2, 3, 5
+	6, 9, 14
 }
 
 <Compléter>le tableau de proportionnalité {
-	2 ; 3 ; ?
-	6 ; ? ; 15
+	2, 3, ?
+	6, ?, 15
 }
 
 
@@ -95,18 +95,18 @@ soit releve une liste de décimaux telle que releve = {12 ; 15,5 ; 9 ; 14}
 soit remarque un style défini par <gris foncé italique>
 
 <h1>Notations du dénombrement
-Le coefficient binomial est $C(n; k)$ ; à un seul argument, $C(t)$ reste une fonction ordinaire.
-L'arrangement est $A(n; k)$, la factorielle $factorielle(n)$.
+Le coefficient binomial est $C(n, k)$ ; à un seul argument, $C(t)$ reste une fonction ordinaire.
+L'arrangement est $A(n, k)$, la factorielle $factorielle(n)$.
 La règle de Pascal et le binôme :
 
-$C(n; k) = C(n-1; k-1) + C(n-1; k)$
+$C(n, k) = C(n-1, k-1) + C(n-1, k)$
 
-$(a + b)^n = somme(k=0;n) C(n; k) a^k b^(n-k)$
+$(a + b)^n = somme(k=0, n) C(n, k) a^k b^(n-k)$
 
 <h1>Probabilité et espérance
 $PP(A)$ est une probabilité, $EE(X)$ une espérance ; le conditionnement se dit « sachant » : $PP(A sachant B)$.
 $PP(A) = PP(A sachant B) PP(B) + PP(A sachant non(B)) PP(non(B))$
-$EE(X) = somme(k=1;n) k PP(X = k)$
+$EE(X) = somme(k=1, n) k PP(X = k)$
 
 <h1>Arbre de probabilités
 Un nœud à branche unique reçoit son complément automatiquement, le produit de chaque chemin s'imprimant à la feuille :
@@ -128,8 +128,8 @@ Un nœud à branche unique reçoit son complément automatiquement, le produit d
 }
 
 <h1>Diagrammes statistiques
-<Représenter>graphiquement une statistique en barres avec les données {1: 4 ; 2: 7 ; 3: 2 ; 4: 5}
-<Représenter>graphiquement une statistique en camembert avec les données {"Marche": 5 ; "Bus": 3 ; "Vélo": 2}
+<Représenter>graphiquement une statistique en barres avec les données {1: 4, 2: 7, 3: 2, 4: 5}
+<Représenter>graphiquement une statistique en camembert avec les données {"Marche": 5, "Bus": 3, "Vélo": 2}
 Les mêmes données, déclarées une fois et réutilisées par leur nom :
 soit sondage un dictionnaire de chaînes de caractères et d'entiers tel que sondage = {
 	"Jeudi": 8 ;
@@ -140,23 +140,23 @@ soit sondage un dictionnaire de chaînes de caractères et d'entiers tel que son
 
 <page suivante>
 Un histogramme à classes, de bornes et d'effectifs déclarés en toutes lettres :
-<Représenter>graphiquement une statistique en histogramme avec les bornes {0 ; 5 ; 10 ; 20} et les effectifs {3 ; 7 ; 2}
-<Représenter>graphiquement une statistique en boîte à moustaches avec les données {2 ; 3 ; 5 ; 7 ; 8 ; 11 ; 13}
+<Représenter>graphiquement une statistique en histogramme avec les bornes (0, 5, 10, 20) et les effectifs (3, 7, 2)
+<Représenter>graphiquement une statistique en boîte à moustaches avec les données (2, 3, 5, 7, 8, 11, 13)
 
 Un nuage de points avec sa droite d'ajustement :
 
-<Représenter>graphiquement une statistique en nuage avec ajustement et les données {(1;2) ; (2;2,8) ; (3;4,1) ; (4;4,9)}
+<Représenter>graphiquement une statistique en nuage avec ajustement et les données ((1 ; 2) ; (2 ; 2,8) ; (3 ; 4,1) ; (4 ; 4,9))
 
 <page suivante>
 Le même nuage, de deux listes déclarées :
-soit jours une liste d'entiers telle que jours = {1 ; 2 ; 3 ; 4}
-soit recettes une liste de décimaux telle que recettes = {2 ; 2,8 ; 4,1 ; 4,9}
+soit jours une liste d'entiers telle que jours = (1, 2, 3, 4)
+soit recettes une liste de décimaux telle que recettes = (2 ; 2,8 ; 4,1 ; 4,9)
 <Représenter>graphiquement une statistique en nuage avec ajustement et avec les abscisses jours et les ordonnées recettes
 
 <h1>Des données lues dans un fichier
 Le fichier « classe.csv », exporté d'un tableur, se charge dans une table :
 soit classe une table telle que classe = <Lire>le fichier "DONNEES/classe.csv"
-<Dresser>un tableau avec les données classe
+<Dresser>un tableau de classe
 
 Une colonne est une série. La note qui manque est écartée, et la réponse le dit :
 
@@ -181,7 +181,7 @@ soit ventes une table telle que ventes = <Interroger>la base de données "DONNEE
 	GROUP BY rayon
 	ORDER BY total DESC
 }
-<Dresser>un tableau avec les données ventes
+<Dresser>un tableau de ventes
 
 <Représenter>graphiquement une statistique en barres avec les données ventes
 
@@ -197,7 +197,7 @@ soit bilan une table telle que bilan = <Interroger>les tables {
 	FROM classe
 	GROUP BY Classe
 }
-<Dresser>un tableau avec les données bilan
+<Dresser>un tableau de bilan
 
 <h1>Lois du lycée, calculées
 <Calculer>la probabilité que X <= 1,96 pour la loi normale d'espérance 0 et d'écart-type 1
@@ -210,8 +210,8 @@ soit bilan une table telle que bilan = <Interroger>les tables {
 <h1>Loi de probabilité
 Les valeurs et les probabilités se donnent en deux lignes ; le tableau se dresse tout seul et la somme des probabilités est vérifiée — une loi qui ne totalise pas 1 est refusée avec le total fautif.
 <Dresser>la loi de probabilité de X {
-	valeurs : [1 ; 2 ; 3]
-	probabilités : [1/6 ; 1/3 ; 1/2]
+	valeurs : (1, 2, 3)
+	probabilités : (1/6, 1/3, 1/2)
 }
 <Calculer>l'espérance de X
 <Calculer>la variance de X
@@ -219,22 +219,22 @@ Les valeurs et les probabilités se donnent en deux lignes ; le tableau se dress
 
 <h1>Variance, écart-type, covariance
 $variance(X)$ est la variance, $écart-type(X)$ l'écart-type,
-$covariance(X; Y)$ la covariance ; l'identité de König-Huygens :
+$covariance(X, Y)$ la covariance ; l'identité de König-Huygens :
 $variance(X) = EE(X^2) - EE(X)^2$
 Et sur les séries statistiques, les trois se calculent :
-<Calculer>la variance de la série 12 ; 15 ; 9 ; 14
-<Calculer>l'écart-type de la série 12 ; 15 ; 9 ; 14
-<Calculer>la variance de la série de valeurs 8 ; 12 ; 15 et d'effectifs 2 ; 5 ; 3
-<Calculer>la covariance des séries 1 ; 2 ; 3 et 2 ; 4 ; 7
+<Calculer>la variance de la série (12, 15, 9, 14)
+<Calculer>l'écart-type de la série (12, 15, 9, 14)
+<Calculer>la variance de la série de valeurs (8, 12, 15) et d'effectifs (2, 5, 3)
+<Calculer>la covariance des séries (1, 2, 3) et (2, 4, 7)
 
 <h1>Lois en notation
-$X$ suit $normale(0; 1)$, la normale centrée réduite ; $N$ suit
+$X$ suit $normale(0, 1)$, la normale centrée réduite ; $N$ suit
 $poisson(lambda)$ avec $PP(N = k) = exp(-lambda) lambda^k / factorielle(k)$ ;
-$S$ suit $binomiale(n; p)$ avec $EE(S) = n p$.
+$S$ suit $binomiale(n, p)$ avec $EE(S) = n p$.
 
 <h1>répartition et densité
-$répartition de(X; x) = PP(X <= x)$ et, pour une loi continue,
-$répartition de(X; x) = intégrale(t=-infini;x) densité de(X; t)$.
+$répartition de(X, x) = PP(X <= x)$ et, pour une loi continue,
+$répartition de(X, x) = intégrale(t=-infini, x) densité de(X, t)$.
 
 <h1>Espérances et écarts-types, en tableau
 <Dresser>un tableau avec une bordure bleu marine {
@@ -260,7 +260,7 @@ Sur 100 personnes interrogées, 42 déclarent utiliser les transports en commun.
 <italique>{Version de démonstration : les saisies sont préremplies pour permettre la lecture intégrale.}
 
 <h1>Lois continues du supérieur, calculées
-<Calculer>la probabilité que X <= 0,5 pour la loi uniforme sur [0 ; 2]
+<Calculer>la probabilité que X <= 0,5 pour la loi uniforme sur [0, 2]
 
 <Calculer>la probabilité que X >= 1 pour la loi exponentielle de paramètre 2
 
@@ -272,15 +272,15 @@ Sur 100 personnes interrogées, 42 déclarent utiliser les transports en commun.
 
 <h1>La loi des grands nombres, illustrée par une boucle
 La fréquence théorique de pile vaut $0,5$ ; l'écart-type de la fréquence observée sur $n$ lancers vaut $1/(2 racine(n))$ — il fond quand $n$ grandit :
-pour n ∈ {100 ; 400 ; 1600 ; 6400} {
-	Pour #n lancers, l'écart-type de la fréquence vaut #{arrondi(1/(2×racine(n)) ; 4)}.
+pour n ∈ {100, 400, 1600, 6400} {
+	Pour #n lancers, l'écart-type de la fréquence vaut #{arrondi(1/(2 racine(n)), 4)}.
 }
 
 <h1>Le théorème central limite, en un cadre
 <Afficher>un cadre avec une bordure bleu marine, un fond bleu Alice, des coins arrondis de 3 mm et un titre {Théorème central limite} {
 	Si $X_1, ..., X_n$ sont indépendantes, de même loi, d'espérance
 	$mu$ et d'écart-type $sigma$, alors la moyenne centrée réduite
-	converge en loi vers $normale(0; 1)$ : c'est ce qui fait de la loi
+	converge en loi vers $normale(0, 1)$ : c'est ce qui fait de la loi
 	normale la loi des erreurs de mesure.
 }
 
@@ -292,12 +292,12 @@ Le quantile gaussien et son cousin de Student se rejoignent quand le nombre de m
 
 <page suivante h1>Les lois à densité
 	Une densité de probabilité est positive et d'intégrale 1 ; l'espérance et la variance s'en déduisent :
-<Étudier>la loi de densité f(x) = 3x^2 sur [0 ; 1]
-<Étudier>la loi de densité f(x) = exp(-x) sur [0 ; +infini]
+<Étudier>la loi de densité f(x) = 3x^2 sur [0, 1]
+<Étudier>la loi de densité f(x) = exp(-x) sur [0, +infini]
 
 <h1>L'ajustement par moindres carrés
 	Une décroissance mesurée s'ajuste à un modèle exponentiel — les paramètres sortent avec leur écart :
-<Ajuster>N(t) = a*exp(b*t) aux données {(0 ; 100) ; (1 ; 61) ; (2 ; 37) ; (3 ; 22) ; (4 ; 14)}
+<Ajuster>N(t) = a exp(b t) aux données ((0, 100), (1, 61), (2, 37), (3, 22), (4, 14))
 
 <h1>La loi normale
 <Tracer>la densité de la loi normale d'espérance 0 et d'écart-type 1
@@ -315,27 +315,27 @@ Estimer un paramètre, trancher entre deux hypothèses : docdg énonce les hypot
 
 <h2>Estimer une moyenne
 Quatre mesures d'une même grandeur ; l'écart-type de la population est inconnu, d'où la loi de Student.
-<Calculer>l'intervalle de confiance à 95 % de la moyenne de la série 12 ; 15 ; 9 ; 14
+<Calculer>l'intervalle de confiance à 95 % de la moyenne de la série (12, 15, 9, 14)
 
 <h2>Tester une valeur de référence
 Une machine doit remplir des flacons de 12 mL. Sur huit flacons prélevés, le volume est-il conforme ?
-<Effectuer>le test de Student de l'hypothèse μ = 12 sur la série 12,3 ; 11,9 ; 12,6 ; 12,1 ; 12,8 ; 12,4 ; 12,2 ; 12,7, au seuil de 5 %
+<Effectuer>le test de Student de l'hypothèse μ = 12 sur la série (12,3 ; 11,9 ; 12,6 ; 12,1 ; 12,8 ; 12,4 ; 12,2 ; 12,7), au seuil de 5 %
 	<remarque>La p-valeur est la probabilité, si H₀ était vraie, d'observer un écart au moins aussi grand. Elle ne mesure pas la probabilité que H₀ soit vraie.
 
 <h2>Comparer deux moyennes
 Deux méthodes de dosage appliquées à des échantillons différents. Le test de Welch ne suppose pas les variances égales.
-<Effectuer>le test de Student d'égalité des moyennes des séries 20,1 ; 22,3 ; 19,8 ; 21,5 ; 20,9 et 23,2 ; 24,1 ; 22,8 ; 25 ; 23,7 ; 24,4
+<Effectuer>le test de Student d'égalité des moyennes des séries (20,1 ; 22,3 ; 19,8 ; 21,5 ; 20,9) et (23,2 ; 24,1 ; 22,8 ; 25 ; 23,7 ; 24,4)
 
 <h2>Un dé est-il équilibré ?
-<Effectuer>le test du khi-deux d'adéquation des effectifs 18 ; 22 ; 20 ; 25 ; 15 ; 20 à la loi uniforme, au seuil de 5 %
+<Effectuer>le test du khi-deux d'adéquation des effectifs (18, 22, 20, 25, 15, 20) à la loi uniforme, au seuil de 5 %
 
 <h2>Deux caractères sont-ils indépendants ?
 Choix d'une option selon la filière, en effectifs :
-<Effectuer>le test du khi-deux d'indépendance du tableau {20 ; 30 ; 25 | 15 ; 25 ; 35}
+<Effectuer>le test du khi-deux d'indépendance du tableau (20, 30, 25 | 15, 25, 35)
 
 <page suivante h2>Les données sont-elles normales ?
 Le test de Student suppose des données issues d'une loi normale ; le test de Shapiro-Wilk recherche un écart à cette hypothèse.
-<Effectuer>le test de normalité de Shapiro-Wilk de la série 12,3 ; 11,9 ; 12,6 ; 12,1 ; 12,8 ; 12,4 ; 12,2 ; 12,7
+<Effectuer>le test de normalité de Shapiro-Wilk de la série (12,3 ; 11,9 ; 12,6 ; 12,1 ; 12,8 ; 12,4 ; 12,2 ; 12,7)
 	<remarque>Ne pas rejeter la normalité n'est pas la démontrer : sur huit valeurs, le test a peu de puissance.
 
 <h1>Analyse de données : la classification
@@ -344,11 +344,11 @@ Regrouper des individus semblables sans classes connues d'avance : c'est la clas
 
 <h2>Les k-moyennes
 On fixe le nombre de groupes ; l'algorithme alterne l'affectation de chaque point au centre le plus proche et le recalcul des centres, jusqu'à stabilité.
-<Tracer>la classification en 3 groupes des points {(0;0) ; (1;0,2) ; (0,3;1) ; (5;5) ; (5,5;4,8) ; (4,9;5,6) ; (9;0) ; (9,5;0,4)}
+<Tracer>la classification en 3 groupes des points {(0 ; 0) ; (1 ; 0,2) ; (0,3 ; 1) ; (5 ; 5) ; (5,5 ; 4,8) ; (4,9 ; 5,6) ; (9 ; 0) ; (9,5 ; 0,4)}
 
 <page suivante h2>La classification ascendante hiérarchique
 On part d'autant de groupes que de points, et l'on fusionne à chaque étape les deux groupes dont l'union augmente le moins l'inertie (critère de Ward). Le dendrogramme garde la trace des fusions ; le couper à une hauteur donne une partition.
-<Tracer>le dendrogramme des points {(0;0) ; (1;0,2) ; (0,3;1) ; (5;5) ; (5,5;4,8) ; (4,9;5,6) ; (9;0) ; (9,5;0,4)} en 3 groupes
+<Tracer>le dendrogramme des points {(0 ; 0) ; (1 ; 0,2) ; (0,3 ; 1) ; (5 ; 5) ; (5,5 ; 4,8) ; (4,9 ; 5,6) ; (9 ; 0) ; (9,5 ; 0,4)} en 3 groupes
 	<remarque>Les deux méthodes retrouvent ici les mêmes groupes ; la grande hauteur de la dernière fusion signale une partition bien marquée.
 
 <h1>Autant de dés que l'on veut

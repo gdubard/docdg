@@ -1,7 +1,7 @@
 document {
 	orientation: portrait;
 	marges: 15;
-	espacements: {0;3;0;3};
+	espacements: {0, 3, 0, 3};
 	script: Georgia;
 	taille: 12;
 	interligne: 1,9;
@@ -45,7 +45,7 @@ soit maison un style défini par <italique au centre>
 
 	Un paragraphe justifié sans césure étire ses blancs interlettres jusqu'à l'invraisemblable dès qu'un mot long se présente en fin de ligne : la ligne précédente se distend, la suivante se resserre, et l'œil perçoit ces irrégularités comme des lézardes verticales qui parcourent la colonne. Les typographes appellent gris typographique cette impression d'ensemble qu'une page donne lorsqu'on la regarde de loin, sans chercher à la lire ; un gris régulier est le signe d'une composition maîtrisée. La césure française répartit les mots incommodes de part et d'autre de la coupure et rend au paragraphe une densité constante. Les mots que la présente démonstration exerce sont volontairement interminables : anticonstitutionnellement, incompréhensiblement, particulièrement, développement, professionnellement, mathématiquement, extraordinairement, vraisemblablement, remarquablement, systématiquement. Chacun d'eux, placé en fin de ligne, se coupe désormais aux endroits que les motifs français autorisent : deux lettres au moins restent avant la coupure, trois au moins la suivent, et jamais un mot composé, un sigle ou un nom propre ne se trouve disloqué.
 
-	Les mathématiques, elles, ne se coupent jamais. La ligne $pgcd(84 ; 60) = 12$ traverse le paragraphe sans qu'aucun trait d'union conditionnel ne vienne s'y glisser, pas davantage que dans $somme(k=1;n) k^2 = (n(n+1)(2n+1))/6$ ; les titres de section, les figures et le code en sont également préservés. La césure est une opération de présentation, appliquée au texte courant et à lui seul, ce qui laisse intacte la sortie canonique du moteur.
+	Les mathématiques, elles, ne se coupent jamais. La ligne $pgcd(84, 60) = 12$ traverse le paragraphe sans qu'aucun trait d'union conditionnel ne vienne s'y glisser, pas davantage que dans $somme(k=1, n) k^2 = (n(n+1)(2n+1))/6$ ; les titres de section, les figures et le code en sont également préservés. La césure est une opération de présentation, appliquée au texte courant et à lui seul, ce qui laisse intacte la sortie canonique du moteur.
 
 <page suivante h2>Les veuves et les orphelines
 
@@ -121,4 +121,4 @@ soit maison un style défini par <italique au centre>
 
 <h2>Comparer avec la version précédente
 
-	Pour observer ce que ces réglages apportent, il suffit de les désactiver un à un dans le bloc d'en-tête. Écrire <italique>{césure: non} rend au texte ses blancs interlettres irréguliers. Porter <italique>{orphelines} et <italique>{veuves} à 1 autorise de nouveau les lignes isolées. Écrire <italique>{insécable} à la place de <italique>{sécable}, ou n'écrire ni l'un ni l'autre, rend au cadre et au tableau leur unité, et le blanc reparaît au bas des pages. Chaque réglage se juge ainsi par comparaison directe, sur ce même document.
+	Pour observer ce que ces réglages apportent, il suffit de les désactiver un à un dans le bloc d'entête. Écrire <italique>{césure: non} rend au texte ses blancs interlettres irréguliers. Porter <italique>{orphelines} et <italique>{veuves} à 1 autorise de nouveau les lignes isolées. Écrire <italique>{insécable} à la place de <italique>{sécable}, ou n'écrire ni l'un ni l'autre, rend au cadre et au tableau leur unité, et le blanc reparaît au bas des pages. Chaque réglage se juge ainsi par comparaison directe, sur ce même document.

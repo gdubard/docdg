@@ -1,0 +1,272 @@
+document {
+	orientation: paysage;
+	marges: 8;
+	espacements: 2;
+	taille: 9;
+	interligne: 1,15;
+	césure: non;
+}
+
+soit bandeau un style défini par <blanc gras 16 pt>
+soit titre_page un style défini par <bleu marine gras 16 pt>
+soit chiffre_cle un style défini par <bleu marine gras 18 pt au centre>
+soit legende un style défini par <gris foncé 8 pt au centre>
+soit rubrique un style défini par <bleu marine gras 10 pt>
+soit filtres un style défini par <bleu marine gras 11 pt>
+
+soit ventes une table telle que ventes = <Lire>le fichier "DONNEES/ventes_reseau.csv"
+soit magasins une table telle que magasins = <Lire>le fichier "DONNEES/magasins.csv"
+soit objectifs une table telle que objectifs = <Lire>le fichier "DONNEES/objectifs.csv"
+
+<filtres>{Filtres du tableau de bord} — chaque valeur en bleu se change d'un clic, et tout le rapport suit aussitôt.
+soit filtre_région ∈ {"Toutes", "Auvergne-Rhône-Alpes", "Île-de-France", "Occitanie", "Hauts-de-France"} tel que filtre_région = <Saisir>avec une liste déroulante {Région ?}
+soit filtre_canal ∈ {"Tous", "Magasin", "Retrait", "Web"} tel que filtre_canal = <Saisir>avec des boutons d'option {Canal ?}
+soit filtre_catégorie ∈ {"Toutes", "Cartables", "Écriture", "Géométrie", "Papeterie"} tel que filtre_catégorie = <Saisir>avec une liste déroulante {Catégorie ?}
+soit période_choisie ∈ {"année entière", "1er semestre", "2d semestre", "1er trimestre", "2e trimestre", "3e trimestre", "4e trimestre"} tel que période_choisie = <Saisir>avec une liste déroulante {Période ?}
+soit mesure ∈ {"chiffre d'affaires", "marge brute"} tel que mesure = <Saisir>avec des boutons d'option {Mesure des graphiques ?}
+soit rangs ∈ ⟦3, 8⟧ tel que rangs = <Saisir>avec un curseur {Magasins au palmarès ?}
+soit tolérance ∈ ⟦0, 20⟧ tel que tolérance = <Saisir>avec un curseur {Tolérance sous l'objectif en points ?}
+soit analyse ∈ 𝔹 tel que analyse = <Saisir>avec des boutons d'option {Page d'analyse détaillée ?}
+
+soit seuil ∈ ℕ tel que seuil = 100 − tolérance
+soit début ∈ ℕ tel que début = selon la valeur de période_choisie {
+	"2d semestre", "3e trimestre" { 7 }
+	"2e trimestre" { 4 }
+	"4e trimestre" { 10 }
+	sinon { 1 }
+}
+soit fin ∈ ℕ tel que fin = si période_choisie = "1er trimestre" { 3 } sinon si période_choisie = "1er semestre" ou période_choisie = "2e trimestre" { 6 } sinon si période_choisie = "3e trimestre" { 9 } sinon { 12 }
+soit durée ∈ ℕ tel que durée = fin − début + 1
+
+soit lignes une table telle que lignes = <Interroger>ventes {
+	avec Magasin, Ville, Région, Surface, Canal, Catégorie, Commandes, CA, Marge,
+		mois_n = mois(Mois),
+		libelle = selon la valeur de mois(Mois) { 1 { "janv." } 2 { "févr." } 3 { "mars" } 4 { "avr." } 5 { "mai" } 6 { "juin" } 7 { "juil." } 8 { "août" } 9 { "sept." } 10 { "oct." } 11 { "nov." } 12 { "déc." } }
+		et valeur = si #mesure = "marge brute" { Marge } sinon { CA }
+	joindre magasins sur Magasin
+	où mois(Mois) ∈ [#début, #fin]
+}
+soit noms une table telle que noms = <Interroger>lignes {
+	avec mois_n et libelle, sans doublons
+	trier par mois_n
+}
+soit période une chaîne de caractères telle que période = "de " + noms["libelle", 1] + " à " + noms["libelle", durée]
+soit selection une table telle que selection = <Interroger>lignes {
+	où (#filtre_région = "Toutes" ou Région = #filtre_région)
+		et (#filtre_canal = "Tous" ou Canal = #filtre_canal)
+		et (#filtre_catégorie = "Toutes" ou Catégorie = #filtre_catégorie)
+}
+soit indicateurs une table telle que indicateurs = <Interroger>selection {
+	avec chiffre_k = arrondi(somme(CA) ÷ 1000, 0), marge_k = arrondi(somme(Marge) ÷ 1000, 0),
+		taux = arrondi(100 × somme(Marge) ÷ somme(CA), 1), nb_commandes = somme(Commandes),
+		panier = arrondi(somme(CA) ÷ somme(Commandes), 2) et chiffre_brut = somme(CA)
+}
+soit reseau une table telle que reseau = <Interroger>lignes {
+	avec chiffre_brut = somme(CA)
+}
+soit realise une table telle que realise = <Interroger>lignes {
+	avec Région et chiffre = somme(CA)
+	où #filtre_région = "Toutes" ou Région = #filtre_région
+	regrouper par Région
+}
+soit atteinte une table telle que atteinte = <Interroger>realise {
+	avec Région, chiffre_k = chiffre ÷ 1000, objectif_k = Objectif × #durée ÷ 12 ÷ 1000,
+		taux_atteinte = chiffre ÷ (Objectif × #durée ÷ 12)
+		et alerte = si chiffre ÷ (Objectif × #durée ÷ 12) < #seuil ÷ 100 { "▼ sous le seuil" } sinon { "▲ au-dessus" }
+	joindre objectifs sur Région
+	trier par taux_atteinte décroissant
+}
+soit global une table telle que global = <Interroger>atteinte {
+	avec taux_global = arrondi(100 × somme(chiffre_k) ÷ somme(objectif_k), 1)
+}
+soit par_mois une table telle que par_mois = <Interroger>selection {
+	avec mois_n, libelle et valeur_k = arrondi(somme(valeur) ÷ 1000, 0)
+	regrouper par mois_n et libelle
+	trier par mois_n
+}
+soit mensuel une table telle que mensuel = <Interroger>par_mois {
+	avec libelle et valeur_k
+}
+soit canaux une table telle que canaux = <Interroger>lignes {
+	avec Canal et valeur_k = arrondi(somme(valeur) ÷ 1000, 0)
+	où (#filtre_région = "Toutes" ou Région = #filtre_région)
+		et (#filtre_catégorie = "Toutes" ou Catégorie = #filtre_catégorie)
+	regrouper par Canal
+	trier par valeur_k décroissant
+}
+soit cumul une table telle que cumul = <Interroger>selection {
+	avec Ville, Surface, valeur_k = somme(valeur) ÷ 1000, par_m2 = somme(valeur) ÷ Surface
+		et taux_marge = somme(Marge) ÷ somme(CA)
+	regrouper par Ville et Surface
+}
+soit classement une table telle que classement = <Interroger>cumul {
+	avec toutes les colonnes et rang_v = rang(valeur_k décroissante)
+}
+soit palmares une table telle que palmares = <Interroger>classement {
+	avec Ville, valeur_k, par_m2 et taux_marge
+	où rang_v ⩽ #rangs
+	trier par valeur_k décroissant
+}
+
+soit taux_global ∈ 𝔻 tel que taux_global = global["taux_global", 1]
+soit position une chaîne de caractères telle que position = si taux_global ⩾ seuil { "au-dessus" } sinon { "en dessous" }
+soit sujet une chaîne de caractères telle que sujet = si filtre_région vaut "Toutes" { atteinte["Région", 1] + " présente le meilleur taux d'atteinte, et le réseau" } sinon { filtre_région }
+
+<Afficher>une grille avec un écart de 2,5 mm {
+	<max>	<max>	<max>	<max>	<max>	<max>
+	<min>	titre	titre	titre	titre	titre	titre
+	<min>	k1	k2	k3	k4	k5	k6
+	<min>	mois	mois	mois	mois	canal	canal
+
+	titre : au milieu, à gauche, avec un fond bleu marine {
+		<bandeau>{Tableau de bord commercial — réseau Plume & Compas, exercice 2026}
+		<blanc 8 pt>{Périmètre : #filtre_région · canal #filtre_canal · catégorie #filtre_catégorie · #période · graphiques en #mesure · #{longueur(selection)} lignes retenues sur #{longueur(ventes)} — données fictives}
+	}
+	k1 : au centre, avec un fond bleu Alice et une bordure bleu marine {
+		<chiffre_cle>{#{indicateurs["chiffre_k", 1]} k€}
+		<legende>{chiffre d'affaires, #{arrondi(100 × indicateurs["chiffre_brut", 1] ÷ reseau["chiffre_brut", 1], 1)} % du réseau}
+	}
+	k2 : au centre, avec un fond bleu Alice et une bordure bleu marine {
+		<chiffre_cle>{#{indicateurs["marge_k", 1]} k€}
+		<legende>{marge brute, soit #{indicateurs["taux", 1]} %}
+	}
+	k3 : au centre, avec un fond bleu Alice et une bordure bleu marine {
+		<chiffre_cle>{#{indicateurs["nb_commandes", 1]}}
+		<legende>{commandes}
+	}
+	k4 : au centre, avec un fond bleu Alice et une bordure bleu marine {
+		<chiffre_cle>{#{indicateurs["panier", 1]} €}
+		<legende>{panier moyen}
+	}
+	k5 : au centre, avec un fond miel et une bordure orange foncé {
+		<chiffre_cle>{#{global["taux_global", 1]} %}
+		<legende>{de l'objectif sur #durée mois, tous canaux et catégories}
+	}
+	k6 : au centre, avec un fond bleu Alice et une bordure bleu marine {
+		<chiffre_cle>{#{longueur(cumul)}}
+		<legende>{magasins dans le périmètre}
+	}
+	mois : en haut, au centre, avec une bordure gris clair {
+		<rubrique>{Par mois, en milliers d'euros — #mesure}
+
+		<Représenter>graphiquement une statistique en barres avec les données mensuel
+	}
+	canal : en haut, au centre, avec une bordure gris clair {
+		<rubrique>{Par canal, tous canaux confondus — #mesure}
+
+		<Représenter>graphiquement une statistique en camembert avec les données canaux
+	}
+}
+
+<page suivante>
+
+<titre_page>{Objectifs et magasins — #filtre_région · canal #filtre_canal · catégorie #filtre_catégorie · #période}
+
+<rubrique>{Réalisé et objectif au prorata de la période, en milliers d'euros — alerte sous #seuil %}
+<Dresser>un tableau d'atteinte {
+	"chiffre_k" intitulée "Réalisé (k€)"
+	"objectif_k" intitulée "Objectif (k€)"
+	"taux_atteinte" intitulée "Atteinte"
+	"alerte" intitulée "Seuil"
+	"chiffre_k" et "objectif_k" sans décimale
+	"taux_atteinte" en pourcentage
+	"taux_atteinte" en vert foncé à partir de 1
+	le total de "chiffre_k" et "objectif_k"
+}
+Les montants sont arrondis au millier d'euros et les pourcentages au dixième, chacun indépendamment : un total peut différer d'une unité de la somme des valeurs affichées, et des parts de 100 % peuvent totaliser 99,9 % ou 100,1 %. Les indicateurs se calculent sur les valeurs exactes.
+
+<rubrique>{À retenir.} Sur #durée mois, le périmètre réalise #{indicateurs["chiffre_k", 1]} k€ de chiffre d'affaires et #{indicateurs["taux", 1]} % de marge. #sujet atteint #taux_global % de son objectif, #position du seuil d'alerte de #seuil %. En #mesure, #{palmares["Ville", 1]} arrive en tête.
+
+<rubrique>{Les #{min(rangs, longueur(cumul))} premiers magasins — #mesure}
+Cliquer sur un intitulé pour trier, sur la loupe pour filtrer les magasins. Ces actions ne modifient ni les indicateurs ni les graphiques du rapport.
+<Dresser>un tableau insécable de palmares avec tri et filtre {
+	"Ville" intitulée "Magasin"
+	"valeur_k" intitulée "Montant (k€)"
+	"par_m2" intitulée "Au m²"
+	"taux_marge" intitulée "Taux de marge"
+	"valeur_k" et "par_m2" sans décimale
+	"taux_marge" en pourcentage
+	"par_m2" avec l'unité "€"
+}
+
+si analyse {
+	<page suivante>
+
+	soit croise une table telle que croise = <Interroger>selection {
+		avec Canal, Catégorie et valeur_k = valeur ÷ 1000
+	}
+	soit canal_categorie une table telle que canal_categorie = <Croiser>les colonnes "Catégorie" et "Canal" de la table croise avec la somme de "valeur_k" et les totaux
+	soit marges une table telle que marges = <Interroger>selection {
+		avec Catégorie, taux = somme(Marge) ÷ somme(CA), panier = somme(CA) ÷ somme(Commandes)
+		regrouper par Catégorie
+		trier par taux décroissant
+	}
+	soit total_mois une table telle que total_mois = <Interroger>lignes {
+		avec mois_n, libelle et chiffre_mois = somme(CA)
+		où (#filtre_région = "Toutes" ou Région = #filtre_région)
+			et (#filtre_catégorie = "Toutes" ou Catégorie = #filtre_catégorie)
+		regrouper par mois_n et libelle
+	}
+	soit web_mois une table telle que web_mois = <Interroger>lignes {
+		avec mois_n et web = somme(CA)
+		où Canal = "Web"
+			et (#filtre_région = "Toutes" ou Région = #filtre_région)
+			et (#filtre_catégorie = "Toutes" ou Catégorie = #filtre_catégorie)
+		regrouper par mois_n
+	}
+	soit web une table telle que web = <Interroger>web_mois {
+		avec libelle et part_web = arrondi(100 × web ÷ chiffre_mois, 1)
+		joindre total_mois sur mois_n
+		trier par mois_n
+	}
+	soit surfaces une table telle que surfaces = <Interroger>cumul {
+		avec Surface et montant_k = arrondi(valeur_k, 0)
+	}
+	soit lignes_marge une table telle que lignes_marge = <Interroger>selection {
+		avec taux = arrondi(100 × Marge ÷ CA, 1)
+	}
+
+	<Afficher>une grille avec un écart de 2,5 mm {
+		<max>	<max>	<max>
+		<min>	titre	titre	titre
+		<min>	croise	croise	marges
+		<min>	web	surface	dispersion
+		<min>	lecture	lecture	lecture
+
+		titre : au milieu, à gauche, avec un fond bleu marine {
+			<bandeau>{Analyse détaillée — #filtre_région · canal #filtre_canal · catégorie #filtre_catégorie}
+		}
+		croise : en haut, à gauche, avec une bordure gris clair {
+			<rubrique>{Par catégorie et par canal, en milliers d'euros — #mesure}
+			<Dresser>un tableau de canal_categorie {
+				toutes les colonnes sans décimale
+			}
+		}
+		marges : en haut, à gauche, avec une bordure gris clair {
+			<rubrique>{Taux de marge et panier par catégorie}
+			<Dresser>un tableau de marges {
+				"taux" intitulée "Taux de marge" et en pourcentage
+				"panier" intitulée "Panier moyen" et en euros
+				"taux" en vert foncé à partir de 0,45 et en rouge sous 0,35
+			}
+		}
+		web : en haut, au centre, avec une bordure gris clair {
+			<rubrique>{Part du web dans le chiffre du mois, en %}
+
+			<Représenter>graphiquement une statistique en barres avec les données web
+		}
+		surface : en haut, au centre, avec une bordure gris clair {
+			<rubrique>{Selon la surface (m²), par magasin, en milliers d'euros — #mesure}
+
+			<Représenter>graphiquement une statistique en nuage avec ajustement et avec les abscisses surfaces["Surface"] et les ordonnées surfaces["montant_k"]
+		}
+		dispersion : en haut, au centre, avec une bordure gris clair {
+			<rubrique>{Taux de marge des #{longueur(lignes_marge)} lignes, en %}
+
+			<Représenter>graphiquement une statistique en boîte à moustaches avec les données lignes_marge["taux"]
+		}
+		lecture : en haut, à gauche, avec un fond gris perle {
+			<rubrique>{À retenir.} Le web représente #{web["part_web", 1]} % du chiffre au premier mois de la période et #{web["part_web", longueur(web)]} % au dernier. #{marges["Catégorie", 1]} dégage le meilleur taux de marge. Le nuage et son ajustement illustrent la relation entre la surface et le montant, sans établir de causalité.
+		}
+	}
+}
