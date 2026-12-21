@@ -73,9 +73,8 @@ La mise en page ne dépend jamais de l'affichage : le PDF est identique au rendu
   jamais une réponse validée.
 - **Le rendu se retrouve aussi d'une session à l'autre, grâce au cache
   persistant**. Chaque archive possède un identifiant à quatre chiffres,
-  constitué du numéro de version et du numéro d'archive. Pour la DCL14 de
-  la version 4.3, cet identifiant est `4314`, intégré à l'exécutable et
-  visible dans le titre de la fenêtre. Sur macOS, dans
+  constitué du numéro de version et du numéro d'archive, intégré à
+  l'exécutable et visible dans le titre de la fenêtre. Sur macOS, dans
   `~/Library/Application Support/DocDG/`, le dossier `reponses/` contient
   les JSON des réponses. Le dossier `cache-typst/` contient, pour chaque
   document mis en cache, la source Typst `document.typ`, les ressources
@@ -102,7 +101,6 @@ La mise en page ne dépend jamais de l'affichage : le PDF est identique au rendu
   champ en attente, s'il en existe. Les fichiers de réponses et les rendus
   en cache sont locaux et non chiffrés. Un déplacement, un renommage ou
   une modification des déclarations de saisie peut interrompre la reprise.
-  Les [règles détaillées](docs/regles.html) décrivent ces comportements.
 - **Un refus s'écrit dans la page** : sous le champ, en rouge, sur sa propre
   ligne — le texte qui suit se décale au lieu d'être recouvert. Une réponse qui
   ferait naître une erreur plus loin (`x = 2` devant `1/(x − 2)`) est refusée
