@@ -39,7 +39,7 @@ Intégrales en forme close, impropres avec nature et valeur, équivalents en un 
 <Calculer>le projeté orthogonal de a sur b
 ```
 
-$\mathrm{Ker}$ et $\mathrm{Im}$ en $\mathrm{Vect}(\dots)$, $\chi_M$ factorisé, $\pi_M$ vérifié par annulation, trigonalisation $M = PTP^{-1}$ (avec signalement quand $T$ est en fait diagonale), Gram-Schmidt exact en dimension quelconque. Pour une matrice, `la norme de A` est la norme de Frobenius, calculée sur tous les coefficients ; les normes subordonnées 1 et ∞ sont définies dans [Notations du supérieur](docs/NOTATIONS_SUPERIEUR.md).
+$\mathrm{Ker}$ et $\mathrm{Im}$ en $\mathrm{Vect}(\dots)$, $\chi_M$ factorisé, $\pi_M$ vérifié par annulation, trigonalisation $M = PTP^{-1}$ (avec signalement quand $T$ est en fait diagonale), Gram-Schmidt exact en dimension quelconque. Pour une matrice, `la norme de A` est la norme de Frobenius, calculée sur tous les coefficients ; les normes subordonnées 1 et ∞ sont respectivement la plus grande somme des modules sur une colonne et sur une ligne.
 
 ```docdg
 <Effectuer>la division euclidienne de X^3 + 2X - 1 par X^2 + 1
@@ -374,31 +374,31 @@ Pour illustrer la loi des grands nombres, la commande suivante affiche l'évolut
 <Étudier>l'estimation de π par Monte-Carlo avec 10 000 points et la graine 42
 ```
 
-La documentation détaillée, les cinq lois simulables et l’estimation de π figurent dans [`docs/STATISTIQUES_PROBABILITES_S1.md`](docs/STATISTIQUES_PROBABILITES_S1.md) et le recueil `exemples/probabilites.txt`. Une simulation est un outil d'exploration, non une démonstration de convergence.
+Les simulations de lois et l’estimation de π figurent dans le recueil `exemples/probabilites.txt`. Une simulation est un outil d'exploration, non une démonstration de convergence.
 
 ## Inférence statistique
 
-Les estimateurs, l’intervalle de Wilson, le bootstrap percentile de la médiane, les tests exacts de proportion, de Fisher, de Mann–Whitney et de Wilcoxon se trouvent dans `exemples/statistiques.txt`. Les hypothèses et limites sont détaillées dans `docs/STATISTIQUES_INFERENCE_S2.md`.
+Les estimateurs, l’intervalle de Wilson, le bootstrap percentile de la médiane, les tests exacts de proportion, de Fisher, de Mann–Whitney et de Wilcoxon se trouvent dans `exemples/statistiques.txt`.
 
 ### Statistiques multivariées
 
-DocDG propose la régression linéaire multiple avec diagnostics des résidus et des points influents, l'ACP centrée-réduite par SVD et l'analyse de variance (ANOVA) à un facteur. Les commandes en français, les hypothèses d'application, les limites numériques et les exemples sont décrits dans [`docs/STATISTIQUES_MULTIVARIEES_S3.md`](docs/STATISTIQUES_MULTIVARIEES_S3.md). Les démonstrations correspondantes figurent dans `exemples/statistiques.txt`.
+DocDG propose la régression linéaire multiple avec diagnostics des résidus et des points influents, l'ACP centrée-réduite par SVD et l'analyse de variance (ANOVA) à un facteur. Les commandes en français et les démonstrations correspondantes figurent dans `exemples/statistiques.txt`.
 
-### Probabilités et statistiques avancées · S4
+### Probabilités et statistiques avancées
 
-Le [guide S4](docs/STATISTIQUES_PROBABILITES_S4.md) propose de distinguer loi stationnaire et convergence, de comparer les estimateurs de variance et de prévoir deux trimestres après ajustement d’une tendance saisonnière.
+Pour un TD, distinguer loi stationnaire et convergence, comparer les estimateurs de variance et prévoir deux trimestres après ajustement d’une tendance saisonnière.
 
-### Lois et description des séries · S5
+### Lois et description des séries
 
-Pour un TD de L1–L2, faire comparer deux plans de tirage, avec et sans remise, dans `probabilites.txt`. Dans `statistiques.txt`, relier le 90e centile au rang d’une observation, puis reconstruire la courbe de Lorenz et son indice de Gini à partir de quatre montants. [Guide de syntaxe et de calcul S5](docs/LOIS_ET_DESCRIPTION_S5.md).
+Pour un TD de L1–L2, faire comparer deux plans de tirage, avec et sans remise, dans `probabilites.txt`. Dans `statistiques.txt`, relier le 90e centile au rang d’une observation, puis reconstruire la courbe de Lorenz et son indice de Gini à partir de quatre montants.
 
-### Inférence et prévision · S6
+### Inférence et prévision
 
-Pour un TD, estimer les ventes à prix et promotion fixés, puis expliquer pourquoi prévoir un nouveau magasin donne une fourchette plus large qu’estimer une moyenne. Un second exercice porte sur le nombre de magasins à inclure dans une future étude de marge. [Commandes, hypothèses et exemples S6](docs/TESTS_ET_MODELES_S6.md).
+Pour un TD, estimer les ventes à prix et promotion fixés, puis expliquer pourquoi prévoir un nouveau magasin donne une fourchette plus large qu’estimer une moyenne. Un second exercice porte sur le nombre de magasins à inclure dans une future étude de marge.
 
-### Couples, Markov et estimation · S7
+### Couples, Markov et estimation
 
-Un TD met en regard la somme de deux achats dépendants et la convolution sous indépendance avec les mêmes lois marginales. [Commandes, conventions et exemples](docs/PROBABILITES_ESTIMATION_S7.md).
+Un TD met en regard la somme de deux achats dépendants et la convolution sous indépendance avec les mêmes lois marginales.
 
 ## Informatique : bases de données et analyse de données
 
