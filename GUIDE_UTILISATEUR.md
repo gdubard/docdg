@@ -3,7 +3,7 @@
 Ce guide accompagne l'application distribuée. La documentation détaillée se trouve dans
 le [manuel](README.md) et dans les manuels [École](Ecole.md), [Collège](College.md),
 [Lycée](Lycee.md), [Licence](Licence.md) et [Master et agrégation](MasterAgregation.md) ;
-l'interface est décrite dans [L'interface](docs/INTERFACE.md). La
+l'interface est décrite dans [Le classeur de saisie](README.md#%EF%B8%8F-le-classeur-de-saisie). La
 licence de l'application figure dans le [contrat de licence](CLUF.md).
 
 ## Ouvrir un exemple
@@ -137,8 +137,6 @@ n ← 13
 Les constructions `<Soit>A(1, 2) un point` (énoncé mathématique) et `soit n ∈ ℕ tel que n = 12` (déclaration algorithmique) sont différentes. Les deux ne se mélangent pas : chaque notion s'écrit sous la forme que montrent les exemples de ce guide, même quand une autre graphie passerait par endroits.
 
 **Prose et algorithme.** `soit $x = 2$ ou $x = -2$.`, `pour cette raison, le résultat est vrai.` et `selon la valeur de $x$, le signe change.` sont des phrases affichées sans avertissement. `Soit` avec une majuscule reste également du texte. Une instruction complète et conforme, comme `soit n ∈ ℕ tel que n = 12`, est exécutée. Les erreurs de calcul et de valeur d'une instruction reconnue restent signalées à leur emplacement.
-
-Référence normative : [`docs/TYPAGE_OBLIGATOIRE.md`](docs/TYPAGE_OBLIGATOIRE.md).
 
 ## Ce que disent les délimiteurs
 
@@ -474,9 +472,9 @@ moteur Python embarqué et son initialisation. Les fichiers du dossier
 
 ## Ce qui est garanti
 
-Les conventions de notation et de typage sont fixées par les
-[contrats de notation](docs/NOTATIONS_SUPERIEUR.md) et le
-[typage obligatoire](docs/TYPAGE_OBLIGATOIRE.md). Les tournures garanties sont
+Les conventions de notation et de typage sont celles de ce guide : voir
+[Une notion, une écriture canonique](#une-notion-une-écriture-canonique) et
+[Le typage est obligatoire](#le-typage-est-obligatoire). Les tournures garanties sont
 celles des exemples du dossier `exemples/`, des blocs de code des manuels et des
 choix des rubans : chacune se compose telle quelle et donne le résultat décrit.
 
@@ -489,27 +487,27 @@ Les fichiers `exemples/statistiques.txt` et `exemples/probabilites.txt` peuvent 
 
 ## Estimation et tests statistiques
 
-Le domaine Probabilités et statistique du ruban **Mathématiques** propose désormais six modèles d’estimation et d’inférence pour le supérieur. Ouvrez `exemples/statistiques.txt` pour comparer les résultats ; le texte rédigé est libre, les valeurs littérales dans le code restent entre guillemets. Référence : [inférence statistique](docs/STATISTIQUES_INFERENCE_S2.md).
+Le domaine Probabilités et statistique du ruban **Mathématiques** propose six modèles d’estimation et d’inférence pour le supérieur. Ouvrez `exemples/statistiques.txt` pour comparer les résultats ; le texte rédigé est libre, les valeurs littérales dans le code restent entre guillemets.
 
 ### Statistiques multivariées
 
-DocDG propose la régression linéaire multiple avec diagnostics des résidus et des points influents, l'ACP centrée-réduite par SVD et l'analyse de variance (ANOVA) à un facteur. Les commandes en français, les hypothèses d'application, les limites numériques et les exemples sont décrits dans le guide [régression, ACP, ANOVA](docs/STATISTIQUES_MULTIVARIEES_S3.md). Les démonstrations correspondantes figurent dans `exemples/statistiques.txt`.
+DocDG propose la régression linéaire multiple avec diagnostics des résidus et des points influents, l'ACP centrée-réduite par SVD et l'analyse de variance (ANOVA) à un facteur. Les commandes en français et les démonstrations correspondantes figurent dans `exemples/statistiques.txt`.
 
 ### Probabilités et statistiques avancées
 
-Ouvrir `exemples/probabilites.txt` pour les classes et les lois stationnaires d’une chaîne de Markov. Dans `exemples/statistiques.txt`, deux chapitres traitent de l’estimation par maximum de vraisemblance et d’une activité trimestrielle. Les modèles se trouvent sous **Étudier** et **Calculer**. Voir le guide [chaînes de Markov, vraisemblance et séries chronologiques](docs/STATISTIQUES_PROBABILITES_S4.md).
+Ouvrir `exemples/probabilites.txt` pour les classes et les lois stationnaires d’une chaîne de Markov. Dans `exemples/statistiques.txt`, deux chapitres traitent de l’estimation par maximum de vraisemblance et d’une activité trimestrielle. Les modèles se trouvent sous **Étudier** et **Calculer**.
 
 ### Lois et description des séries
 
-Dans le ruban **Mathématiques** du niveau **Supérieur**, ouvrir le domaine **Probabilités et statistique**. Les verbes **Calculer**, **Déterminer**, **Tracer**, **Étudier** et **Représenter** donnent accès à ces modèles. Les pages « Lois discrètes et plans de tirage » et « Rangs, dispersion relative et forme » dans les deux recueils en montrent l’usage. [Guide de syntaxe et de calcul](docs/LOIS_ET_DESCRIPTION_S5.md).
+Dans le ruban **Mathématiques** du niveau **Supérieur**, ouvrir le domaine **Probabilités et statistique**. Les verbes **Calculer**, **Déterminer**, **Tracer**, **Étudier** et **Représenter** donnent accès à ces modèles. Les pages « Lois discrètes et plans de tirage » et « Rangs, dispersion relative et forme » dans les deux recueils en montrent l’usage.
 
 ### Inférence et prévision
 
-Dans Mathématiques au niveau Supérieur, les verbes Effectuer, Calculer, Déterminer et Étudier donnent accès aux tests et aux modèles de prévision. Le chapitre « Étude économique sur douze magasins » reprend le cycle complet, depuis la lecture du CSV jusqu’à la prévision des ventes. [Commandes, hypothèses et exemples](docs/TESTS_ET_MODELES_S6.md).
+Dans Mathématiques au niveau Supérieur, les verbes Effectuer, Calculer, Déterminer et Étudier donnent accès aux tests et aux modèles de prévision. Le chapitre « Étude économique sur douze magasins » reprend le cycle complet, depuis la lecture du CSV jusqu’à la prévision des ventes.
 
 ### Couples, Markov et estimation
 
-Les cas « Deux produits dans un panier » et « De la réflexion à l’achat » se trouvent dans le recueil de probabilités. Les calculs d’estimation et de risque se trouvent dans le recueil de statistiques. [Commandes, conventions et exemples](docs/PROBABILITES_ESTIMATION_S7.md).
+Les cas « Deux produits dans un panier » et « De la réflexion à l’achat » se trouvent dans le recueil de probabilités. Les calculs d’estimation et de risque se trouvent dans le recueil de statistiques.
 
 Dans le ruban **Actions**, choisir la matière et le niveau avant le verbe et le domaine. Si le choix comporte plus de 17 objets, les boutons Précédente et Suivante donnent accès aux autres pages. Changer de domaine ou de filtre ramène à la première page.
 
