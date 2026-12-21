@@ -24,7 +24,7 @@ La page 16 de « Cap sur la bouée » permet de trier, filtrer et parcourir les 
 
 La matrice identité rejoint Calcul matriciel → algèbre. Le catalogue et le manifeste conservent les 1 231 choix. Lors des modifications incrémentales, les bornes du suffixe commun respectent les deux chaînes UTF-8, y compris si deux symboles distincts partagent des octets de fin. Le script de vérification contrôle les deux régressions et les domaines des champs de la vitrine.
 
-Le nouveau document « Cap sur la bouée » et son PDF de référence proposaient 18 pages en paysage. Le parcours de démonstration est décrit dans LIRE-DCL10.md.
+Le nouveau document « Cap sur la bouée » et son PDF de référence proposaient 18 pages en paysage.
 
 ## 4.3 — DCL10 du 19 décembre 2026
 
@@ -32,7 +32,7 @@ Les déclarations de matrices entre crochets et l’insertion de l’appartenanc
 
 ## 4.3 — DCL8 du 19 décembre 2026
 
-La lecture des ensembles en prose évite les copies successives des produits. La comparaison historique reconnaît les ensembles décorés isolés. Les tests partagent le même inventaire de 272 formules. Les 29 PDF sont actualisés. Comparer-Mac.command utilise un seul dossier Cargo. Voir LIRE-DCL8.md.
+La lecture des ensembles en prose évite les copies successives des produits. La comparaison historique reconnaît les ensembles décorés isolés. Les tests partagent le même inventaire de 272 formules. Les 29 PDF sont actualisés. Comparer-Mac.command utilise un seul dossier Cargo.
 
 ## 4.3 — Matrices en ligne, graphie des ensembles (19 décembre 2026, nuit)
 
@@ -198,7 +198,7 @@ La lecture des ensembles en prose évite les copies successives des produits. La
 
 ## 4.3 — Audit de la RC4
 
-L'audit prépublication de la RC4 et la suite donnée à chaque constat : [docs/AUDIT_RC4_4_3.md](docs/AUDIT_RC4_4_3.md). Pour la première fois, le moteur et l'application ont été compilés et leurs essais exécutés pendant l'audit.
+Audit prépublication de la RC4 et suite donnée à chaque constat. Pour la première fois, le moteur et l'application ont été compilés et leurs essais exécutés pendant l'audit.
 
 **La loi normale, une seule lecture.** Le second paramètre est la variance partout : `X ∼ 𝒩(0, 4)`, `la loi normale(0, 4)` et `la loi normale de paramètres 0 et 4` dans une action, `$normale(0, 4)$` dans une formule désignent la même loi, d'écart-type 2. Les actions lisaient jusqu'ici l'écart-type, et la formule l'élevait au carré à l'affichage ; `$normale(mu, sigma^2)$` s'écrit désormais comme il s'affiche. `d'écart-type 2` et `de variance 4` nomment toujours leur paramètre.
 
@@ -224,7 +224,7 @@ L'audit prépublication de la RC4 et la suite donnée à chaque constat : [docs/
 
 ## 4.3 — Audit de la RC3
 
-L'audit prépublication de la RC3 et la suite donnée à chaque constat : [docs/AUDIT_RC3_4_3.md](docs/AUDIT_RC3_4_3.md).
+Audit prépublication de la RC3 et suite donnée à chaque constat.
 
 **ℤ² et ℤ × ℤ, un seul ensemble.** Comme en mathématiques, Eⁿ abrège E × … × E : un produit de facteurs identiques est la puissance correspondante, partout — déclaration, paramètre, valeur renvoyée, p-uplet homogène `(un entier, un entier)`. Ses éléments s'additionnent, se multiplient par un nombre et par une matrice, et s'affichent en colonne (on identifie 𝕂ⁿ à ℳₙ,₁(𝕂)). Un produit de facteurs distincts, `ℤ × ℚ`, désigne toujours des p-uplets.
 
@@ -252,7 +252,7 @@ L'audit prépublication de la RC3 et la suite donnée à chaque constat : [docs/
 
 ## 4.3 — Audit de la RC2
 
-L'audit prépublication de la RC2 et la suite donnée à chaque constat : [docs/AUDIT_RC2_4_3.md](docs/AUDIT_RC2_4_3.md).
+Audit prépublication de la RC2 et suite donnée à chaque constat.
 
 **Qualification.** Les vérificateurs S3 à S7 ne comptent plus les exemples : ils exigent que l'index du README et le dossier `exemples/` concordent — l'index omettait `informatique.txt` et `ponctuation.txt`. La qualification H4 lit son périmètre figé, `tests/qualification_h4/perimetre.json`, les 29 exemples pourvus d'un PDF de référence. La recette D4 admet le pilote `rusqlite`, en vérifiant qu'il ne sert qu'à lire, dans les deux lecteurs autorisés.
 
@@ -482,8 +482,6 @@ Un audit du vocabulaire et de la syntaxe a aligné le langage sur l'écriture de
 
 **Contrôle de langue.** `cargo app lint` reconnaît aussi l'impératif des verbes des données (`<Lis>`, `<Interroge>`, `<Connecte>`…) et propose l'infinitif.
 
-Rapport : `docs/AUDIT_APRES_4_2.md`.
-
 ## 4.2 — Audit de la RC1 : bandeau des données, vocabulaire, une seule lecture des tables
 
 **Le bandeau propose la 4.2.** Le ruban Programmation gagne une zone **Données** — tables, bases de données, requêtes, analyse — où les modèles de tables et de requêtes de la zone Instructions rejoignent treize modèles nouveaux : feuille et plage d'un classeur, base de données déclarée, définie par son script, poursuivie par `<Exécuter>`, script d'un autre système, profil, indicateurs, tableau croisé, tableau mis en forme, régressions linéaire et logistique, sources du document. Sous Déclarations, une catégorie **dates et durées** porte la date et deux modèles nouveaux, l’horodatage et la durée ; les affectations et les tirages au sort se réunissent. 637 modèles, dont chacun se compose. « table d'une base » et « requête sur une base » deviennent « … d'une base de données ».
@@ -540,8 +538,6 @@ Rapport : `docs/AUDIT_APRES_4_2.md`.
 
 **L'exemple `donnees.txt` s'enrichit** : un classeur, le profil d'une table et ses indicateurs, un tableau croisé, un tableau mis en forme, des horodatages et des durées (`DONNEES/alertes.csv`), des montants exacts.
 
-**Feuille de route des données** : `docs/FEUILLE_DE_ROUTE_DONNEES.md`.
-
 ## 4.1 — Audit de la RC10 : refus des objets inconnus, statistiques du supérieur, requêtes
 
 **Un objet inconnu après `<Afficher>` ou `<Dresser>` est refusé.** `<Afficher>un cadr { … }` et le modèle « une page de titre » du bandeau étaient acceptés sans avertissement, et leur contenu composé comme un simple groupe : la page de titre n’existait pas. Le moteur répond maintenant par un diagnostic nommant l’objet ; la page de titre renvoie à sa composition (styles, image, saut de page). Le modèle fautif est retiré du bandeau (622 modèles).
@@ -594,7 +590,7 @@ Tout ce que l’audit croisé du 22 novembre laissait ouvert est corrigé, et l�
 
 **Documentation publique.** Le manuel, le guide de démarrage et les guides de `docs/` s’adressent aux enseignants et aux chercheurs : plus de commandes de compilation ni de tests, plus de codes de chantier, plus de liens vers des documents internes. `NOUVEAUTES.md` présente la 4.1 aux utilisateurs ; le manuel montre l’emplacement réel des fichiers du corpus (`Documents/docdg/corpus-d1`) ; les données des exemples du SQL en français sont livrées dans `exemples/DONNEES/SQL`.
 
-Les 26 PDF de `references-pdf/` sont réexportés, `probabilites.pdf` et `statistiques.pdf` compris. 2 177 tests réussissent, dont les 344 de l’application et 23 tests d’exactitude à valeur affirmée. [Rectificatif de l’audit](docs/AUDIT_RC1_4_1.md#rectificatif-du-23-novembre-2026)
+Les 26 PDF de `references-pdf/` sont réexportés, `probabilites.pdf` et `statistiques.pdf` compris. 2 177 tests réussissent, dont les 344 de l’application et 23 tests d’exactitude à valeur affirmée.
 
 ## 4.1 — Après l’audit croisé de la RC1 : exactitude des résultats, patrons, sauvegarde
 
@@ -608,7 +604,7 @@ Ces corrections répondent à l’audit de prépublication du 22 novembre 2026, 
 
 **Sauvegarde.** Nouveau et Ouvrir ne quittent plus un document dont l’écriture échoue : le texte reste à l’écran avec l’alerte, et « Enregistrer sous » le met à l’abri. Le résultat tardif d’une écriture ne touche que son document.
 
-Treize tests d’intégration (`tests/exactitude.rs`), six tests unitaires du moteur et deux de l’application affirment désormais ces valeurs. [Rectificatif de l’audit](docs/AUDIT_RC1_4_1.md#rectificatif-du-23-novembre-2026)
+Treize tests d’intégration (`tests/exactitude.rs`), six tests unitaires du moteur et deux de l’application affirment désormais ces valeurs.
 
 ## 4.1 — Audit de la RC1 : loi normale, frappe longue, langue du supérieur
 
@@ -618,21 +614,21 @@ La préparation d’un document ne croît plus avec le carré de sa longueur : u
 
 Le moteur comprend « le cube d’arête 3 cm », « la sphère de rayon 3 cm » et les autres solides nommés, « le centile d’ordre 90 », « le coefficient d’asymétrie », « le coefficient d’aplatissement », les milliers groupés (« 10 000 tirages »), `<Étudier>les variations de f` et `<Effectuer>l’analyse en composantes principales`. `<Insérer>dans t { … }` n’est plus pris pour une image. Une demande adressée au mauvais verbe reçoit la forme corrigée (« cette demande s’écrit « <Déterminer>… » »), et aucune erreur de bibliothèque ne paraît plus en anglais.
 
-Le manuel, les guides, les exemples et le bandeau emploient ces formes ; quatre blocs du manuel qui s’imprimaient tels quels sont corrigés. Le bandeau comptait alors 621 modèles, tous exécutés sans alerte (623 depuis l’entrée précédente). [Rapport d’audit](docs/AUDIT_RC1_4_1.md)
+Le manuel, les guides, les exemples et le bandeau emploient ces formes ; quatre blocs du manuel qui s’imprimaient tels quels sont corrigés. Le bandeau comptait alors 621 modèles, tous exécutés sans alerte (623 depuis l’entrée précédente).
 
 ## 4.1 — Fiches personnelles du Corpus sans moteur de base de données
 
-Les fiches personnelles et leur historique ne passent plus par une instance DuckDB : DocDG les garde en mémoire telles qu’il les compose et les scelle directement dans `personnel-d1.docdgp` et `journal-d1.docdgp`. Sur la machine de mesure, enregistrer une fiche puis relire le Corpus passe de 192 ms à 25 ms, masquer une fiche de 165 ms à 13 ms. La liste du panneau Corpus, qui ouvrait une base par ligne affichée, passe de 9,5 s à 2 ms pour 400 fiches. Un profil écrit par une version antérieure se lit tel quel et se réécrit au format courant à la première édition ; l’historique est conservé. `corpus/corpus.duckdb` reste la base de travail du projet. [Guide du Corpus](docs/CORPUS_DUCKDB_D1.md#fichiers-et-contrôles).
+Les fiches personnelles et leur historique ne passent plus par une instance DuckDB : DocDG les garde en mémoire telles qu’il les compose et les scelle directement dans `personnel-d1.docdgp` et `journal-d1.docdgp`. Sur la machine de mesure, enregistrer une fiche puis relire le Corpus passe de 192 ms à 25 ms, masquer une fiche de 165 ms à 13 ms. La liste du panneau Corpus, qui ouvrait une base par ligne affichée, passe de 9,5 s à 2 ms pour 400 fiches. Un profil écrit par une version antérieure se lit tel quel et se réécrit au format courant à la première édition ; l’historique est conservé. `corpus/corpus.duckdb` reste la base de travail du projet.
 
 ## 4.1 — Exporter une base d’un autre système vers DuckDB
 
-Le guide des données explique comment apporter à DocDG une base tenue par PostgreSQL, MySQL, MariaDB, SQL Server, Oracle ou Access : copie directe par le client DuckDB quand une extension existe, un CSV par table sinon, sans jamais écrire de mot de passe dans le document ni dans son dossier. DocDG reste sans connexion : il lit le fichier `.duckdb` obtenu. [Apporter une base d’un autre système](docs/DONNEES_DUCKDB_D2.md#apporter-une-base-dun-autre-système).
+Le guide des données explique comment apporter à DocDG une base tenue par PostgreSQL, MySQL, MariaDB, SQL Server, Oracle ou Access : copie directe par le client DuckDB quand une extension existe, un CSV par table sinon, sans jamais écrire de mot de passe dans le document ni dans son dossier. DocDG reste sans connexion : il lit le fichier `.duckdb` obtenu.
 
 ## 4.1 — Connexions DuckDB reprises d’une requête à l’autre, atelier préparé au lancement
 
 Chaque dossier de document garde ses connexions DuckDB ouvertes et les reprend d’une requête à l’autre, y compris pour les modifications de tables (`<Insérer>`, `<Mettre à jour>`, `<Supprimer>`) : les fonctions françaises n’y sont installées qu’une fois, la vue qui présente une table du document à SQL reste en place tant que cette table ne change pas, l’instruction qui analyse les requêtes est préparée une fois. Lancé avec un document, DocDG prépare l’atelier DuckDB pendant que l’interface démarre. Sur `exemples/donnees.txt`, le premier rendu passe de 250 ms à 190 ms sur la machine de mesure (Linux, 2 cœurs), et à 155 ms quand l’atelier a été préparé au lancement.
 
-Trois apports viennent de la révision D4 R4. Les statistiques et les graphiques parcourent les colonnes numériques Arrow lot par lot, sans rechercher le type de la colonne à chaque valeur. Un document qui tire au sort sans graine n’est plus repris du cache à la réouverture : ses tirages sont refaits. Le banc `mesurer_apercu_donnees` mesure le premier rendu, la répétition, l’édition d’un texte et le rendu sans cache de segments. [Guide des données](docs/DONNEES_DUCKDB_D2.md) · [Bancs](docs/MIGRATION_ET_RECETTE_D4.md#reproduire-les-contrôles-des-sources).
+Trois apports viennent de la révision D4 R4. Les statistiques et les graphiques parcourent les colonnes numériques Arrow lot par lot, sans rechercher le type de la colonne à chaque valeur. Un document qui tire au sort sans graine n’est plus repris du cache à la réouverture : ses tirages sont refaits. Le banc `mesurer_apercu_donnees` mesure le premier rendu, la répétition, l’édition d’un texte et le rendu sans cache de segments.
 
 ## 4.1 — DuckDB à plein régime : un atelier par dossier, fichiers lus depuis SQL, bases SQLite, corpus sans moteur
 
@@ -642,55 +638,55 @@ Une requête lit elle-même les fichiers CSV, Parquet et JSON du dossier du docu
 
 Les bases SQLite (`.db`, `.sqlite`) se lisent et s’interrogent directement, sans convertisseur : leurs tables sont versées dans DuckDB à la première requête. Les personnalisations du Corpus écrites avec la 4.0 sont reprises au premier lancement, sans outil Python. Le Corpus publié s’ouvre par un index binaire scellé fabriqué à la compilation : 9 ms au lieu de 341 ms, sans lancer de moteur de base de données.
 
-« La loi exponentielle de moyenne 2 » et « la loi normale d’espérance 0 et de variance 4 » se lisent selon le nom de leurs paramètres et non selon leur rang. [Guide des données](docs/DONNEES_DUCKDB_D2.md) · [Guide du Corpus](docs/CORPUS_DUCKDB_D1.md).
+« La loi exponentielle de moyenne 2 » et « la loi normale d’espérance 0 et de variance 4 » se lisent selon le nom de leurs paramètres et non selon leur rang.
 
 ## 4.1 — Correctif D4 R3 pour Metal et les statistiques
 
-Le rendu Metal d’Iced utilise désormais `block2` pour les rappels du GPU. Les deux adaptations de `metal` et `wgpu-hal` sont livrées avec DocDG. Le bandeau, les exemples et les manuels emploient « écart-type » et « écarts-types ». Les commandes déjà rédigées avec « écart type » restent lisibles. [Vérifications et essai sur Mac](docs/historique/RAPPORT_DOCDG_4_1_D4_R3.md).
+Le rendu Metal d’Iced utilise désormais `block2` pour les rappels du GPU. Les deux adaptations de `metal` et `wgpu-hal` sont livrées avec DocDG. Le bandeau, les exemples et les manuels emploient « écart-type » et « écarts-types ». Les commandes déjà rédigées avec « écart type » restent lisibles.
 
 ## 4.1 — Correctif D4 R1 pour la compilation sur Mac
 
-La fabrication du Python scientifique reconnaît l’éditeur de liens de la chaîne Rust active et peut récupérer une copie privée vérifiée sur Mac. Les tests signalent immédiatement une fabrication incomplète. Le contrôle pédagogique du pendule indique désormais quelle expression manque et affiche le diagnostic de calcul associé. [Reprendre l’essai sur Mac](docs/MIGRATION_ET_RECETTE_D4.md#essayer-la-version-41-sur-mac).
+La fabrication du Python scientifique reconnaît l’éditeur de liens de la chaîne Rust active et peut récupérer une copie privée vérifiée sur Mac. Les tests signalent immédiatement une fabrication incomplète. Le contrôle pédagogique du pendule indique désormais quelle expression manque et affiche le diagnostic de calcul associé.
 
 ## 4.1 — Migration des données et qualification sur trois systèmes
 
-Les bases DuckDB de plus de 32 Mio peuvent être interrogées directement. Le convertisseur des anciennes données de cours fonctionne en dehors de DocDG. Les bancs du Corpus et des données analytiques enregistrent les latences et la mémoire utilisée. La recette du paquet extrait contrôle le Corpus, le calcul scientifique privé et le premier PDF. [Guide D4](docs/MIGRATION_ET_RECETTE_D4.md).
+Les bases DuckDB de plus de 32 Mio peuvent être interrogées directement. Le convertisseur des anciennes données de cours fonctionne en dehors de DocDG. Les bancs du Corpus et des données analytiques enregistrent les latences et la mémoire utilisée. La recette du paquet extrait contrôle le Corpus, le calcul scientifique privé et le premier PDF.
 
 ## 4.1 — Lecture et statistiques par lots Arrow
 
-Dans le ruban Fichier, chaque table dispose d’un aperçu paginé. Le moteur lit les plages de lignes demandées, calcule les principaux indicateurs descriptifs par lots et écrit progressivement les fichiers Arrow et Parquet. [Guide D3](docs/DONNEES_ARROW_D3.md).
+Dans le ruban Fichier, chaque table dispose d’un aperçu paginé. Le moteur lit les plages de lignes demandées, calcule les principaux indicateurs descriptifs par lots et écrit progressivement les fichiers Arrow et Parquet.
 
 ## 4.1 — Requêtes de données avec DuckDB
 
-DuckDB exécute les interrogations en SQL et en français. Les tables du document conservent leurs dates, leurs booléens et leurs valeurs manquantes. Le bandeau et les exemples emploient des bases natives `.duckdb`. La page bilingue de la vitrine compare les résultats des deux syntaxes sur les mêmes mesures. [Guide D2](docs/DONNEES_DUCKDB_D2.md).
+DuckDB exécute les interrogations en SQL et en français. Les tables du document conservent leurs dates, leurs booléens et leurs valeurs manquantes. Le bandeau et les exemples emploient des bases natives `.duckdb`. La page bilingue de la vitrine compare les résultats des deux syntaxes sur les mêmes mesures.
 
 ## 4.1 — Première étape de la migration vers DuckDB
 
-Le chantier D1 porte sur le Corpus publié, l’édition des fiches, les personnalisations et leur journal. L’atelier se trouve dans `corpus/corpus.duckdb`. [Essai et migration des personnalisations](docs/CORPUS_DUCKDB_D1.md).
+Le chantier D1 porte sur le Corpus publié, l’édition des fiches, les personnalisations et leur journal. L’atelier se trouve dans `corpus/corpus.duckdb`.
 
 ## 4.1 — Corpus hybride de statistiques et probabilités
 
-Le corpus réunit 1 674 énoncés et 608 démonstrations. Les comparaisons de Tukey et l’intervalle de prévision en régression rejoignent les fiches de cours. Sept fiches explicitent les lois géométrique, bêta, de Weibull, log-normale et de Cauchy ainsi que les intervalles de Wilson et de Clopper-Pearson. Les recueils relient ces définitions aux calculs de DocDG. [Titres et niveaux](Redaction.md) · [Note de travail commune](docs/NOTE_HYBRIDE_DOCDG27.md).
+Le corpus réunit 1 674 énoncés et 608 démonstrations. Les comparaisons de Tukey et l’intervalle de prévision en régression rejoignent les fiches de cours. Sept fiches explicitent les lois géométrique, bêta, de Weibull, log-normale et de Cauchy ainsi que les intervalles de Wilson et de Clopper-Pearson. Les recueils relient ces définitions aux calculs de DocDG. [Titres et niveaux](Redaction.md)
 
 ## 4.1 — Corpus de statistiques et probabilités après S7 R3
 
-Le corpus embarqué s’enrichit de 59 énoncés et de 6 démonstrations. Les deux recueils spécialisés se terminent par un chapitre de cours qui appelle les fiches par leur titre. Les énoncés précisent notamment les conventions des lois, la droite de Henry, l’ACP, l’indice de Gini et les conditions d’emploi du bootstrap. [Exemples d’appels](docs/PROBABILITES_ESTIMATION_S7.md#appeler-le-cours-depuis-un-document).
+Le corpus embarqué s’enrichit de 59 énoncés et de 6 démonstrations. Les deux recueils spécialisés se terminent par un chapitre de cours qui appelle les fiches par leur titre. Les énoncés précisent notamment les conventions des lois, la droite de Henry, l’ACP, l’indice de Gini et les conditions d’emploi du bootstrap.
 
 ## 4.1 — Correctif S7 R1
 
-Le bandeau réunit les objets des groupes qui partagent le même verbe dans une catégorie après filtrage par matière et par niveau. Les sélections de plus de 17 objets se parcourent par pages. Les contrôles documentaires de l’estimation et des transformées vérifient la typographie affichée. [Bilan du correctif](docs/historique/RAPPORT_CORRECTIF_S7_R1_DOCDG_4_1.md).
+Le bandeau réunit les objets des groupes qui partagent le même verbe dans une catégorie après filtrage par matière et par niveau. Les sélections de plus de 17 objets se parcourent par pages. Les contrôles documentaires de l’estimation et des transformées vérifient la typographie affichée.
 
 ## 4.1 — Chantier S7
 
-Couples discrets, atteinte et absorption des chaînes finies, graphe pondéré, fonctions génératrices et caractéristiques, méthode des moments, risque quadratique et quatre intervalles bootstrap. Dix-huit insertions accompagnent les deux recueils. La queue normale et le diagnostic de qualification S5 ont également été revus. [Guide S7](docs/PROBABILITES_ESTIMATION_S7.md).
+Couples discrets, atteinte et absorption des chaînes finies, graphe pondéré, fonctions génératrices et caractéristiques, méthode des moments, risque quadratique et quatre intervalles bootstrap. Dix-huit insertions accompagnent les deux recueils. La queue normale et le diagnostic de qualification S5 ont également été revus.
 
 ## 4.1 — Chantier S6
 
-Tests de corrélation et de distribution, Fisher pour les variances, Welch et comparaisons multiples, différence de proportions, puissance et calcul d’effectif, régression et prévision chronologique avec intervalles. Dix-sept insertions du bandeau et un TD de prévision des ventes accompagnent ces commandes. [Guide S6](docs/TESTS_ET_MODELES_S6.md).
+Tests de corrélation et de distribution, Fisher pour les variances, Welch et comparaisons multiples, différence de proportions, puissance et calcul d’effectif, régression et prévision chronologique avec intervalles. Dix-sept insertions du bandeau et un TD de prévision des ventes accompagnent ces commandes.
 
 ## 4.1 — Chantier S5
 
-Dix lois de probabilité et neuf modèles de statistique descriptive rejoignent le bandeau. Les deux recueils présentent les 22 nouvelles insertions. Le contrôle du catalogue intègre les groupes ajoutés depuis S3. La commande d’intervalle bootstrap de la médiane respecte désormais le niveau écrit après « confiance bootstrap à ». [Commandes et conventions](docs/LOIS_ET_DESCRIPTION_S5.md).
+Dix lois de probabilité et neuf modèles de statistique descriptive rejoignent le bandeau. Les deux recueils présentent les 22 nouvelles insertions. Le contrôle du catalogue intègre les groupes ajoutés depuis S3. La commande d’intervalle bootstrap de la médiane respecte désormais le niveau écrit après « confiance bootstrap à ».
 
 ## 4.1 — Chantier S4
 
@@ -709,8 +705,7 @@ Dix lois de probabilité et neuf modèles de statistique descriptive rejoignent 
 
 ## 4.1.0 — Audit avant publication : une chaîne se cite, une notion s'écrit d'une seule façon (20 novembre 2026)
 
-Audit détaillé de la 4.1, croisé avec l'audit indépendant d'un relecteur. Le
-compte rendu complet est dans `docs/AUDIT_PUBLICATION_4_1.md`.
+Audit détaillé de la 4.1, croisé avec l'audit indépendant d'un relecteur.
 
 **Une chaîne de caractères s'écrit entre guillemets, la prose ne s'écrit pas.**
 Toute valeur de programmation qui est un texte se cite ; le texte qui s'affiche,
@@ -1451,8 +1446,7 @@ Le manuel compte 174 blocs vérifiés, contre 169. Un banc neuf,
 ## 4.1.0 — Chantier 1 : le manuel des statistiques (17 novembre 2026)
 
 Premier des six chantiers de la 4.1, dont l'objet est de faire entrer des
-données — fichiers, bases — dans un document. Le plan, les décisions et les
-mesures sont dans [docs/AUDIT_4_1.md](docs/AUDIT_4_1.md). Ce chantier ne touche
+données — fichiers, bases — dans un document. Ce chantier ne touche
 pas au moteur : il remet le manuel en accord avec lui.
 
 **Le chapitre des statistiques dit ce que le moteur lit.** Il décrivait une
@@ -1507,8 +1501,7 @@ précédentes ne sont plus lus ni modifiés. Ils commencent par la ligne
 ## 4.0.0 — Ouverture d'un document et lecture des formules (16 novembre 2026)
 
 Deux écarts de vitesse avec la mouture parallèle de la 4.0, mesurés puis
-comblés ; le second est poussé plus loin qu'elle. Le détail des mesures est
-dans [docs/AUDIT_FINAL_4_0.md](docs/AUDIT_FINAL_4_0.md), section 6.
+comblés ; le second est poussé plus loin qu'elle.
 
 **La lecture des formules.** À chaque position d'une formule, le lecteur
 cherchait chaque nom de fonction connu dans tout le reste de la formule, pour
@@ -1538,8 +1531,6 @@ mouture parallèle.
   bureau, elles sont plusieurs fois plus courtes.
 
 ## 4.0.0 — Audit final avant publication (16 novembre 2026)
-
-Le détail est dans [docs/AUDIT_FINAL_4_0.md](docs/AUDIT_FINAL_4_0.md).
 
 **Windows.** L'application ne se compilait plus sous Windows : le banc
 `docdg --mesure` appelait `getrusage`, que ce système n'a pas. La mémoire de
@@ -1873,9 +1864,6 @@ tout le reste demeure comparé strictement. Le test des conversions Celsius,
 qui affirmait l'ancien rendu, contrôle maintenant le rendu natif seul, et
 `conversion.rs` gagne deux tests d'émission (espace fine, « 25 °C »).
 
-Le détail, les vérifications faites et celles qui restent à faire sont dans
-[docs/AUDIT_RC3.md](docs/AUDIT_RC3.md).
-
 ## 4.0.0 — Audit de pré-publication : langue du supérieur, bandeau, corpus, cache (11 novembre 2026)
 
 **Une consigne s'écrit avec les symboles du supérieur.** `<Calculer>la limite de f
@@ -1932,7 +1920,7 @@ significatifs de sa donnée et s'écrit avec `≈` quand elle est arrondie
 (`90 km/h = 25 m/s`). Une masse molaire est donnée à la précision des masses
 atomiques (`M(H₂O) = 18,015 g·mol⁻¹`). Une conique sans coefficient décimal est
 étudiée en fractions et en radicaux (`A = 1/9`, `c = √5`). `≤` et `≥` se
-composent `⩽` et `⩾` partout. La règle est dans `docs/NOTATIONS_SUPERIEUR.md`.
+composent `⩽` et `⩾` partout.
 
 **Les catalogues du corpus se régénèrent.** `cargo app catalogues` réécrit
 `catalogues/corpus/` depuis `corpus/corpus.db` : CSV, JSON, manifeste et quatre
@@ -1998,7 +1986,7 @@ universel macOS, l'exécutable Windows et l'AppImage Linux.
 Python privé de chaque cible : CPython 3.13.18, mpmath 1.3.0, SymPy 1.14.0,
 NumPy 2.5.3 et SciPy 1.18.1.
 
-Le rapport complet est dans `docs/AUDIT_4_0.md`.
+
 
 ## 4.0.0 — Clôture : message de `<Montrer>`, document de typage (11 novembre 2026)
 
@@ -3966,7 +3954,7 @@ Ce projet suit un versionnage simple : le premier chiffre marque un changement
 de nature (ce qu'on peut faire avec docdg), le second une extension dans le
 même esprit.
 
-> **Règle en vigueur en 3.9 :** les déclarations de valeurs et de styles exigent toutes un type explicite avec article. Des entrées historiques de ce journal conservent des exemples anciens (`soit x = ...`, annotations sans article, etc.) pour retracer l'évolution ; **ils ne définissent pas la grammaire actuelle**. La référence normative est [docs/TYPAGE_OBLIGATOIRE.md](docs/TYPAGE_OBLIGATOIRE.md).
+> **Règle en vigueur en 3.9 :** les déclarations de valeurs et de styles exigent toutes un type explicite avec article. Des entrées historiques de ce journal conservent des exemples anciens (`soit x = ...`, annotations sans article, etc.) pour retracer l'évolution ; **ils ne définissent pas la grammaire actuelle**. La règle en vigueur est exposée dans [le guide](GUIDE_UTILISATEUR.md#le-typage-est-obligatoire).
 
 ## 3.9 — contrats scientifiques de mathlang (chantier 3, étape 3)
 
