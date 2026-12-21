@@ -199,18 +199,18 @@ La convention vaut en début de ligne, en milieu de paragraphe, et dans les styl
 
 <a id="les-exemples-par-niveau"></a>
 
-### Probabilités et statistiques avancées · S4
+### Probabilités et statistiques avancées
 
-Le [guide S4](docs/STATISTIQUES_PROBABILITES_S4.md) relie les classes fermées aux lois stationnaires extrémales, illustre les maxima à la frontière d’un modèle et détaille la convention retenue pour l’autocorrélation empirique.
+Relier les classes fermées aux lois stationnaires extrémales, illustrer les maxima à la frontière d’un modèle et préciser la convention retenue pour l’autocorrélation empirique.
 
-### Lois et description des séries · S5
+### Lois et description des séries
 
-Le calcul des quantiles d’une loi de Cauchy illustre la différence entre estimation par rang et estimation par moyenne. Le calcul des moments de Fisher et de Student permet de discuter leurs domaines d’existence. La droite de Henry et les coefficients de forme complètent la lecture d’une série empirique. [Guide de syntaxe et de calcul S5](docs/LOIS_ET_DESCRIPTION_S5.md).
+Le calcul des quantiles d’une loi de Cauchy illustre la différence entre estimation par rang et estimation par moyenne. Le calcul des moments de Fisher et de Student permet de discuter leurs domaines d’existence. La droite de Henry et les coefficients de forme complètent la lecture d’une série empirique.
 
-### Inférence et prévision · S6
+### Inférence et prévision
 
-Les commandes S6 permettent de confronter permutation et approximation asymptotique, de comparer Welch et les procédures post-hoc, puis d’examiner le levier et les hypothèses associées aux intervalles de prédiction. [Commandes, hypothèses et exemples S6](docs/TESTS_ET_MODELES_S6.md).
+Les commandes permettent de confronter permutation et approximation asymptotique, de comparer Welch et les procédures post-hoc, puis d’examiner le levier et les hypothèses associées aux intervalles de prédiction.
 
-### Couples, Markov et estimation · S7
+### Couples, Markov et estimation
 
-Comparer les risques des estimateurs d’une variance normale, puis vérifier les résultats par simulation. Les transformées fournissent aussi un exemple d’évaluation numérique et de domaine de convergence. [Commandes, conventions et exemples](docs/PROBABILITES_ESTIMATION_S7.md).
+Comparer les risques des estimateurs d’une variance normale, puis vérifier les résultats par simulation. Les transformées fournissent aussi un exemple d’évaluation numérique et de domaine de convergence.
