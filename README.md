@@ -1,7 +1,5 @@
 # *DocDG 4.3*
 
-**DCL14 · 4314** — [Installation et vérification](LIRE-DCL10.md) · [Règles de saisie et de réouverture](docs/regles.html)
-
 **docdg** est une application de composition documentaire, écrite pour les
 enseignants et les chercheurs du secondaire et du supérieur, autour d'un
 langage de balises en français. Vous écrivez un fichier texte ordinaire ;
@@ -11,21 +9,6 @@ grilles, tableaux, images, notations mathématiques, tracés de fonctions,
 géométrie plane et spatiale, statistiques et analyse de données,
 physique-chimie et rédaction longue (chapitres, renvois croisés,
 bibliographie).
-
-**Nouveau dans la 4.3 : montrer un document et l'écrire comme au tableau.** Un rendu étendu, un diaporama et un format diapositive pour la classe ; un langage aligné sur l'écriture du tableau — une écriture canonique par notion, la ponctuation des nombres, les positions à partir de 1, les formules, les suites et les variables aléatoires qui se calculent : [les nouveautés de la 4.3](NOUVEAUTES.md) · [le guide](GUIDE_UTILISATEUR.md).
-
-**Depuis la 4.2 : les données venues d'ailleurs.** Un document lit un
-classeur Excel, déclare une base de données, la définit par le script d'un TP
-ou joint un serveur PostgreSQL, MySQL ou MariaDB ; il décrit et croise ses
-tables, les met en forme, leur ajuste une régression linéaire ou logistique,
-et dit d'où viennent ses données. Depuis la 4.1, il lit un fichier CSV, Arrow
-ou Parquet, ou une base de données DuckDB ou SQLite, puis l'interroge en
-français ou en SQL : [les requêtes en français](docs/SQL_FRANCAIS.md) ·
-[interroger des données](docs/DONNEES_DUCKDB_D2.md) ·
-[feuilleter et exporter une table](docs/DONNEES_ARROW_D3.md) ·
-[personnaliser le corpus](docs/CORPUS_DUCKDB_D1.md).
-
-> L’interface de DocDG 4.3 : [rubans, volets, saisies et export](docs/INTERFACE.md).
 
 **Auteur et mainteneur :** Gérard Dubard — docdg69@gmail.com
 **Licence :** gratuiciel propriétaire — voir [CLUF.md](CLUF.md)
@@ -43,7 +26,7 @@ français ou en SQL : [les requêtes en français](docs/SQL_FRANCAIS.md) ·
 
 **[Nouveautés de la 4.3](NOUVEAUTES.md)**
 
-> **Règle normative depuis la version 3.9 : typage explicite obligatoire.** Toute nouvelle variable, tout style, conteneur, paramètre de fonction, type de retour, résultat de saisie et indice de boucle doit porter un **type déclaré explicitement** : l'ensemble pour un nombre ou un booléen (`∈ ℕ`, `∈ 𝔹`), ou le type en toutes lettres **avec son article français** (`un entier`, `une liste d'entiers`, `un style`). Une inférence possible ne dispense jamais de la déclaration. Par exemple `soit n ∈ ℕ tel que n = 5` et `soit h1 un style défini par <bleu gras>` ; `soit n = 5` et `soit n: entier naturel = 5` ne déclarent aucune variable et restent du texte sans avertissement. Une utilisation ultérieure d'un nom sans déclaration valide est signalée à son emplacement. Une réaffectation n'est **pas** une déclaration : `n ← 6`. Le contrat détaillé figure dans [Typage obligatoire](docs/TYPAGE_OBLIGATOIRE.md).
+> **Règle normative : typage explicite obligatoire.** Toute nouvelle variable, tout style, conteneur, paramètre de fonction, type de retour, résultat de saisie et indice de boucle doit porter un **type déclaré explicitement** : l'ensemble pour un nombre ou un booléen (`∈ ℕ`, `∈ 𝔹`), ou le type en toutes lettres **avec son article français** (`un entier`, `une liste d'entiers`, `un style`). Une inférence possible ne dispense jamais de la déclaration. Par exemple `soit n ∈ ℕ tel que n = 5` et `soit h1 un style défini par <bleu gras>` ; `soit n = 5` et `soit n: entier naturel = 5` ne déclarent aucune variable et restent du texte sans avertissement. Une utilisation ultérieure d'un nom sans déclaration valide est signalée à son emplacement. Une réaffectation n'est **pas** une déclaration : `n ← 6`. La règle est détaillée dans le guide, au chapitre [Le typage est obligatoire](GUIDE_UTILISATEUR.md#le-typage-est-obligatoire).
 
 ---
 
@@ -116,9 +99,9 @@ en dépendent s'affichent dès que le moteur est prêt.
 
 ### La référence
 
-Chaque bloc de code de ces manuels, comme chaque exemple du dossier `exemples/`, est composé tel quel par docdg et donne le résultat décrit ; le contrat du typage est dans [Typage obligatoire](docs/TYPAGE_OBLIGATOIRE.md).
+Chaque bloc de code de ces manuels, comme chaque exemple du dossier `exemples/`, est composé tel quel par docdg et donne le résultat décrit ; la règle du typage est exposée dans [le guide](GUIDE_UTILISATEUR.md#le-typage-est-obligatoire).
 
-**Conventions du supérieur :** [contrats de notation, de typage et d'hypothèses mathématiques](docs/NOTATIONS_SUPERIEUR.md). Cette référence distingue la syntaxe écrite par l'utilisateur de la notation mathématique et documente les limites actuelles du moteur.
+**Conventions du supérieur :** le [guide](GUIDE_UTILISATEUR.md#une-notion-une-écriture-canonique) énonce les règles de notation, de typage et de ponctuation des nombres, et distingue la prose, la formule et le calcul.
 
 1. [Qu'est-ce que docdg ?](#-quest-ce-que-docdg-)
 2. [Fonctionnalités clés](#-fonctionnalités-clés)
@@ -150,7 +133,7 @@ Chaque bloc de code de ces manuels, comme chaque exemple du dossier `exemples/`,
 28. [Bonnes pratiques](#-bonnes-pratiques)
 29. [Le calcul scientifique étendu](#-le-calcul-scientifique-étendu) — SymPy : ce que débloque le second moteur
 30. [Les tournures et le placement](#%EF%B8%8F-les-tournures-et-le-placement) — synonymes, bornes naturelles, placement en langage naturel
-31. [Statistiques et probabilités du supérieur](#-statistiques-et-probabilités-du-supérieur) — les six guides : inférence, multivarié, Markov, lois, tests et modèles, estimation
+31. [Statistiques et probabilités du supérieur](#-statistiques-et-probabilités-du-supérieur) — inférence, multivarié, Markov, lois, tests et modèles, estimation
 
 ---
 
@@ -313,7 +296,7 @@ document {
 
 > **💡 Virgule décimale.** Dans le bloc, la virgule est la virgule décimale (`interligne: 1,2`), **et elle seule** : `interligne: 1.2` est refusé, et le refus nomme la forme attendue. Tolérer les deux écritures, ce serait les enseigner toutes les deux. Le point-virgule termine chaque réglage, comme en CSS ; à l'intérieur d'une valeur, les quatre composantes se séparent comme partout dans docdg : par la virgule suivie d'une espace (`marges: {25, 20, 25, 20};`), par le point-virgule entouré d'espaces dès qu'une composante est décimale (`marges: {12,5 ; 10 ; 12,5 ; 10};`). La virgule décimale colle aux chiffres ; c'est l'espace qui la suit qui fait d'une virgule un séparateur.
 
-> **⚠️ Une valeur mal écrite se dit.** Un réglage numérique illisible — un point décimal, un mot à la place d'un nombre, deux mesures là où il en faut une ou quatre — ne tombe plus en silence : la clé serait restée à son défaut sans que rien ne le signale, et l'auteur aurait cherché longtemps. La valeur est refusée et nommée, séparément des clés inconnues : ce ne sont pas les mêmes reproches.
+> **⚠️ Une valeur mal écrite se dit.** Un réglage numérique illisible — un point décimal, un mot à la place d'un nombre, deux mesures là où il en faut une ou quatre — ne tombe pas en silence : la clé resterait à son défaut sans que rien ne le signale, et l'auteur chercherait longtemps. La valeur est refusée et nommée, séparément des clés inconnues : ce ne sont pas les mêmes reproches.
 
 > **📌 Un bloc, un nom.** Le bloc s'appelle `document { }`, et c'est le seul. L'ancien `page { }` est refusé, et le refus nomme le remplacement — comme toute clé retirée : une clé sans accent (`cesure`), un ancien alias anglais (`margin`, `padding`) ou une clé d'identité reçoivent la phrase qui remet le document au propre. Rien ne casse en silence.
 
@@ -349,7 +332,7 @@ document {
 
 > **↦ L'alinéa partout.** Une tabulation en tête de ligne creuse un alinéa de la largeur réglée par `tabulation`, **au fil du texte comme à l'intérieur d'un cadre, d'une grille ou d'un bloc**. La règle est la même partout : une tabulation, un alinéa ; deux tabulations, deux alinéas. Dans un tableau en revanche, la tabulation reste le séparateur de colonnes — elle y garde son rôle de structure.
 
-> **✂️ La césure et les lignes isolées.** Trois réglages, actifs par défaut, tiennent la qualité du gris typographique. La **césure** coupe les mots longs en fin de ligne selon les motifs français de TeX (deux lettres au moins avant la coupure, trois après) : les blancs interlettres d'un texte justifié s'en trouvent régularisés. Elle épargne déjà, par défaut, tout mot de moins de six lettres, les mots composés, les sigles, les noms propres, les titres et tout ce qui relève des mathématiques. Si six lettres restent trop court à votre goût, un nombre à la place de `oui`/`non` relève ce seuil : `césure: 10;` n'autorise plus la coupure qu'à partir de dix lettres, sans rien changer aux autres exceptions. Les **orphelines** sont les lignes esseulées en bas de page, les **veuves** celles qui échouent seules en haut de la suivante : docdg coupe désormais un paragraphe à une frontière de ligne plutôt que de le reporter en bloc, en garantissant le nombre de lignes demandé de chaque côté. Le réglage `césure: non` rend le texte tel quel, sans coupure.
+> **✂️ La césure et les lignes isolées.** Trois réglages, actifs par défaut, tiennent la qualité du gris typographique. La **césure** coupe les mots longs en fin de ligne selon les motifs français de TeX (deux lettres au moins avant la coupure, trois après) : les blancs interlettres d'un texte justifié s'en trouvent régularisés. Elle épargne déjà, par défaut, tout mot de moins de six lettres, les mots composés, les sigles, les noms propres, les titres et tout ce qui relève des mathématiques. Si six lettres restent trop court à votre goût, un nombre à la place de `oui`/`non` relève ce seuil : `césure: 10;` n'autorise plus la coupure qu'à partir de dix lettres, sans rien changer aux autres exceptions. Les **orphelines** sont les lignes esseulées en bas de page, les **veuves** celles qui échouent seules en haut de la suivante : docdg coupe un paragraphe à une frontière de ligne plutôt que de le reporter en bloc, en garantissant le nombre de lignes demandé de chaque côté. Le réglage `césure: non` rend le texte tel quel, sans coupure.
 
 > **␣ Les blancs de la ponctuation française.** docdg pose lui-même, au rendu, les espaces que la typographie française exige et que le clavier ne donne pas : une **espace fine insécable** devant `;`, `!` et `?`, une **espace insécable** devant `:` et `»` et après `«`. Rien à écrire ni à régler — on tape une espace ordinaire, docdg la remplace par la bonne, et la ligne ne se coupe plus devant un signe double, à l'écran comme dans le PDF. Les mathématiques, le code et les éléments de classe `donnee` sont épargnés : là, un point-virgule sépare des données et n'est pas une ponctuation.
 
@@ -379,8 +362,7 @@ soit titre un style défini par <rouge gras 18 pt au centre>
 
 ## **🗂️ Le classeur de saisie**
 
-L'onglet **Saisie** de l'application porte sept rubans, décrits en détail dans
-[docs/INTERFACE.md](docs/INTERFACE.md).
+L'onglet **Saisie** de l'application porte sept rubans.
 
 | ruban | ce qu'on y trouve |
 |---|---|
@@ -401,8 +383,9 @@ place.
 montre le Rendu seul, en plein écran, ajusté à la largeur de l'écran ;
 **Diaporama** (F5 ou Maj+F5, depuis la page en cours) projette le document
 page par page sur fond noir. Échap ramène à la saisie. La mise en page et le
-PDF ne changent pas : seule l'échelle varie. Les gestes de chaque affichage
-sont dans [docs/INTERFACE.md](docs/INTERFACE.md).
+PDF ne changent pas : seule l'échelle varie. En rendu étendu, ↓ et ↑ défilent
+dans la page, → et ← passent d'une page à l'autre ; en diaporama, ↓, ↑, Espace
+ou un numéro suivi d'Entrée changent de page, et B commande l'écran noir.
 
 L'enregistrement est automatique dès que le document a un fichier : il est
 réécrit 150 ms après la dernière frappe. Il n'y a donc ni bouton
@@ -429,7 +412,7 @@ pas reconnue reste affichée sans avertissement et n'est pas exécutée. Une
 utilisation de variable sans déclaration valide, une erreur de calcul ou une
 erreur documentaire est signalée à son emplacement ; le rendu continue à
 composer les éléments valides. Les
-messages ne sont plus regroupés en rouge au-dessus du document. Deux écritures
+messages ne sont pas regroupés en rouge au-dessus du document. Deux écritures
 sont signalées à leur place, parce que l'intention y est sans équivoque : une
 déclaration complète terminée par un point (`soit n ∈ ℕ tel que n = 7.`), que
 le message invite à retirer, et un bloc dont l'accolade fermante manque,
@@ -1690,7 +1673,7 @@ Chaque courbe reçoit sa couleur et son nom en étiquette. Trois proses équival
 
 ## **🖊️ Les saisies interactives**
 
-**La grande nouveauté de docdg 2.0** : un document docdg peut poser des questions au lecteur, et se construire avec ses réponses. C'est ce qu'aucun document figé — LaTeX, Typst, PDF statique — ne peut faire : puisque docdg compose lui-même son rendu, le document devient **vivant**.
+**Un document docdg peut poser des questions au lecteur, et se construire avec ses réponses.** C'est ce qu'aucun document figé — LaTeX, Typst, PDF statique — ne peut faire : puisque docdg compose lui-même son rendu, le document devient **vivant**.
 
 ### La balise `<Saisir>`
 
@@ -2322,7 +2305,7 @@ Le type n'est pas décoratif : il est vérifié à la déclaration, à chaque r�
 
 **Le type est obligatoire : l'ensemble pour un nombre, l'article pour tout type dit en toutes lettres.** Toute variable déclare son type à sa naissance — valeurs, conteneurs, styles, résultats de saisie, indices de boucle, paramètres et types de retour. `soit prix = 150` ne déclare rien — aucun type n'est dit ; la forme correcte est `soit prix ∈ ℤ tel que prix = 150`. `soit s, chaîne de caractères, telle que …` ne constitue pas non plus une déclaration : l'article fait partie du type dit en toutes lettres (`soit s une chaîne de caractères telle que …`). L'écriture antérieure `soit prix: un entier = 150` reste également du texte. Ces lignes n'émettent aucun avertissement ; l'erreur n'apparaît que si l'on utilise ensuite un nom sans déclaration valide.
 
-**Aucune variable nommée n'échappe au typage**, y compris un dictionnaire ou une liste de données déclarés sur plusieurs lignes : ils se déclarent avec un type explicite. Les composants paramétrés comme `soit exo{n} = ...` sont des **gabarits textuels**, et non des variables de valeur ; leur statut lexical spécifique ne justifie aucune déclaration de valeur non typée. Toute nouvelle forme de macro produisant une valeur devra elle aussi être typée. Voir le [contrat de typage](docs/TYPAGE_OBLIGATOIRE.md) pour les points du moteur restant à aligner.
+**Aucune variable nommée n'échappe au typage**, y compris un dictionnaire ou une liste de données déclarés sur plusieurs lignes : ils se déclarent avec un type explicite. Les composants paramétrés comme `soit exo{n} = ...` sont des **gabarits textuels**, et non des variables de valeur ; leur statut lexical spécifique ne justifie aucune déclaration de valeur non typée. Toute nouvelle forme de macro produisant une valeur devra elle aussi être typée. La règle est exposée dans [le guide](GUIDE_UTILISATEUR.md#le-typage-est-obligatoire).
 
 **Une réaffectation ne redit ni `soit` ni le type** : ils ont été posés à la déclaration. Elle s'écrit avec la flèche d'affectation des manuels d'algorithmique : après `soit prix ∈ ℤ tel que prix = 150`, on écrit `prix ← 180`. Écrire une seconde déclaration `soit prix ∈ ℤ tel que prix = 180` serait incorrect. La flèche `←` s'insère d'un clic depuis le ruban Symboles ; la graphie ASCII `<-` n'existe pas, car `x <- 5` ne se distinguerait pas de la comparaison `x < -5`. Le signe `=` est réservé à la déclaration : hors d'elle, `prix = #prix` est une égalité du texte qui s'affiche. Dans le corps d'une fonction, écrire `prix = 180` à la place de `prix ← 180` rend le bloc non reconnu : il reste du texte, sans alerte et sans créer de fonction.
 
@@ -3459,7 +3442,7 @@ soit ventes une liste de décimaux telle que ventes = (2 ; 2,8 ; 4,1 ; 4,9)
 
 ### **🗃️ Tables de données**
 
-Dans **Fichier → Tables**, cliquez sur **Aperçu** à côté du nom pour parcourir les lignes et les colonnes. Le nom de la table permet de l’exporter. [Guide de l’aperçu et des statistiques par lots](docs/DONNEES_ARROW_D3.md).
+Dans **Fichier → Tables**, cliquez sur **Aperçu** à côté du nom pour parcourir les lignes et les colonnes. Le nom de la table permet de l’exporter.
 
 Un fichier de données — l'export d'un tableur ou d'un logiciel de vie scolaire, un fichier écrit par Polars ou pandas, une base de données DuckDB — se charge dans une **table**. La table s'emploie ensuite par ses colonnes, dans les actions que l'on connaît déjà : `<Calculer>`, `<Représenter>`, `<Dresser>`.
 
@@ -3782,7 +3765,7 @@ La table : #groupe.
 | valeur nulle, `NaN` | valeur manquante |
 | listes, structures, binaire | refusé : la colonne est nommée |
 
-**Une base de données DuckDB ou SQLite se lit par ses tables.** Enregistrez la base de données à côté du document ou dans un sous-dossier, puis nommez sa table ou sa vue. L’extension usuelle d’une base de données DuckDB est `.duckdb` ; un fichier DuckDB nommé `.db` convient aussi. Une base de données SQLite — le `.db` des travaux pratiques de NSI et de classes préparatoires — se lit et s’interroge de la même façon, sans conversion : à l’ouverture, DocDG verse ses tables et ses vues dans DuckDB, qui exécute les requêtes. Le fichier n’est jamais modifié. Une base de données SQLite est reprise jusqu’à 256 Mio. Une base de données tenue par un serveur PostgreSQL, MySQL ou MariaDB se joint directement par un fichier `.connexion` (voir plus bas) ; celle d’un serveur SQL Server ou Oracle s’exporte d’abord vers un fichier `.duckdb` : [le guide des données](docs/DONNEES_DUCKDB_D2.md#apporter-une-base-de-données-dun-autre-système) donne les commandes.
+**Une base de données DuckDB ou SQLite se lit par ses tables.** Enregistrez la base de données à côté du document ou dans un sous-dossier, puis nommez sa table ou sa vue. L’extension usuelle d’une base de données DuckDB est `.duckdb` ; un fichier DuckDB nommé `.db` convient aussi. Une base de données SQLite — le `.db` des travaux pratiques de NSI et de classes préparatoires — se lit et s’interroge de la même façon, sans conversion : à l’ouverture, DocDG verse ses tables et ses vues dans DuckDB, qui exécute les requêtes. Le fichier n’est jamais modifié. Une base de données SQLite est reprise jusqu’à 256 Mio. Une base de données tenue par un serveur PostgreSQL, MySQL ou MariaDB se joint directement par un fichier `.connexion` (voir plus bas) ; celle d’un serveur SQL Server ou Oracle se recopie par son script, que DocDG traduit (voir plus bas « Un script écrit pour un autre système est traduit »).
 
 **Syntaxe :** `soit NOM une table telle que NOM = <Lire>la table "TABLE" de la base de données "CHEMIN"`
 
@@ -3809,7 +3792,7 @@ La base de données : #universite. Elle compte #{longueur(salles)} salles.
 <Dresser>un tableau d'amphis
 ```
 
-`<Lire>les tables de la base de données …` donne la structure de la base de données sous forme de table, une ligne par colonne : `table`, `colonne`, `type` — tel que la base de données le déclare —, `obligatoire` et `clé`. Elle se dresse et s'interroge comme une autre ; elle s'écrit aussi avec un chemin entre guillemets. Une base de données n'est pas une table : elle ne se dresse pas et ne s'exporte pas. La forme de la 4.1, avec le chemin entre guillemets à chaque lecture, reste valide.
+`<Lire>les tables de la base de données …` donne la structure de la base de données sous forme de table, une ligne par colonne : `table`, `colonne`, `type` — tel que la base de données le déclare —, `obligatoire` et `clé`. Elle se dresse et s'interroge comme une autre ; elle s'écrit aussi avec un chemin entre guillemets. Une base de données n'est pas une table : elle ne se dresse pas et ne s'exporte pas. La forme avec le chemin entre guillemets à chaque lecture est également valide.
 
 | **Écrit** | **Réponse** |
 | --- | --- |
@@ -4360,7 +4343,7 @@ Une ligne dont l'une des deux valeurs croisées manque est écartée, et une val
 
 **Un modèle s'ajuste à une table.** `<Ajuster>` explique une colonne par d'autres et remplit une table : celle des coefficients de la régression. La régression linéaire explique une colonne de nombres ; la régression logistique, une colonne à deux modalités.
 
-> **Deux régressions, deux usages.** `<Étudier>la régression multiple de la série … selon les séries …` (voir le [guide de la régression, de l'ACP et de l'ANOVA](docs/STATISTIQUES_MULTIVARIEES_S3.md)) rédige une étude : hypothèses, tableau des coefficients, diagnostics commentés, comme dans une copie. `<Ajuster>` remplit des tables, que la suite du document trie, croise, représente ou exporte, et admet des facteurs et la régression logistique. Sur les mêmes données, les deux donnent les mêmes coefficients.
+> **Deux régressions, deux usages.** `<Étudier>la régression multiple de la série … selon les séries …` rédige une étude : hypothèses, tableau des coefficients, diagnostics commentés, comme dans une copie. `<Ajuster>` remplit des tables, que la suite du document trie, croise, représente ou exporte, et admet des facteurs et la régression logistique. Sur les mêmes données, les deux donnent les mêmes coefficients.
 
 **Syntaxe :** `soit NOM une table telle que NOM = <Ajuster>la régression linéaire de "Y" sur "A", "B" et "C" dans la table TABLE`
 
@@ -4485,7 +4468,7 @@ soit ventes une table telle que ventes = <Interroger>la base de données "DONNEE
 
 ### **🎲 Probabilités conjointes et simulations**
 
-Référence syntaxique et scientifique : [lois conjointes et simulations](docs/STATISTIQUES_PROBABILITES_S1.md).
+Les lois conjointes et les simulations sont illustrées dans `exemples/probabilites.txt`.
 
 Les statistiques et les probabilités disposent de deux recueils indépendants : `exemples/statistiques.txt` et `exemples/probabilites.txt`. Le recueil `statistiques-probabilites.txt`, plus ancien, reste disponible.
 
@@ -4720,7 +4703,7 @@ document {
 
 La réglure doit être **le seul contenu de la composition**, sans rien avant ni après : une nappe réglée ne se partage pas avec des colonnes de texte imprimé. Un mélange est refusé, et le message le dit.
 
-Le nombre de carreaux et de lignes n'est jamais à déclarer : **il se déduit** de la disposition, des quatre marges, des quatre espacements et du nombre de colonnes. Le moteur pose le plus grand nombre entier de carreaux et de lignes qui tienne dans la place et laisse le reliquat en blanc : aucun carreau, aucune ligne n'est jamais tronqué, quel que soit le réglage. `docs/CAHIERS.md` donne la règle et les réglages exacts du cahier A4, du petit cahier 17 × 22 et du cahier d'écolier en paysage.
+Le nombre de carreaux et de lignes n'est jamais à déclarer : **il se déduit** de la disposition, des quatre marges, des quatre espacements et du nombre de colonnes. Le moteur pose le plus grand nombre entier de carreaux et de lignes qui tienne dans la place et laisse le reliquat en blanc : aucun carreau, aucune ligne n'est jamais tronqué, quel que soit le réglage. `exemples/seyes.txt` en donne des modèles complets.
 
 La première partie de `exemples/seyes.txt` montre les usages de classe — phrases modèles, opérations posées, un dessin à légender, une étude de fonction posée sur les lignes — et la seconde la tenue du texte long sur la réglure et les compositions en colonnes.
 
@@ -4730,7 +4713,7 @@ Le corpus couvre la physique et la chimie du CE2 à l'agrégation :
 751 énoncés et 215 démonstrations de physique-chimie, 234 grandeurs et 122 cadres
 d'hypothèses, répartis en 102 domaines — le catalogue complet, par matière et par
 niveau, est dans [Redaction.md](Redaction.md). Toutes ses relations sont vérifiées en
-homogénéité (dimensions physiques). Depuis la 3.9, les sciences de l'ingénieur s'y
+homogénéité (dimensions physiques). Les sciences de l'ingénieur s'y
 ajoutent, de la première au master 2.
 
 **`<Vérifier>`** soumet au même contrôle une relation écrite dans le document.
@@ -4834,8 +4817,8 @@ Les chapitres de `exemples/histoire.txt` suivent les niveaux du programme. **Col
 ## **🗄️ Le corpus : le personnaliser, l'emprunter**
 
 Le corpus est la bibliothèque d'énoncés et de démonstrations dans laquelle
-`<Démontrer>` et `<Rappeler>` puisent. Depuis la 3.6, il ne se contente plus
-d'être consulté : il s'amende.
+`<Démontrer>` et `<Rappeler>` puisent. Il ne se consulte pas seulement :
+il s'amende.
 
 ### Ce que fait l'onglet Édition
 
@@ -4907,9 +4890,9 @@ emporter sur un autre poste, copiez-les comme n'importe quel fichier. Ils sont
 scellés — docdg seul les relit, ce qui garantit qu'aucune manipulation
 extérieure ne les abîme à votre insu — et contrôlés au démarrage suivant.
 
-Si vous veniez de la 4.0, vos fichiers `personnel.docdgp` et `journal.docdgp`
+Les fichiers `personnel.docdgp` et `journal.docdgp` d'une ancienne installation
 sont repris automatiquement au premier lancement, et laissés intacts à leur
-place ([détails](docs/CORPUS_DUCKDB_D1.md#reprendre-un-profil-de-la-40)).
+place.
 
 ---
 
@@ -5809,19 +5792,18 @@ soit sondage un dictionnaire de chaînes de caractères et d'entiers tel que son
 
 ## **🎓 Statistiques et probabilités du supérieur**
 
-Six guides détaillent les commandes, leurs hypothèses d'application et leurs
-limites. Leurs exemples figurent dans `exemples/statistiques.txt` et
-`exemples/probabilites.txt`, et leurs modèles dans le ruban **Mathématiques**,
-au niveau supérieur.
+Les exemples figurent dans `exemples/statistiques.txt` et
+`exemples/probabilites.txt`, et les modèles dans le ruban **Mathématiques**, au
+niveau supérieur, domaine **Probabilités et statistique**.
 
-| Guide | Contenu |
+| Domaine | Contenu |
 |---|---|
-| [Inférence statistique](docs/STATISTIQUES_INFERENCE_S2.md) | estimation, bootstrap, tests de proportions et de rangs |
-| [Statistiques multivariées](docs/STATISTIQUES_MULTIVARIEES_S3.md) | régression linéaire multiple et diagnostics des résidus et des points influents, ACP centrée-réduite, analyse de variance à un facteur |
-| [Markov, vraisemblance et séries chronologiques](docs/STATISTIQUES_PROBABILITES_S4.md) | chaînes de Markov finies, maximum de vraisemblance pour quatre lois, prévision de séries chronologiques |
-| [Lois et description des séries](docs/LOIS_ET_DESCRIPTION_S5.md) | dix lois supplémentaires, dont la géométrique, la gamma et la loi de Cauchy ; rangs, dispersion relative, forme et concentration d'une série |
-| [Tests et modèles](docs/TESTS_ET_MODELES_S6.md) | corrélation, comparaison de groupes, puissance, prévision avec intervalles |
-| [Couples, Markov et estimation](docs/PROBABILITES_ESTIMATION_S7.md) | couples discrets, chaînes de Markov, fonctions génératrices et caractéristiques, estimation |
+| Inférence statistique | estimation, bootstrap, tests de proportions et de rangs |
+| Statistiques multivariées | régression linéaire multiple et diagnostics des résidus et des points influents, ACP centrée-réduite, analyse de variance à un facteur |
+| Markov, vraisemblance et séries chronologiques | chaînes de Markov finies, maximum de vraisemblance pour quatre lois, prévision de séries chronologiques |
+| Lois et description des séries | dix lois, dont la géométrique, la gamma et la loi de Cauchy ; rangs, dispersion relative, forme et concentration d'une série |
+| Tests et modèles | corrélation, comparaison de groupes, puissance, prévision avec intervalles |
+| Couples, Markov et estimation | couples discrets, chaînes de Markov, fonctions génératrices et caractéristiques, estimation |
 
 ---
 
