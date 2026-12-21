@@ -131,13 +131,6 @@ l'approximation normale et l'intervalle exact
 <Calculer>l'intervalle de confiance à 95 % de la proportion pour 42 succès sur 100
 ```
 
-En NSI, l'algorithme des k plus proches voisins classe un point par le vote
-de ses voisins (`algo.txt`) :
-
-```docdg
-<Tracer>la classe du point (3, 3) par les 3 plus proches voisins parmi {(1, 1) A, (2, 1) A, (1, 2) A, (6, 6) B, (7, 6) B, (6, 7) B, (4, 2) A}
-```
-
 En sciences de l'ingénieur (`si.txt`), la réponse indicielle d'un moteur ou
 d'une suspension se trace avec ses temps caractéristiques :
 
@@ -152,3 +145,148 @@ tests statistiques ».
 
 **Les exemples** `physique.txt` et `chimie.txt` montrent un cours rédigé à ce
 niveau.
+
+## L'informatique au lycée : NSI
+
+En NSI, les données se lisent d'abord dans un fichier de tableur, se trient et
+se croisent ; puis une base de données relationnelle s'interroge en SQL. docdg
+suit ce parcours, et chaque question s'écrit au choix **en français**, avec le
+vocabulaire du cours, ou **en SQL**, avec les mots-clés du programme : la table
+obtenue est la même (`donnees.txt`, `sql.txt` et `statistiques-probabilites.txt`).
+
+### Les données en tables, en Première
+
+Un fichier CSV exporté d'un tableur se charge dans une table. La virgule
+décimale et les dates à la française sont comprises ; une cellule vide est une
+valeur manquante, que les moyennes écartent, et la réponse dit combien. Une
+colonne est une série.
+
+```docdg
+soit classe une table telle que classe = <Lire>le fichier "DONNEES/classe.csv"
+<Dresser>un tableau de classe
+
+<Calculer>la moyenne de la série classe["Note"]
+```
+
+La sélection garde des lignes, la projection garde des colonnes : sans écrire
+une ligne de SQL, une table s'interroge dans l'ordre du cours. Une variable du
+document entre dans la requête par son dièse ; changer le seuil d'une ligne
+suffit, et le résultat suit.
+
+```docdg
+soit seuil ∈ 𝔻 tel que seuil = 12
+soit admis une table telle que admis = <Interroger>classe {
+	avec Élève, Classe et Note
+	où Note ⩾ #seuil
+	trier par Note décroissant
+}
+<Dresser>un tableau d'admis
+```
+
+Le regroupement résume chaque groupe de lignes. `effectif()` compte les lignes
+d'un groupe, `effectif(Note)` ses valeurs présentes : la 6A compte trois élèves,
+mais deux notes.
+
+```docdg
+soit bilan une table telle que bilan = <Interroger>classe {
+	avec Classe, élèves = effectif(), notés = effectif(Note) et moyenne = arrondi(moyenne(Note), 2)
+	regrouper par Classe
+	trier par Classe
+}
+<Dresser>un tableau de bilan
+```
+
+### Les bases de données et SQL, en Terminale
+
+Les mêmes tables s'interrogent en SQL. Leur nom est celui de leur variable, et
+le résultat d'une requête est une table du document, que l'on dresse en tableau
+ou que l'on trace.
+
+```docdg
+soit bilan_sql une table telle que bilan_sql = <Interroger>les tables {
+	SELECT Classe, COUNT(*) AS effectif, AVG(Note) AS moyenne
+	FROM classe
+	GROUP BY Classe
+}
+<Dresser>un tableau de bilan_sql
+```
+
+| En SQL | En français |
+| --- | --- |
+| `SELECT a, b` | `avec a et b` |
+| `WHERE c` | `où c` |
+| `ORDER BY a DESC` | `trier par a décroissant` |
+| `GROUP BY a` | `regrouper par a` |
+| `JOIN t ON a = b` | `joindre t sur a = b` |
+| `LIMIT 5` | `limiter à 5 lignes` |
+| `COUNT(*)`, `AVG(a)`, `SUM(a)` | `effectif()`, `moyenne(a)`, `somme(a)` |
+
+Un énoncé de travaux pratiques donne souvent la base de données par son script :
+les tables, puis leurs lignes. Ce script s'écrit dans le document, entre les
+accolades de la déclaration ; la base de données est bâtie à chaque composition,
+sans fichier ni serveur. `<Interroger>` lit, `<Exécuter>` écrit : un bloc
+d'instructions s'y enchaîne, et la suite du document lit la base de données
+ainsi changée.
+
+```docdg
+soit club une base de données telle que club = <Connecter>la base de données SQLite {
+	CREATE TABLE adherent (id INTEGER PRIMARY KEY, prenom TEXT, ville TEXT);
+	CREATE TABLE seance (id INTEGER PRIMARY KEY, adherent INTEGER REFERENCES adherent(id), minutes INTEGER);
+	INSERT INTO adherent VALUES (1, 'Zoé', 'Lyon'), (2, 'Noël', 'Bron'), (3, 'Léa', 'Lyon');
+	INSERT INTO seance VALUES (1, 1, 60), (2, 1, 45), (3, 2, 90), (4, 3, 30);
+}
+soit assiduite une table telle que assiduite = <Interroger>club {
+	SELECT a.prenom, COUNT(*) AS seances, SUM(s.minutes) AS minutes
+	FROM adherent a JOIN seance s ON s.adherent = a.id
+	GROUP BY a.prenom
+	ORDER BY minutes DESC
+}
+<Dresser>un tableau d'assiduite
+
+<Exécuter>sur la base de données club {
+	UPDATE adherent SET ville = 'Lyon' WHERE prenom = 'Noël';
+	DELETE FROM seance WHERE minutes < 45;
+}
+```
+
+Une base de données DuckDB ou SQLite enregistrée dans un fichier se déclare une
+seule fois, par `<Connecter>la base de données SQLite "DONNEES/scolarite.sqlite"`,
+et ne fait que se lire (`sql.txt`).
+
+Sans SQL, une table se définit par ses colonnes, avec leur type et leurs
+contraintes comme `CREATE TABLE`, puis s'insère, se met à jour et se vide en
+français (`donnees.txt`) :
+
+```docdg
+soit visites une table définie par {
+	numero un entier, clé primaire
+	station une chaîne de caractères, obligatoire
+	jour une date, obligatoire
+	note un entier, à valeurs dans [1, 5]
+	remarque une chaîne de caractères, par défaut "RAS"
+}
+
+<Insérer>dans visites {
+	numero = 1, station = "PLA", jour = 03/02/2025, note = 4
+	numero = 2, station = "ALP", jour = 10/02/2025, note = 2, remarque = "capteur givré"
+}
+
+<Mettre à jour>visites où station = "ALP" {
+	note ← 4
+	remarque ← "capteur réparé"
+}
+
+<Dresser>un tableau de visites
+```
+
+### Les algorithmes du programme
+
+En NSI, l'algorithme des k plus proches voisins classe un point par le vote
+de ses voisins (`algo.txt`) :
+
+```docdg
+<Tracer>la classe du point (3, 3) par les 3 plus proches voisins parmi {(1, 1) A, (2, 1) A, (1, 2) A, (6, 6) B, (7, 6) B, (6, 7) B, (4, 2) A}
+```
+
+La syntaxe complète est dans le [manuel général](README.md), section « Tables de
+données ». `donnees.txt` et `sql.txt` montrent un cours rédigé sur ces données.
