@@ -399,3 +399,209 @@ Pour un TD, estimer les ventes à prix et promotion fixés, puis expliquer pourq
 ### Couples, Markov et estimation · S7
 
 Un TD met en regard la somme de deux achats dépendants et la convolution sous indépendance avec les mêmes lois marginales. [Commandes, conventions et exemples](docs/PROBABILITES_ESTIMATION_S7.md).
+
+## Informatique : bases de données et analyse de données
+
+À ce niveau, les données se traitent de bout en bout dans le document : on lit
+un fichier, un classeur ou une base de données, on l'interroge — en algèbre
+relationnelle ou en SQL —, on décrit, on croise, on ajuste un modèle, on teste.
+Chaque question s'écrit au choix **en français**, avec le vocabulaire du cours de
+bases de données, ou **en SQL**, avec les mots-clés de la norme : la table
+obtenue est la même. `donnees.txt` déroule le parcours sur des relevés
+météorologiques, `sql.txt` sur une papeterie et une université,
+`tableau-de-bord.txt` le réunit sur une page.
+
+### Lire les sources
+
+Un fichier CSV, un classeur Excel (par sa plage) et une table d'une base de
+données DuckDB ou SQLite se chargent dans une table du document. Une cellule vide
+ou « NA » est une valeur manquante : les agrégats l'ignorent, et chaque réponse
+dit combien de valeurs elle a écartées.
+
+```docdg
+soit releves une table telle que releves = <Lire>le fichier "DONNEES/releves.csv"
+soit stations une table telle que stations = <Lire>la table "stations" de la base de données "DONNEES/meteo.duckdb"
+soit entretien une table telle que entretien = <Lire>la plage "B3:E9" de la feuille "Entretien" du classeur "DONNEES/observatoire.xlsx"
+<Dresser>un tableau des 8 premières lignes de releves
+```
+
+### L'algèbre relationnelle, en français
+
+La projection, la sélection, la jointure et le regroupement s'écrivent dans
+l'ordre des clauses de SQL : les colonnes après « avec », puis « joindre … sur »,
+« où », « regrouper par », « dont », « trier par », « limiter à ». Les variables
+du document entrent dans la requête par leur dièse.
+
+```docdg
+soit station une chaîne de caractères telle que station = "ALP"
+soit seuil ∈ 𝔻 tel que seuil = 22
+soit chauds une table telle que chauds = <Interroger>releves {
+	avec Jour, Minimale et Maximale
+	où Station = #station et Maximale ⩾ #seuil
+	trier par Maximale décroissant
+	limiter à 5 lignes
+}
+<Dresser>un tableau de chauds
+```
+
+La table des stations, lue dans la base de données, se joint aux relevés du
+fichier ; deux sélections se combinent comme des ensembles, par `∪`, `∩` et `∖`.
+
+```docdg
+soit bilan une table telle que bilan = <Interroger>releves {
+	avec nom, altitude, moyenne = arrondi(moyenne((Minimale + Maximale) ÷ 2), 2)
+		et pluie_totale = arrondi(somme(Pluie))
+	joindre stations sur Station = code
+	regrouper par code, nom et altitude
+	trier par altitude
+}
+<Dresser>un tableau de bilan
+
+soit gel une table telle que gel = <Interroger>releves {
+	avec Station et Jour
+	où Minimale < 0
+}
+soit neige une table telle que neige = <Interroger>releves {
+	avec Station et Jour
+	où Neige
+}
+soit gel_et_neige une table telle que gel_et_neige = gel ∩ neige
+soit gel_sans_neige une table telle que gel_sans_neige = gel ∖ neige
+```
+
+Un calcul par fenêtre reste dans la ligne : `rang(Maximale décroissant) par Station`
+numérote les journées de chaque station sans regrouper les lignes, et
+`cumul(Pluie, Jour) par Station` en donne le cumul.
+
+### Interroger en SQL
+
+La même base de données s'interroge en SQL, avec la jointure externe, la
+condition sur les groupes, les résultats intermédiaires et les fenêtres. Une
+variable du document y entre sous son nom précédé de deux points.
+
+```docdg
+soit fidelite une table telle que fidelite = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT clients.nom, COUNT(commandes.id) AS achats
+	FROM clients
+	LEFT JOIN commandes ON commandes.client = clients.id
+	GROUP BY clients.nom
+	ORDER BY achats DESC, clients.nom
+}
+<Dresser>un tableau de fidelite
+
+soit bons_clients une table telle que bons_clients = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT clients.nom, ROUND(SUM(quantite * prix), 2) AS total
+	FROM commandes
+	JOIN clients ON clients.id = commandes.client
+	JOIN produits ON produits.id = commandes.produit
+	GROUP BY clients.nom
+	HAVING SUM(quantite * prix) >= 30
+	ORDER BY total DESC
+}
+<Dresser>un tableau de bons_clients
+
+soit paniers une table telle que paniers = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	WITH depenses AS (
+		SELECT client, SUM(quantite * prix) AS total
+		FROM commandes
+		JOIN produits ON produits.id = commandes.produit
+		GROUP BY client
+	)
+	SELECT clients.ville, ROUND(AVG(depenses.total), 2) AS panier_moyen
+	FROM depenses
+	JOIN clients ON clients.id = depenses.client
+	GROUP BY clients.ville
+	ORDER BY panier_moyen DESC
+}
+<Dresser>un tableau de paniers
+
+soit cumul_mensuel une table telle que cumul_mensuel = <Interroger>la base de données "DONNEES/magasin.duckdb" {
+	SELECT month(jour) AS mois, ROUND(SUM(quantite * prix), 2) AS total,
+		ROUND(SUM(SUM(quantite * prix)) OVER (ORDER BY month(jour)), 2) AS cumul
+	FROM commandes
+	JOIN produits ON produits.id = commandes.produit
+	GROUP BY month(jour)
+	ORDER BY mois
+}
+<Dresser>un tableau de cumul_mensuel
+```
+
+Les sous-requêtes (`NOT EXISTS`, une division par deux `NOT EXISTS` emboîtés), les
+vues, la jointure d'une table avec elle-même et les valeurs manquantes
+(`IS NULL`, `COUNT(colonne)`) ont leur exemple dans `sql.txt`.
+
+### Définir et modifier les données
+
+Un script de travaux pratiques, écrit pour DuckDB, MySQL, MariaDB, PostgreSQL,
+SQL Server, Oracle ou SQLite, se recopie entre les accolades de la déclaration :
+DocDG le traduit et l'exécute sans serveur, à chaque composition. `<Exécuter>`
+y écrit ; sur un fichier ou sur un serveur, DocDG ne fait que lire.
+
+```docdg
+soit club une base de données telle que club = <Connecter>la base de données DuckDB {
+	CREATE TABLE adherent (id INTEGER PRIMARY KEY, prenom VARCHAR, ville VARCHAR);
+	INSERT INTO adherent VALUES (1, 'Zoé', 'Lyon'), (2, 'Noël', 'Bron'), (3, 'Léa', 'Lyon');
+}
+<Exécuter>sur la base de données club {
+	UPDATE adherent SET ville = 'Lyon' WHERE prenom = 'Noël';
+	DELETE FROM adherent WHERE id = 3;
+}
+soit lyonnais une table telle que lyonnais = <Interroger>club {
+	SELECT prenom FROM adherent WHERE ville = 'Lyon' ORDER BY prenom
+}
+<Dresser>un tableau de lyonnais
+```
+
+Une table du document se définit aussi par ses colonnes, avec leur type et leurs
+contraintes, puis s'insère, se met à jour et se vide en français ; une vue est une
+interrogation que DocDG recalcule chaque fois que ses tables changent
+(`donnees.txt`).
+
+### Décrire, croiser, ajuster
+
+Le verbe « Décrire » dresse le profil d'une table, colonne par colonne : type,
+valeurs manquantes et distinctes, extrêmes, valeur la plus fréquente. « Croiser »
+en tire un tableau croisé, avec ses totaux. « Ajuster » donne les coefficients
+d'une régression linéaire ou logistique avec leurs erreurs-types, p-valeurs et
+intervalles de confiance, la qualité de l'ajustement, les résidus, le levier et
+la distance de Cook.
+
+```docdg
+soit profil une table telle que profil = <Décrire>la table releves
+<Dresser>un tableau de profil
+
+soit enneigement une table telle que enneigement = <Croiser>les colonnes "Station" et "Neige" de la table releves avec les totaux
+<Dresser>un tableau d'enneigement
+
+soit journees une table telle que journees = <Interroger>releves {
+	avec Maximale, centaines = altitude ÷ 100
+		et saison = selon la valeur de mois(Jour) { [3, 5] { "printemps" } [6, 8] { "été" } [9, 11] { "automne" } sinon { "hiver" } }
+	joindre stations sur Station = code
+	où Maximale n'est pas manquante
+}
+soit modele une table telle que modele = <Ajuster>la régression linéaire de "Maximale" sur "centaines" et "saison" dans la table journees
+<Dresser>un tableau de modele {
+	toutes les colonnes avec 4 chiffres significatifs
+}
+```
+
+Le résultat d'une requête SQL est une table comme une autre : ses colonnes sont des
+séries, qui se résument, se tracent et se testent (`sql.txt`, dernier chapitre).
+
+```docdg
+soit notes une table telle que notes = <Interroger>la base de données "DONNEES/scolarite.sqlite" {
+	SELECT note
+	FROM evaluation
+	WHERE session_examen = 1 AND note IS NOT NULL
+}
+<Calculer>la moyenne de la série notes["note"]
+
+<Calculer>l'intervalle de confiance à 95 % de la moyenne de la série notes["note"]
+
+<Représenter>graphiquement une statistique en histogramme avec les données notes["note"]
+```
+
+Les tests (Student, du \(\chi^2\), de normalité), les intervalles de confiance et les
+statistiques multivariées sont décrits plus haut, sous « Inférence statistique ».
+La syntaxe complète est dans le [manuel général](README.md), section « Tables de
+données ».
